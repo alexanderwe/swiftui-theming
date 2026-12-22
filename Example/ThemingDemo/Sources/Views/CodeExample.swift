@@ -22,7 +22,7 @@ struct CodeExample<Content: View>: View {
         VStack(alignment: .leading, spacing: theme.spacing.small) {
             content
             Text(verbatim: code)
-                .font(.caption.monospaced())
+                .font(theme.fonts.code)
                 .foregroundStyle(theme.colors.secondaryLabel)
         }
         #if os(tvOS)

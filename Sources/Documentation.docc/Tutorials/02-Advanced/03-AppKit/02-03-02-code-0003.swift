@@ -30,8 +30,8 @@ final class CardNSView: NSStackView {
         super.layout()
         guard let theme = effectiveTheme else { return }
 
-        titleLabel.font = .themeFont(for: .headline, in: self)
-        subtitleLabel.font = .themeFont(for: .body, in: self)
+        titleLabel.font = .themeFont(for: \.headline, in: self)
+        subtitleLabel.font = .themeFont(for: \.body, in: self)
 
         spacing = theme.spacing.small
         edgeInsets = NSEdgeInsets(

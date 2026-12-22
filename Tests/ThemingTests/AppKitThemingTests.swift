@@ -463,12 +463,14 @@ struct AppKitThemingTests {
     func platformFont() {
         // Given
         let view = NSView()
-        #expect(NSFont.themeFont(for: .body, in: view) == .preferredFont(forTextStyle: .body))
+        #expect(NSFont.themeFont(for: \.body, in: view) == .preferredFont(forTextStyle: .body))
         view.theme = .red
 
         // Then
-        #expect(NSFont.themeFont(for: .body, in: view).familyName == "Courier")
-        #expect(NSFont.themeFont(for: .body, in: view).pointSize == 8)
+        #expect(NSFont.themeFont(for: \.body, in: view).familyName == "Courier")
+        #expect(NSFont.themeFont(for: \.body, in: view).pointSize == 8)
+        #expect(NSFont.themeFont(for: \.price, in: view) == .preferredFont(forTextStyle: .title1))
+        #expect(NSFont.themeFont(for: \.price, in: NSView()) == .preferredFont(forTextStyle: .title1))
         #expect(ThemeFont.system(.largeTitle).nsFont(for: .body) == .preferredFont(forTextStyle: .largeTitle))
     }
 }

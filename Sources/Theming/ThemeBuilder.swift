@@ -7,7 +7,7 @@
 
 // MARK: - ThemeContent
 
-/// The fonts and tokens of a ``Theme``.
+/// The values of a ``Theme``.
 ///
 /// To share content between multiple themes, move it into a property or function annotated with ``ThemeBuilder``:
 ///
@@ -26,17 +26,12 @@
 /// }
 /// ```
 public struct ThemeContent: Sendable {
-    var fonts: Theme.FontMap = [:]
-
-    /// The colors and all custom groups, keyed by their type.
+    /// The colors, fonts and all custom groups, keyed by their type.
     var groups: [ObjectIdentifier: any ThemeTokenGroup] = [:]
 
     /// Combine two instances. If both define the same value, the one of `other` is used.
     func merging(_ other: ThemeContent) -> ThemeContent {
-        ThemeContent(
-            fonts: fonts.merging(other.fonts) { _, new in new },
-            groups: groups.merging(other.groups) { current, new in current.merging(new) }
-        )
+        ThemeContent(groups: groups.merging(other.groups) { current, new in current.merging(new) })
     }
 
     /// Remove the values of the given tokens.
@@ -53,8 +48,7 @@ public struct ThemeContent: Sendable {
 // MARK: - Equatable
 extension ThemeContent: Equatable {
     public static func == (lhs: ThemeContent, rhs: ThemeContent) -> Bool {
-        lhs.fonts == rhs.fonts
-            && lhs.groups.count == rhs.groups.count
+        lhs.groups.count == rhs.groups.count
             && lhs.groups.allSatisfy { key, group in rhs.groups[key].map(group.hasSameValues(as:)) ?? false }
     }
 }
@@ -66,10 +60,6 @@ extension ThemeContent: Equatable {
 /// Every kind can be used multiple times. If a value is set more than once, the last one is used.
 @resultBuilder
 public enum ThemeBuilder {
-    public static func buildExpression(_ fonts: ThemeFonts) -> ThemeContent {
-        ThemeContent(fonts: fonts.values)
-    }
-
     public static func buildExpression<Group: ThemeTokenGroup>(_ group: Group) -> ThemeContent {
         ThemeContent(groups: [ObjectIdentifier(Group.self): group])
     }

@@ -29,7 +29,7 @@ struct PlatformViewsPage: View {
                 CodeExample(code: "NSColor.themeColor(for: \\.accent, in: view)") {
                     Text("Use a color")
                 }
-                CodeExample(code: "NSFont.themeFont(for: .headline, in: view)") {
+                CodeExample(code: "NSFont.themeFont(for: \\.headline, in: view)") {
                     Text("Use a font")
                 }
                 #else
@@ -39,7 +39,7 @@ struct PlatformViewsPage: View {
                 CodeExample(code: "UIColor.themeColor(for: \\.accent)") {
                     Text("Use a color")
                 }
-                CodeExample(code: "UIFont.themeFont(for: .headline)") {
+                CodeExample(code: "UIFont.themeFont(for: \\.headline)") {
                     Text("Use a font")
                 }
                 #endif

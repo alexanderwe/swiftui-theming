@@ -24,9 +24,13 @@ struct FontsPage: View {
                     Text("Font of the theme")
                         .font(theme.fonts.headline)
                 }
-                CodeExample(code: ".font(.themeFont(for: .headline))") {
+                CodeExample(code: ".font(.themeFont(for: \\.headline))") {
                     Text("Without reading the theme")
-                        .font(.themeFont(for: .headline))
+                        .font(.themeFont(for: \.headline))
+                }
+                CodeExample(code: ".font(theme.fonts.code)") {
+                    Text("Your own font")
+                        .font(theme.fonts.code)
                 }
             }
 
@@ -39,9 +43,9 @@ struct FontsPage: View {
             }
 
             Section("Text styles") {
-                ForEach(Font.TextStyle.allCases, id: \.self) { style in
-                    Text(String(describing: style))
-                        .font(.themeFont(for: style))
+                ForEach(ThemeFonts([:]).textStyles, id: \.name) { token in
+                    Text(token.name)
+                        .font(.themeFont(for: token))
                         #if os(tvOS)
                         .focusable() // Is required to scroll to the view.
                         #endif
@@ -54,12 +58,17 @@ struct FontsPage: View {
 
 // MARK: - Font File
 extension ThemeFonts {
+    /// The tokens of all text styles of Apple.
+    fileprivate var textStyles: [Token] {
+        [largeTitle, title, title2, title3, headline, subheadline, body, callout, footnote, caption, caption2]
+    }
+
     fileprivate static var fuzzyBubbles: ThemeFonts {
         ThemeFonts([
-            .largeTitle: .custom("FuzzyBubbles-Bold", size: 34 * scale, relativeTo: .largeTitle),
-            .headline: .custom("FuzzyBubbles-Bold", size: 17 * scale, relativeTo: .headline),
-            .body: .custom("FuzzyBubbles-Regular", size: 17 * scale, relativeTo: .body),
-            .footnote: .custom("FuzzyBubbles-Regular", size: 13 * scale, relativeTo: .footnote),
+            \.largeTitle: .custom("FuzzyBubbles-Bold", size: 34 * scale, relativeTo: .largeTitle),
+            \.headline: .custom("FuzzyBubbles-Bold", size: 17 * scale, relativeTo: .headline),
+            \.body: .custom("FuzzyBubbles-Regular", size: 17 * scale, relativeTo: .body),
+            \.footnote: .custom("FuzzyBubbles-Regular", size: 13 * scale, relativeTo: .footnote),
         ])
     }
 

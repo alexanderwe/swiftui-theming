@@ -23,7 +23,19 @@ struct ThemeRadius: ThemeTokenGroup {
     var small: Token { Token("small", default: 3) }
 }
 
+/// Stores a different type than the one a theme returns.
+struct ThemeAnimation: ThemeTokenGroup {
+    var values: [ThemeToken<ThemeAnimation>: Double]
+
+    var short: Token { Token("short", default: 0.25) }
+
+    static func output(for value: Double) -> Animation {
+        .linear(duration: value)
+    }
+}
+
 extension Theme {
+    var animation: GroupValues<ThemeAnimation> { self[ThemeAnimation.self] }
     var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
     var radius: GroupValues<ThemeRadius> { self[ThemeRadius.self] }
 }
@@ -31,6 +43,11 @@ extension Theme {
 // MARK: - Mocked Colors
 extension ThemeColors {
     var primaryGroupedBackground: Token { Token("primaryGroupedBackground") }
+}
+
+// MARK: - Mocked Fonts
+extension ThemeFonts {
+    var price: Token { Token("price", default: .system(.title)) }
 }
 
 // MARK: - Mocked Themes
@@ -57,7 +74,7 @@ extension Theme {
     static func mock(name: String, color: Color, spacing: CGFloat) -> Theme {
         Theme(name: name) {
             ThemeColors([\.primaryGroupedBackground: .mock(light: color, dark: color)])
-            ThemeFonts([.body: .custom("Courier", size: spacing * 2, relativeTo: .body)])
+            ThemeFonts([\.body: .custom("Courier", size: spacing * 2, relativeTo: .body)])
             ThemeSpacing([\.small: spacing, \.medium: spacing * 2])
         }
     }

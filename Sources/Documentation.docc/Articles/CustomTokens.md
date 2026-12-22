@@ -100,17 +100,51 @@ theme.removing(named: ["hero"], from: ThemeSpacing.self)
 
 The changes only apply to this theme. Other themes keep their own values.
 
-## Colors at runtime
+## Colors and fonts at runtime
 
-``/Theming/ThemeColors`` is a token group as well, so colors work the same way:
+``/Theming/ThemeColors`` and ``/Theming/ThemeFonts`` are token groups as well, so colors and fonts work the same way:
 
 ```swift
 let theme = theme.adding {
     ThemeColors(named: ["promotion": ThemeColor(lightColor: .orange, darkColor: .yellow)])
+    ThemeFonts(named: ["promotion": .custom("CustomFont-Bold", size: 28, relativeTo: .title)])
 }
 
 theme.colors["promotion"] ?? theme.colors.primaryLabel
+theme.fonts["promotion"] ?? theme.fonts.title
 ```
+
+## Return a different type
+
+A group can store a different type than the one you use in your views. For example, a `Double` can be decoded from JSON, but an `Animation` cannot. Implement ``/Theming/ThemeTokenGroup/output(for:)`` to convert the values:
+
+```swift
+struct ThemeAnimation: ThemeTokenGroup {
+    var values: [ThemeToken<ThemeAnimation>: Double]
+
+    var short: Token { Token("short", default: 0.2) }
+
+    static func output(for value: Double) -> Animation {
+        .easeInOut(duration: value)
+    }
+}
+
+extension Theme {
+    var animation: GroupValues<ThemeAnimation> { self[ThemeAnimation.self] }
+}
+```
+
+Themes set the duration, views receive the animation:
+
+```swift
+Theme(name: "Calm") {
+    ThemeAnimation([\.short: 0.4])
+}
+
+.animation(theme.animation.short, value: isExpanded)
+```
+
+``/Theming/ThemeFonts`` works like this, too. It stores a ``/Theming/ThemeFont``, which can be used in UIKit and AppKit, and returns a `Font`.
 
 ## Tokens without a default value
 

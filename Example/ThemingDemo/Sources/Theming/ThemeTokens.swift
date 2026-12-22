@@ -21,6 +21,13 @@ extension ThemeColors {
     var onAccent: Token { Token("onAccent") }
 }
 
+// MARK: - Fonts
+/// All text styles of Apple are already part of the fonts.
+extension ThemeFonts {
+    /// The font of source code.
+    var code: Token { Token("code", default: ThemeFont(.caption.monospaced())) }
+}
+
 // MARK: - Spacing
 struct ThemeSpacing: ThemeTokenGroup {
     var values: [ThemeToken<ThemeSpacing>: CGFloat]

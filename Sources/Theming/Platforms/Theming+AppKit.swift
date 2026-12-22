@@ -7,7 +7,7 @@
 
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
 public import AppKit
-public import SwiftUI
+import SwiftUI
 
 // MARK: - ThemeCustomization
 /// An object that can have its own theme and passes it on to everything it contains.
@@ -106,23 +106,34 @@ extension NSColor {
 // MARK: - NSFont
 @MainActor
 extension NSFont {
-    /// Get the font of a view's theme for a text style.
+    /// Get a font of a view's theme.
     ///
     /// Fonts are not dynamic. Set them in `layout()`, which is called again if the theme changes:
     ///
     /// ```swift
     /// override func layout() {
     ///     super.layout()
-    ///     label.font = .themeFont(for: .body, in: self)
+    ///     label.font = .themeFont(for: \.body, in: self)
     /// }
     /// ```
     ///
     /// - Parameters:
-    ///   - style: The text style of the font.
+    ///   - keyPath: The font to be used, a text style or a font that is declared in an extension of ``ThemeFonts``.
     ///   - view: The view providing the theme.
     /// - Returns: The font of the theme or the system font if the view has no theme.
-    public static func themeFont(for style: Font.TextStyle, in view: NSView) -> NSFont {
-        (view.effectiveTheme?.themeFont(for: style) ?? .system(style)).nsFont(for: style)
+    public static func themeFont(for keyPath: KeyPath<ThemeFonts, ThemeFonts.Token>, in view: NSView) -> NSFont {
+        themeFont(for: ThemeFonts.token(keyPath), in: view)
+    }
+
+    /// Get a font of a view's theme.
+    ///
+    /// - Parameters:
+    ///   - token: The token of the font to be used.
+    ///   - view: The view providing the theme.
+    /// - Returns: The font of the theme or the system font if the view has no theme.
+    public static func themeFont(for token: ThemeFonts.Token, in view: NSView) -> NSFont {
+        let themeFont = view.effectiveTheme?.requiredValue(for: token) ?? token.defaultValue ?? .system(token.textStyle)
+        return themeFont.nsFont(for: token.textStyle)
     }
 }
 

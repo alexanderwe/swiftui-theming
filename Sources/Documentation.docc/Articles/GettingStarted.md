@@ -59,7 +59,7 @@ extension Theme {
 
         // Optional, text styles you leave out use Apple's default font
         ThemeFonts([
-            .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+            \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
         ])
     }
 }
@@ -110,8 +110,19 @@ Views that only need a color or a font can also use them without reading the the
 
 ```swift
 Text("Hello World")
-    .font(.themeFont(for: .largeTitle))
+    .font(.themeFont(for: \.largeTitle))
     .foregroundStyle(.themeColor(for: \.primaryLabel))
+```
+
+There is a font for each of Apple's text styles. Declare your own ones like colors. If they have a default font, themes do not have to set them:
+
+```swift
+extension ThemeFonts {
+    var price: Token { Token("price", default: .system(.title)) }
+}
+
+Text("4,50 €")
+    .font(theme.fonts.price)
 ```
 
 Theme colors are shape styles. Convert them if a `Color` is required, for example in gradients and shadows:

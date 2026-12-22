@@ -13,8 +13,8 @@ public import SwiftUI
 ///
 /// ```swift
 /// ThemeFonts([
-///     .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
-///     .body: .system(.callout),
+///     \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+///     \.body: .system(.callout),
 /// ])
 /// ```
 public struct ThemeFont: Hashable, Sendable {
@@ -65,27 +65,45 @@ public struct ThemeFont: Hashable, Sendable {
             font
         }
     }
+
+    /// The text style the font is based on. Returns nil if it is unknown.
+    var textStyle: Font.TextStyle? {
+        switch storage {
+        case let .system(style), let .custom(_, _, style):
+            style
+        case .font:
+            nil
+        }
+    }
 }
 
 // MARK: - ThemeFontReference
 
 /// A reference to a font of the active theme.
 ///
-/// Use ``themeFont(for:)`` to create it:
+/// Use `themeFont(for:)` to create it:
 ///
 /// ```swift
 /// Text("Hello World")
-///     .font(.themeFont(for: .body))
+///     .font(.themeFont(for: \.body))
 /// ```
 public struct ThemeFontReference: Hashable, Sendable {
-    let style: Font.TextStyle
+    let token: ThemeFonts.Token
 
-    /// The font the active theme uses for a text style.
+    /// The font the active theme uses for a token.
     ///
     /// - Parameters:
-    ///   - style: The text style of the font.
-    public static func themeFont(for style: Font.TextStyle) -> Self {
-        Self(style: style)
+    ///   - token: The token of the font to be used.
+    public static func themeFont(for token: ThemeFonts.Token) -> Self {
+        Self(token: token)
+    }
+
+    /// The font the active theme uses for a text style or a font that is declared in an extension of ``ThemeFonts``.
+    ///
+    /// - Parameters:
+    ///   - keyPath: The font to be used, for example `\.body`.
+    public static func themeFont(for keyPath: KeyPath<ThemeFonts, ThemeFonts.Token>) -> Self {
+        Self(token: ThemeFonts.token(keyPath))
     }
 }
 
@@ -97,14 +115,14 @@ extension View {
     ///
     /// ```swift
     /// Text("Hello World")
-    ///     .font(.themeFont(for: .body))
+    ///     .font(.themeFont(for: \.body))
     /// ```
     ///
     /// - Parameters:
     ///   - reference: The theme font to use in this view.
     /// - Returns: A view with the default font set to the font of the theme.
     public func font(_ reference: ThemeFontReference) -> some View {
-        modifier(ThemeFontModifier(style: reference.style))
+        modifier(ThemeFontModifier(token: reference.token))
     }
 }
 
@@ -115,28 +133,10 @@ struct ThemeFontModifier: ViewModifier {
     @Environment(\.theme) private var theme
 
     // MARK: - Properties
-    let style: Font.TextStyle
+    let token: ThemeFonts.Token
 
     // MARK: - Body
     func body(content: Content) -> some View {
-        content.font(theme.fonts[style])
+        content.font(theme.fonts[token])
     }
-}
-
-// MARK: - Default Apple Font mapping
-extension Theme.FontMap {
-    /// The default platform font mapping. A theme uses it for all text styles it defines no font for.
-    public static let appleDefault: Self = [
-        .largeTitle: .system(.largeTitle),
-        .title: .system(.title),
-        .title2: .system(.title),
-        .title3: .system(.title3),
-        .headline: .system(.headline),
-        .body: .system(.body),
-        .callout: .system(.callout),
-        .subheadline: .system(.subheadline),
-        .footnote: .system(.footnote),
-        .caption: .system(.caption),
-        .caption2: .system(.caption2),
-    ]
 }

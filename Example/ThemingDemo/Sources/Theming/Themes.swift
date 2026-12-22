@@ -21,7 +21,19 @@ extension Theme {
 extension ThemeFonts {
     /// Creates a font for every text style of Apple.
     init(_ font: (Font.TextStyle) -> Font) {
-        self.init(Dictionary(uniqueKeysWithValues: Font.TextStyle.allCases.map { ($0, ThemeFont(font($0))) }))
+        self.init([
+            \.largeTitle: ThemeFont(font(.largeTitle)),
+            \.title: ThemeFont(font(.title)),
+            \.title2: ThemeFont(font(.title2)),
+            \.title3: ThemeFont(font(.title3)),
+            \.headline: ThemeFont(font(.headline)),
+            \.subheadline: ThemeFont(font(.subheadline)),
+            \.body: ThemeFont(font(.body)),
+            \.callout: ThemeFont(font(.callout)),
+            \.footnote: ThemeFont(font(.footnote)),
+            \.caption: ThemeFont(font(.caption)),
+            \.caption2: ThemeFont(font(.caption2)),
+        ])
     }
 }
 

@@ -11,50 +11,62 @@ public import SwiftUI
 
 /// The fonts of a ``Theme``.
 ///
-/// Text styles you leave out use Apple's default font.
+/// There is a token for each of Apple's text styles. The ones you leave out use Apple's default font:
 ///
 /// ```swift
 /// Theme(name: "Default") {
 ///     ThemeFonts([
-///         .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+///         \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
 ///     ])
 /// }
 /// ```
-public struct ThemeFonts: Sendable {
-    let values: Theme.FontMap
+///
+/// Declare additional fonts in an extension:
+///
+/// ```swift
+/// extension ThemeFonts {
+///     var price: Token { Token("price", default: .system(.title)) }
+/// }
+/// ```
+///
+/// A theme stores each font as ``ThemeFont``, so that it can be used in UIKit and AppKit, and returns it as `Font`.
+public struct ThemeFonts: ThemeTokenGroup {
+    public let values: [ThemeToken<ThemeFonts>: ThemeFont]
 
-    /// - Parameters:
-    ///   - values: The font of each text style.
-    public init(_ values: Theme.FontMap) {
+    public init(values: [ThemeToken<ThemeFonts>: ThemeFont]) {
         self.values = values
+    }
+
+    public static func output(for value: ThemeFont) -> Font {
+        value.font
     }
 }
 
-// MARK: - FontValues
-
-/// The fonts of a specific ``Theme``, for example `theme.fonts.body`.
-public struct FontValues {
-    let theme: Theme
-
-    /// Get the font of a text style.
-    public subscript(_ style: Font.TextStyle) -> Font {
-        theme.font(for: style)
-    }
-
-    public var largeTitle: Font { self[.largeTitle] }
-    public var title: Font { self[.title] }
-    public var title2: Font { self[.title2] }
-    public var title3: Font { self[.title3] }
-    public var headline: Font { self[.headline] }
-    public var subheadline: Font { self[.subheadline] }
-    public var body: Font { self[.body] }
-    public var callout: Font { self[.callout] }
-    public var footnote: Font { self[.footnote] }
-    public var caption: Font { self[.caption] }
-    public var caption2: Font { self[.caption2] }
+// MARK: - Text styles
+extension ThemeFonts {
+    public var largeTitle: Token { Token("largeTitle", default: .system(.largeTitle)) }
+    public var title: Token { Token("title", default: .system(.title)) }
+    public var title2: Token { Token("title2", default: .system(.title)) }
+    public var title3: Token { Token("title3", default: .system(.title3)) }
+    public var headline: Token { Token("headline", default: .system(.headline)) }
+    public var subheadline: Token { Token("subheadline", default: .system(.subheadline)) }
+    public var body: Token { Token("body", default: .system(.body)) }
+    public var callout: Token { Token("callout", default: .system(.callout)) }
+    public var footnote: Token { Token("footnote", default: .system(.footnote)) }
+    public var caption: Token { Token("caption", default: .system(.caption)) }
+    public var caption2: Token { Token("caption2", default: .system(.caption2)) }
 
     #if os(visionOS)
-    public var extraLargeTitle: Font { self[.extraLargeTitle] }
-    public var extraLargeTitle2: Font { self[.extraLargeTitle2] }
+    public var extraLargeTitle: Token { Token("extraLargeTitle", default: .system(.extraLargeTitle)) }
+    public var extraLargeTitle2: Token { Token("extraLargeTitle2", default: .system(.extraLargeTitle2)) }
     #endif
+}
+
+extension ThemeToken where Group == ThemeFonts {
+    /// The text style of the default font, or `body` if there is none.
+    ///
+    /// UIKit and AppKit use its system font if there is no theme or if the font of the theme cannot be converted.
+    var textStyle: Font.TextStyle {
+        defaultValue?.textStyle ?? .body
+    }
 }

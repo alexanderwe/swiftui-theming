@@ -39,7 +39,7 @@
             }
 
             @Step {
-                To incorporate custom fonts into a theme, add `ThemeFonts` to it. They map the text styles you want to use in your app to a `ThemeFont`. Text styles you leave out keep using Apple's default font.
+                To incorporate custom fonts into a theme, add `ThemeFonts` to it. There is a token for each of Apple's text styles, which you can set to a `ThemeFont`. Text styles you leave out keep using Apple's default font.
 
                 > Tip: Use `custom(_:size:relativeTo:)` to support dynamic type and ensure accessibility.
 
@@ -72,6 +72,18 @@
                         alt: "An iOS application displaying bold text with a custom font and a theme-defined primary label color. The text color is blue."
                     )
                 }
+            }
+
+            @Step {
+                If Apple's text styles are not enough, declare your own fonts in an extension of `ThemeFonts`. The default font is used by all themes that do not set it.
+
+                @Code(name: "ThemeFonts.swift", file: 01-03-02-code-0008.swift)
+            }
+
+            @Step {
+                Set your own fonts in a theme and use them in your views like every other font, for example with `theme.fonts.price`.
+
+                @Code(name: "Themes.swift", file: 01-03-02-code-0009.swift)
             }
         }
     }

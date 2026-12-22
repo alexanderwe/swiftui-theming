@@ -7,32 +7,34 @@
 
 import SwiftUI
 import Testing
-@testable import Theming
+import Theming
+
+private let tokens: ThemeFonts = ThemeFonts([:])
 
 @MainActor
 struct ThemeFontTests {
     @Test(
         "Default Font is correctly resolved",
         arguments: [
-            (Font.TextStyle.largeTitle, Font.largeTitle),
-            (Font.TextStyle.title, Font.title),
-            (Font.TextStyle.title2, Font.title),
-            (Font.TextStyle.title3, Font.title3),
-            (Font.TextStyle.headline, Font.headline),
-            (Font.TextStyle.body, Font.body),
-            (Font.TextStyle.callout, Font.callout),
-            (Font.TextStyle.subheadline, Font.subheadline),
-            (Font.TextStyle.footnote, Font.footnote),
-            (Font.TextStyle.caption, Font.caption),
-            (Font.TextStyle.caption2, Font.caption2),
+            (tokens.largeTitle, Font.largeTitle),
+            (tokens.title, Font.title),
+            (tokens.title2, Font.title),
+            (tokens.title3, Font.title3),
+            (tokens.headline, Font.headline),
+            (tokens.body, Font.body),
+            (tokens.callout, Font.callout),
+            (tokens.subheadline, Font.subheadline),
+            (tokens.footnote, Font.footnote),
+            (tokens.caption, Font.caption),
+            (tokens.caption2, Font.caption2),
         ]
     )
-    func defaultThemeFontResolution(textStyle: Font.TextStyle, expectedFont: Font) {
+    func defaultThemeFontResolution(token: ThemeFonts.Token, expectedFont: Font) {
         // Given
         let theme: Theme = .default
 
         // When
-        let resolvedFont = theme.font(for: textStyle)
+        let resolvedFont = theme.fonts[token]
 
         // Then
         #expect(resolvedFont == expectedFont)

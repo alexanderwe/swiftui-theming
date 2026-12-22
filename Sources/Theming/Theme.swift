@@ -5,8 +5,6 @@
 //  Created by Weiß, Alexander on 28.12.24.
 //
 
-public import SwiftUI
-
 /// Base type for the theming system describing a single theme.
 ///
 /// A theme consists of ``ThemeColors``, ``ThemeFonts`` and your own ``ThemeTokenGroup``s:
@@ -20,7 +18,7 @@ public import SwiftUI
 ///         ])
 ///
 ///         ThemeFonts([
-///             .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+///             \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
 ///         ])
 ///
 ///         ThemeSpacing([\.small: 6, \.medium: 12])
@@ -107,8 +105,8 @@ public struct Theme: Sendable, Identifiable {
     }
 
     /// The fonts of the theme.
-    public var fonts: FontValues {
-        FontValues(theme: self)
+    public var fonts: GroupValues<ThemeFonts> {
+        self[ThemeFonts.self]
     }
 
     /// The values of a custom token group.
@@ -184,15 +182,14 @@ public struct Theme: Sendable, Identifiable {
         return (content.groups[ObjectIdentifier(Group.self)] as? Group)?.values[token] ?? token.defaultValue
     }
 
-    /// Get the font for a text style.
-    func font(for style: Font.TextStyle) -> Font {
-        themeFont(for: style).font
-    }
-
-    /// Get a font for a text style that can be converted to platform fonts.
-    func themeFont(for style: Font.TextStyle) -> ThemeFont {
-        failIfMissing()
-        return content.fonts[style] ?? FontMap.appleDefault[style] ?? .system(style)
+    /// Get the value of a token. It is a programmer error if neither the theme nor the token define a value.
+    func requiredValue<Group: ThemeTokenGroup>(for token: ThemeToken<Group>) -> Group.Value {
+        guard let value = value(for: token) else {
+            fatalError(
+                "No value for token '\(token.name)' of '\(Group.self)' found in theme named '\(name)'. Please make sure that all themes cover all available tokens or add a default value to the token. This is a programmer error"
+            )
+        }
+        return value
     }
 
     private func failIfMissing() {
@@ -201,12 +198,6 @@ public struct Theme: Sendable, Identifiable {
             "No theme was attached to the environment but one of its values was requested.\nUse `withThemeManager(themeManager:)` on your scene or view. This is a programmer error."
         )
     }
-}
-
-// MARK: - Typealias
-extension Theme {
-    /// A mapping from ``/SwiftUI/Font/TextStyle`` to ``ThemeFont``
-    public typealias FontMap = [Font.TextStyle: ThemeFont]
 }
 
 // MARK: - Hashable

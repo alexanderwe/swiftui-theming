@@ -75,7 +75,7 @@ extension Theme {
 
         // Optional, text styles you leave out use Apple's default font
         ThemeFonts([
-            .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+            \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
         ])
     }
 }
@@ -126,8 +126,19 @@ Views that only need a color or a font can also use them without reading the the
 
 ```swift
 Text("Hello World")
-    .font(.themeFont(for: .largeTitle))
+    .font(.themeFont(for: \.largeTitle))
     .foregroundStyle(.themeColor(for: \.primaryLabel))
+```
+
+There is a font for each of Apple's text styles. Declare your own ones like colors. If they have a default font, themes do not have to set them:
+
+```swift
+extension ThemeFonts {
+    var price: Token { Token("price", default: .system(.title)) }
+}
+
+Text("4,50 €")
+    .font(theme.fonts.price)
 ```
 
 Theme colors are shape styles. Convert them if a `Color` is required, for example in gradients and shadows:
@@ -275,12 +286,12 @@ func updateNSView(_ nsView: MyView, context: Context) {
 
 ```swift
 // Before
-Theme(name: "Default", colors: [.primaryLabel: color], fonts: fonts)
+Theme(name: "Default", colors: [.primaryLabel: color], fonts: [.body: font])
 
 // After
 Theme(name: "Default") {
     ThemeColors([\.primaryLabel: color])
-    ThemeFonts(fonts)
+    ThemeFonts([\.body: ThemeFont(font)])
 }
 ```
 
@@ -298,13 +309,13 @@ extension ThemeColors {
 }
 ```
 
-**Font mappings contain `ThemeFont` instead of `Font`**, so that they can be used in UIKit and AppKit. Text styles you leave out now use Apple's default font:
+**Fonts are set as `ThemeFont` instead of `Font`**, so that they can be used in UIKit and AppKit. Like colors, they need a backslash. `Theme.FontMap` is removed. Text styles you leave out now use Apple's default font:
 
 ```swift
 ThemeFonts([
-    .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle), // before: Font.custom(…)
-    .headline: .system(.headline),                                              // before: Font.headline
-    .body: ThemeFont(.system(size: 17, design: .serif)),                        // any other Font
+    \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle), // before: Font.custom(…)
+    \.headline: .system(.headline),                                              // before: Font.headline
+    \.body: ThemeFont(.system(size: 17, design: .serif)),                        // any other Font
 ])
 ```
 
@@ -312,7 +323,7 @@ ThemeFonts([
 
 | Before | After |
 |---|---|
-| `.themeFont(.body)` | `.font(theme.fonts.body)` or `.font(.themeFont(for: .body))` |
+| `.themeFont(.body)` | `.font(theme.fonts.body)` or `.font(.themeFont(for: \.body))` |
 | `.themeColor(for: .primaryLabel)` | `.themeColor(for: \.primaryLabel)` |
 | `Color.themeColor(for: .primaryLabel)` | `theme.colors.primaryLabel` or `.themeColor(for: \.primaryLabel)` |
 | `@Environment(\.theme)` is optional | It is not optional. Using its values without setting a theme is a programmer error. |

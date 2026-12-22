@@ -9,7 +9,7 @@
 
 /// A group of design tokens of the same kind, for example all spacings.
 ///
-/// ``ThemeColors`` is the group of all colors. Use this protocol to theme anything besides colors and fonts:
+/// Colors and fonts are the groups ``ThemeColors`` and ``ThemeFonts``. Use this protocol to theme anything else:
 ///
 /// ```swift
 /// struct ThemeSpacing: ThemeTokenGroup {
@@ -42,9 +42,14 @@
 ///         .padding(theme.spacing.medium)
 /// }
 /// ```
+///
+/// A group can return a different type than the one it stores. Implement ``output(for:)`` to convert the values.
 public protocol ThemeTokenGroup: Sendable {
     /// The type of the values in this group.
     associatedtype Value: Equatable & Sendable
+
+    /// The type a theme returns for the tokens of this group. It is ``Value`` unless you implement ``output(for:)``.
+    associatedtype Output = Value
 
     /// The type of the tokens in this group.
     typealias Token = ThemeToken<Self>
@@ -54,6 +59,34 @@ public protocol ThemeTokenGroup: Sendable {
 
     /// Create a group with a value for each token.
     init(values: [ThemeToken<Self>: Value])
+
+    /// Convert a value of this group to the type a theme returns.
+    ///
+    /// Implement it if you want to store a different type than the one you use in your views. For example, a `Double` can be
+    /// decoded from JSON, but an `Animation` cannot:
+    ///
+    /// ```swift
+    /// struct ThemeAnimation: ThemeTokenGroup {
+    ///     var values: [ThemeToken<ThemeAnimation>: Double]
+    ///
+    ///     var short: Token { Token("short", default: 0.2) }
+    ///
+    ///     static func output(for value: Double) -> Animation {
+    ///         .easeInOut(duration: value)
+    ///     }
+    /// }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - value: The value set in the theme or the default value of the token.
+    static func output(for value: Value) -> Output
+}
+
+// MARK: - Default output
+extension ThemeTokenGroup where Output == Value {
+    public static func output(for value: Value) -> Value {
+        value
+    }
 }
 
 // MARK: - Initializer
@@ -110,20 +143,15 @@ public struct GroupValues<Group: ThemeTokenGroup> {
     /// Get the value of a token that is declared as a property of the group.
     ///
     /// It is a programmer error if neither the theme nor the token define a value.
-    public subscript(dynamicMember keyPath: KeyPath<Group, ThemeToken<Group>>) -> Group.Value {
+    public subscript(dynamicMember keyPath: KeyPath<Group, ThemeToken<Group>>) -> Group.Output {
         self[Group.token(keyPath)]
     }
 
     /// Get the value of a token.
     ///
     /// It is a programmer error if neither the theme nor the token define a value.
-    public subscript(_ token: ThemeToken<Group>) -> Group.Value {
-        guard let value = theme.value(for: token) else {
-            fatalError(
-                "No value for token '\(token.name)' of '\(Group.self)' found in theme named '\(theme.name)'. Please make sure that all themes cover all available tokens or add a default value to the token. This is a programmer error"
-            )
-        }
-        return value
+    public subscript(_ token: ThemeToken<Group>) -> Group.Output {
+        Group.output(for: theme.requiredValue(for: token))
     }
 
     /// Get the value of a token that is only known at runtime.
@@ -131,7 +159,7 @@ public struct GroupValues<Group: ThemeTokenGroup> {
     /// - Parameters:
     ///   - name: The name of the token.
     /// - Returns: The value set in the theme. Returns nil if there is none, even if a token with this name has a default value.
-    public subscript(_ name: String) -> Group.Value? {
-        theme.value(for: ThemeToken<Group>(name))
+    public subscript(_ name: String) -> Group.Output? {
+        theme.value(for: ThemeToken<Group>(name)).map(Group.output)
     }
 }

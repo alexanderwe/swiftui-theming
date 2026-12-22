@@ -33,8 +33,8 @@ final class CardUIView: UIStackView {
         super.layoutSubviews()
         guard let theme = traitCollection.theme else { return }
 
-        titleLabel.font = .themeFont(for: .headline, compatibleWith: traitCollection)
-        subtitleLabel.font = .themeFont(for: .body, compatibleWith: traitCollection)
+        titleLabel.font = .themeFont(for: \.headline, compatibleWith: traitCollection)
+        subtitleLabel.font = .themeFont(for: \.body, compatibleWith: traitCollection)
 
         spacing = theme.spacing.small
         directionalLayoutMargins = NSDirectionalEdgeInsets(

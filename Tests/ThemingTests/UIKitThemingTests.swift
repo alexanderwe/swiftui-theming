@@ -65,7 +65,7 @@ struct UIKitThemingTests {
 
         override func layoutSubviews() {
             super.layoutSubviews()
-            font = .themeFont(for: .body, compatibleWith: traitCollection)
+            font = .themeFont(for: \.body, compatibleWith: traitCollection)
             spacing = traitCollection.theme?.spacing.small
         }
     }
@@ -192,7 +192,7 @@ struct UIKitThemingTests {
             // Then
             #expect(await eventually { view.layer.backgroundColor == UIColor(color).cgColor })
             #expect(await eventually { view.spacing == spacing })
-            #expect(view.font == .themeFont(for: .body, compatibleWith: view.traitCollection))
+            #expect(view.font == .themeFont(for: \.body, compatibleWith: view.traitCollection))
             #expect(view.font?.familyName == "Courier")
         }
 
@@ -247,6 +247,21 @@ struct UIKitThemingTests {
         #expect(await eventually { pixel(of: window.layer, x: 100, y: 100) == "001" })
     }
     #endif
+
+    @Test("Fonts that are not a text style are available as UIFont")
+    func additionalFont() {
+        // Given
+        let traits = UITraitCollection(preferredContentSizeCategory: .large)
+        let courier = ThemeFont.custom("Courier", size: 20, relativeTo: .title)
+        let themedTraits = traits.modifyingTraits { $0.theme = .red.adding { ThemeFonts([\.price: courier]) } }
+
+        // Then
+        #expect(
+            UIFont.themeFont(for: \.price, compatibleWith: traits)
+                == .preferredFont(forTextStyle: .title1, compatibleWith: traits)
+        )
+        #expect(UIFont.themeFont(for: \.price, compatibleWith: themedTraits).familyName == "Courier")
+    }
 
     @available(iOS 26, tvOS 26, visionOS 26, *)
     @Test(

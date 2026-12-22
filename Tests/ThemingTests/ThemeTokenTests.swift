@@ -46,14 +46,14 @@ struct ThemeTokenTests {
         // Given
         @ThemeBuilder var shared: ThemeContent {
             ThemeColors([\.primaryGroupedBackground: .mock(light: .mockRed, dark: .mockRed)])
-            ThemeFonts([.body: .system(.title), .callout: .system(.caption)])
+            ThemeFonts([\.body: .system(.title), \.callout: .system(.caption)])
             ThemeSpacing([\.small: 5, \.medium: 6])
         }
 
         // When
         let theme = Theme(name: "Shared") {
             shared
-            ThemeFonts([.body: .system(.footnote)])
+            ThemeFonts([\.body: .system(.footnote)])
             ThemeSpacing([\.medium: 60])
         }
 
@@ -111,6 +111,33 @@ struct ThemeTokenTests {
         #expect(theme.colors.primaryGroupedBackground == red)
         #expect(theme.removing(named: ["accent"], from: ThemeColors.self) == .red)
         #expect(theme.removing([\.primaryGroupedBackground], from: ThemeColors.self).colors["primaryGroupedBackground"] == nil)
+    }
+
+    @Test("Fonts are tokens")
+    func fonts() {
+        // Given
+        let courier = ThemeFont.custom("Courier", size: 20, relativeTo: .title)
+        let theme = Theme.red.adding { ThemeFonts([\.price: courier]) }
+
+        // Then
+        #expect(Theme.red.fonts.price == .title)
+        #expect(theme.fonts.price == courier.font)
+        #expect(theme.fonts["price"] == courier.font)
+        #expect(theme.fonts.body == Theme.red.fonts.body)
+        #expect(theme.removing([\.price], from: ThemeFonts.self) == .red)
+        #expect(theme.removing([\.body], from: ThemeFonts.self).fonts.body == .body)
+    }
+
+    @Test("Groups can return a different type than the one they store")
+    func output() {
+        // Given
+        let theme = Theme(name: "Animated") { ThemeAnimation(named: ["short": 0.5, "long": 2]) }
+
+        // Then
+        #expect(Theme.red.animation.short == .linear(duration: 0.25))
+        #expect(theme.animation.short == .linear(duration: 0.5))
+        #expect(theme.animation["long"] == .linear(duration: 2))
+        #expect(theme.animation["unknown"] == nil)
     }
 
     // MARK: - Runtime changes
@@ -183,7 +210,7 @@ struct ThemeTokenTests {
         #expect(theme != .mock(name: "B", color: .mockRed, spacing: 1))
         #expect(theme != .mock(name: "A", color: .mockBlue, spacing: 1))
         #expect(theme != .mock(name: "A", color: .mockRed, spacing: 2))
-        #expect(theme != theme.adding { ThemeFonts([.body: .system(.title)]) })
+        #expect(theme != theme.adding { ThemeFonts([\.body: .system(.title)]) })
         #expect(theme != theme.adding { ThemeRadius([\.small: 1]) })
         #expect(theme != Theme(name: "A") {})
     }
@@ -220,8 +247,8 @@ struct ThemeTokenTests {
                 Text("Hello World").font(theme.fonts.body)
             }
         }
-        let small = size(of: Text("Hello World").font(.themeFont(for: .body)), theme: .red)
-        let large = size(of: Text("Hello World").font(.themeFont(for: .body)), theme: .blue)
+        let small = size(of: Text("Hello World").font(.themeFont(for: \.body)), theme: .red)
+        let large = size(of: Text("Hello World").font(.themeFont(for: \.body)), theme: .blue)
 
         // Then
         #expect(small == size(of: ThemedView(), theme: .red))

@@ -6,7 +6,7 @@
 //
 
 #if canImport(UIKit) && !os(watchOS)
-public import SwiftUI
+import SwiftUI
 public import UIKit
 
 // MARK: - ThemeTrait
@@ -113,21 +113,44 @@ extension UIColor {
 
 // MARK: - UIFont
 extension UIFont {
-    /// Get the font of the active theme for a text style.
+    /// Get a font of the active theme.
     ///
     /// Fonts are not dynamic. Set them in `layoutSubviews()`, which UIKit calls again if the theme or the dynamic type size
     /// changes.
     ///
     /// - Parameters:
-    ///   - style: The text style of the font.
+    ///   - token: The token of the font to be used.
     ///   - traitCollection: The trait collection containing the theme and the dynamic type size.
     /// - Returns: The font of the theme. Returns the system font if there is no active theme.
     public static func themeFont(
-        for style: Font.TextStyle,
+        for token: ThemeFonts.Token,
         compatibleWith traitCollection: UITraitCollection
     ) -> UIFont {
-        let themeFont = traitCollection.theme?.themeFont(for: style) ?? .system(style)
-        return themeFont.uiFont(for: style, compatibleWith: traitCollection)
+        let themeFont = traitCollection.theme?.requiredValue(for: token) ?? token.defaultValue ?? .system(token.textStyle)
+        return themeFont.uiFont(for: token.textStyle, compatibleWith: traitCollection)
+    }
+
+    /// Get a font of the active theme.
+    ///
+    /// Fonts are not dynamic. Set them in `layoutSubviews()`, which UIKit calls again if the theme or the dynamic type size
+    /// changes:
+    ///
+    /// ```swift
+    /// override func layoutSubviews() {
+    ///     super.layoutSubviews()
+    ///     label.font = .themeFont(for: \.body, compatibleWith: traitCollection)
+    /// }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - keyPath: The font to be used, a text style or a font that is declared in an extension of ``ThemeFonts``.
+    ///   - traitCollection: The trait collection containing the theme and the dynamic type size.
+    /// - Returns: The font of the theme. Returns the system font if there is no active theme.
+    public static func themeFont(
+        for keyPath: KeyPath<ThemeFonts, ThemeFonts.Token>,
+        compatibleWith traitCollection: UITraitCollection
+    ) -> UIFont {
+        themeFont(for: ThemeFonts.token(keyPath), compatibleWith: traitCollection)
     }
 }
 

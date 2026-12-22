@@ -35,7 +35,7 @@ UIKit calls `layoutSubviews()` again if the theme changes. See <doc:CustomTokens
 ```swift
 override func layoutSubviews() {
     super.layoutSubviews()
-    label.font = .themeFont(for: .body, compatibleWith: traitCollection)
+    label.font = .themeFont(for: \.body, compatibleWith: traitCollection)
     stackView.spacing = traitCollection.theme?.spacing.small ?? 0
 }
 ```
@@ -84,7 +84,7 @@ func updateNSView(_ nsView: MyView, context: Context) {
 ```swift
 override func layout() {
     super.layout()
-    label.font = .themeFont(for: .body, in: self)
+    label.font = .themeFont(for: \.body, in: self)
     stackView.spacing = effectiveTheme?.spacing.small ?? 0
 }
 ```

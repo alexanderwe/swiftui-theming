@@ -21,7 +21,7 @@ struct FooterText: View {
     // MARK: - Body
     var body: some View {
         Text(text)
-            .font(.themeFont(for: .footnote))
+            .font(.themeFont(for: \.footnote))
             .foregroundStyle(.themeColor(for: \.secondaryLabel))
             .frame(maxWidth: .infinity, alignment: .leading)
     }
