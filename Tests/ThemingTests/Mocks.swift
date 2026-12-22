@@ -38,7 +38,9 @@ extension Theme {
         ]
         #endif
 
-        return Theme(name: "Default", colors: colors)
+        return Theme(name: "Default") {
+            ThemeColors(colors)
+        }
     }
 
     private static func createCustomTheme() -> Theme {
@@ -57,6 +59,8 @@ extension Theme {
             .primaryGroupedBackground: ThemeColor(lightColor: .red, darkColor: .blue),
         ]
         #endif
-        return Theme(name: "Custom", colors: colors)
+        return Theme(name: "Custom") {
+            ThemeColors(colors)
+        }
     }
 }
