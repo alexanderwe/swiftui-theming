@@ -11,7 +11,7 @@ on:
 jobs:
   test:
     name: Test ${{ matrix.platform }}
-    runs-on: macos-27
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:

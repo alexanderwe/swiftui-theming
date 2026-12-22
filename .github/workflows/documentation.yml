@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build-and-push-documentation:
-    runs-on: macos-27
+    runs-on: xcode-27
 
     steps:
       - name: Select Xcode 27.3
