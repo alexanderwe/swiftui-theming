@@ -46,7 +46,7 @@ public struct ThemeFonts: ThemeTokenGroup {
 extension ThemeFonts {
     public var largeTitle: Token { Token("largeTitle", default: .system(.largeTitle)) }
     public var title: Token { Token("title", default: .system(.title)) }
-    public var title2: Token { Token("title2", default: .system(.title)) }
+    public var title2: Token { Token("title2", default: .system(.title2)) }
     public var title3: Token { Token("title3", default: .system(.title3)) }
     public var headline: Token { Token("headline", default: .system(.headline)) }
     public var subheadline: Token { Token("subheadline", default: .system(.subheadline)) }

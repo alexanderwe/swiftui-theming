@@ -92,7 +92,7 @@ struct ThemeTokenTests {
                 fonts.largeTitle, fonts.title, fonts.title2, fonts.title3, fonts.headline, fonts.subheadline, fonts.body,
                 fonts.callout, fonts.footnote, fonts.caption, fonts.caption2,
             ] == [
-                .largeTitle, .title, .title, .title3, .headline, .subheadline, .body, .callout, .footnote, .caption, .caption2,
+                .largeTitle, .title, .title2, .title3, .headline, .subheadline, .body, .callout, .footnote, .caption, .caption2,
             ]
         )
     }

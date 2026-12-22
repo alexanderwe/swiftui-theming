@@ -327,6 +327,7 @@ ThemeFonts([
 | `.themeColor(for: .primaryLabel)` | `.themeColor(for: \.primaryLabel)` |
 | `Color.themeColor(for: .primaryLabel)` | `theme.colors.primaryLabel` or `.themeColor(for: \.primaryLabel)` |
 | `@Environment(\.theme)` is optional | It is not optional. Using its values without setting a theme is a programmer error. |
+| `title2` uses Apple's `title` font by default | `title2` uses Apple's `title2` font by default |
 | Themes are equal if their names are equal | Themes are equal if their names and values are equal |
 
 ## Documentation

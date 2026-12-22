@@ -18,7 +18,7 @@ struct ThemeFontTests {
         arguments: [
             (tokens.largeTitle, Font.largeTitle),
             (tokens.title, Font.title),
-            (tokens.title2, Font.title),
+            (tokens.title2, Font.title2),
             (tokens.title3, Font.title3),
             (tokens.headline, Font.headline),
             (tokens.body, Font.body),
