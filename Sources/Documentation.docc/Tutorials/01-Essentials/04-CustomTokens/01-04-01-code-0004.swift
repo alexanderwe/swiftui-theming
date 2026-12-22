@@ -19,6 +19,6 @@ struct ThemeCornerRadius: ThemeTokenGroup {
 
 // MARK: - Theme
 extension Theme {
-    var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
-    var cornerRadius: GroupValues<ThemeCornerRadius> { self[ThemeCornerRadius.self] }
+    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    var cornerRadius: ThemeValues<ThemeCornerRadius> { self[ThemeCornerRadius.self] }
 }

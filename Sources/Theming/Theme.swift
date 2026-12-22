@@ -100,12 +100,12 @@ public struct Theme: Sendable, Identifiable {
     /// Text("Hello World")
     ///     .foregroundStyle(theme.colors.primaryLabel)
     /// ```
-    public var colors: GroupValues<ThemeColors> {
+    public var colors: ThemeValues<ThemeColors> {
         self[ThemeColors.self]
     }
 
     /// The fonts of the theme.
-    public var fonts: GroupValues<ThemeFonts> {
+    public var fonts: ThemeValues<ThemeFonts> {
         self[ThemeFonts.self]
     }
 
@@ -115,11 +115,11 @@ public struct Theme: Sendable, Identifiable {
     ///
     /// ```swift
     /// extension Theme {
-    ///     var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    ///     var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
     /// }
     /// ```
-    public subscript<Group: ThemeTokenGroup>(_: Group.Type) -> GroupValues<Group> {
-        GroupValues(theme: self)
+    public subscript<Group: ThemeTokenGroup>(_: Group.Type) -> ThemeValues<Group> {
+        ThemeValues(theme: self)
     }
 
     // MARK: - Changing values

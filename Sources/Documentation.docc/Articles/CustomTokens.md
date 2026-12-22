@@ -20,7 +20,7 @@ struct ThemeSpacing: ThemeTokenGroup {
 }
 
 extension Theme {
-    var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
 }
 ```
 
@@ -130,7 +130,7 @@ struct ThemeAnimation: ThemeTokenGroup {
 }
 
 extension Theme {
-    var animation: GroupValues<ThemeAnimation> { self[ThemeAnimation.self] }
+    var animation: ThemeValues<ThemeAnimation> { self[ThemeAnimation.self] }
 }
 ```
 

@@ -35,9 +35,9 @@ struct ThemeAnimation: ThemeTokenGroup {
 }
 
 extension Theme {
-    var animation: GroupValues<ThemeAnimation> { self[ThemeAnimation.self] }
-    var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
-    var radius: GroupValues<ThemeRadius> { self[ThemeRadius.self] }
+    var animation: ThemeValues<ThemeAnimation> { self[ThemeAnimation.self] }
+    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    var radius: ThemeValues<ThemeRadius> { self[ThemeRadius.self] }
 }
 
 // MARK: - Mocked Colors

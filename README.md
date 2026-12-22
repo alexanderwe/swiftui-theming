@@ -185,7 +185,7 @@ struct ThemeSpacing: ThemeTokenGroup {
 }
 
 extension Theme {
-    var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
 }
 ```
 

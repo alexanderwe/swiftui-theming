@@ -20,7 +20,7 @@
 /// }
 ///
 /// extension Theme {
-///     var spacing: GroupValues<ThemeSpacing> { self[ThemeSpacing.self] }
+///     var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
 /// }
 /// ```
 ///
@@ -130,14 +130,14 @@ extension ThemeTokenGroup {
     }
 }
 
-// MARK: - GroupValues
+// MARK: - ThemeValues
 
 /// The values of a ``ThemeTokenGroup`` in a specific ``Theme``.
 ///
 /// Tokens that are declared in code are available as properties, for example `theme.spacing.small`. Use a name to access tokens
 /// that are only known at runtime, for example `theme.spacing["hero"]`.
 @dynamicMemberLookup
-public struct GroupValues<Group: ThemeTokenGroup> {
+public struct ThemeValues<Group: ThemeTokenGroup> {
     let theme: Theme
 
     /// Get the value of a token that is declared as a property of the group.
