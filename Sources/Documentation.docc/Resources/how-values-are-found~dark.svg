@@ -54,13 +54,8 @@
   <rect class="box error" x="0" y="349" width="240" height="64" rx="12"/>
   <text class="title error-text" x="14" y="376">Crash</text>
   <text class="note" x="14" y="398">Set a value or add a default value</text>
-  <rect class="box" x="500" y="142" width="180" height="168" rx="12"/>
-  <text class="code bold" x="514" y="169">output(for:)</text>
-  <text class="note" x="514" y="203">ThemeSpacing</text>
-  <text class="" x="514" y="223">CGFloat stays the same</text>
-  <text class="note" x="514" y="260">ThemeFonts</text>
-  <text class="" x="514" y="280">ThemeFont → Font</text>
-  <path class="arrow" d="M590 314V341" marker-end="url(#head)"/>
-  <rect class="box" x="500" y="349" width="180" height="64" rx="12"/>
-  <text class="code" x="514" y="386">.padding(<tspan class="accent">6</tspan>)</text>
+  <rect class="box" x="500" y="142" width="180" height="64" rx="12"/>
+  <text class="code" x="514" y="179">.padding(<tspan class="accent">6</tspan>)</text>
+  <rect class="box" x="500" y="246" width="180" height="64" rx="12"/>
+  <text class="code" x="514" y="283">.padding(4)</text>
 </svg>

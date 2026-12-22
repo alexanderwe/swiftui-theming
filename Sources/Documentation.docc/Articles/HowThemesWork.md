@@ -14,17 +14,16 @@ The diagram follows a single value, the token `small`, from its declaration to a
 4. **Get the theme:** SwiftUI views read the theme from the environment, UIKit views from their traits and AppKit views from `effectiveTheme`. See <doc:UIKitAndAppKit>.
 5. **Access a token:** `theme.spacing` returns ``/Theming/ThemeValues``, which connect a group with a theme. That is why you can write `theme.spacing.small`, although `small` is declared in `ThemeSpacing`.
 6. **Find the value:** The value of the theme is used. If there is none, the default value is used. If there is no default value either, this is a programmer error and the app crashes.
-7. **Use it:** The result is a regular value, in this case a `CGFloat`. You can pass it to the existing modifiers of SwiftUI, for example `padding(_:)`.
+7. **Use it:** The result is a regular value, in this case a `CGFloat`. You can pass it to the existing modifiers of SwiftUI, for example `padding(_:)`. A group can also return a different type than the one it stores, see <doc:CustomTokens#Return-a-different-type>.
 
 ## How a Value Is Found
 
-This diagram shows steps 5 to 7 in more detail:
+This diagram shows in more detail how the value of `small` is found:
 
-![A flow diagram. A view accesses theme.spacing.small. ThemeValues finds the token small, which has the default value 4. If the theme has a value, in this case 6, it is used. Otherwise, the default value 4 is used. If there is no default value either, the app crashes. The function output(for:) converts the value that was found. A CGFloat of ThemeSpacing stays the same, a ThemeFont of ThemeFonts becomes a Font. The view uses the value 6.](how-values-are-found)
+![A flow diagram. A view accesses theme.spacing.small. ThemeValues finds the token small, which has the default value 4. If the theme has a value, in this case 6, the view uses it. Otherwise, the view uses the default value 4. If there is no default value either, the app crashes.](how-values-are-found)
 
 - **The theme comes first:** The default value is only used if the theme does not set the token.
 - **A missing value is a programmer error:** The app crashes, and the message contains the names of the token, its group and the theme. Set the value in all themes or add a default value to the token.
-- **You can get a different type than you set:** You set a ``/Theming/ThemeFont`` in the theme, but `theme.fonts.body` returns a `Font`. Your own groups can convert their values as well, see ``/Theming/ThemeTokenGroup/output(for:)``.
 
 Tokens that are only known at runtime do not crash. If the theme does not contain the name, `theme.spacing["hero"]` returns `nil`.
 
