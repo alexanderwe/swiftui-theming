@@ -2,40 +2,40 @@
 //  ThemeManagerTests.swift
 //  ThemingTests
 //
-//  Created by Weiß, Alexander on 03.01.25.
+//  Created by Weiß, Alexander on 22.12.26.
 //
 
 import Testing
-@testable import Theming
+import Theming
 
 @MainActor
 struct ThemeManagerTests {
     @Test("Selected Theme is correctly set")
     func themeSelection() {
         // Given
-        let themeManager = ThemeManager(initialTheme: .default)
+        let themeManager = ThemeManager(initialTheme: .red)
 
         // When
-        themeManager.selectedTheme = .custom
+        themeManager.selectedTheme = .blue
 
         // Then
-        #expect(themeManager.selectedTheme.id == Theme.custom.name)
+        #expect(themeManager.selectedTheme.id == Theme.blue.name)
     }
 
     @Test("Observation reports every theme until the target is deallocated")
     func observation() async {
         // Given
         final class Target: Sendable {}
-        let themeManager = ThemeManager(initialTheme: .default)
+        let themeManager = ThemeManager(initialTheme: .red)
         var target: Target? = Target()
         var names: [String] = []
         if let target {
             themeManager.observe(target) { _, theme in names.append(theme.name) }
         }
-        #expect(names == ["Default"])
+        #expect(names == ["Red"])
 
         // When
-        themeManager.selectedTheme = .custom
+        themeManager.selectedTheme = .blue
         #expect(await eventually { names.count == 2 })
         themeManager.selectedTheme = .red
         #expect(await eventually { names.count == 3 })
@@ -44,7 +44,7 @@ struct ThemeManagerTests {
         try? await Task.sleep(for: .milliseconds(100))
 
         // Then
-        #expect(names == ["Default", "Custom", "Red"])
+        #expect(names == ["Red", "Blue", "Red"])
         #expect(target == nil)
     }
 }

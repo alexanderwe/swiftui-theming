@@ -15,20 +15,15 @@ import Testing
 @Suite(.serialized)
 struct AdaptiveColorTests {
     // MARK: - Mocks
-    final class Recorder {
+    final class UpdateRecorder {
         var updates: Int = 0
         var childUpdates: Int = 0
         var isThemeEqual: Bool = false
     }
 
-    @Observable
-    final class Counter {
-        var value: Int = 0
-    }
-
     struct ChildView: View {
         let color: ThemeColor
-        let recorder: Recorder
+        let recorder: UpdateRecorder
 
         var body: some View {
             let _ = recorder.childUpdates += 1
@@ -39,7 +34,7 @@ struct AdaptiveColorTests {
     /// Shows the same color in different ways, each 20 points wide. The last one always uses dark mode.
     struct StripesView: View {
         @Environment(\.theme) private var theme
-        let recorder: Recorder
+        let recorder: UpdateRecorder
         let counter: Counter
 
         var body: some View {
@@ -60,7 +55,7 @@ struct AdaptiveColorTests {
         }
     }
 
-    private let recorder: Recorder = Recorder()
+    private let recorder: UpdateRecorder = UpdateRecorder()
     private let counter: Counter = Counter()
 
     private var rootView: some View {
