@@ -17,52 +17,45 @@ extension Theme {
 // MARK: - Theme creation
 extension Theme {
     private static func createDefaultTheme() -> Theme {
-        let colors: Theme.ColorMap
+        Theme(name: "Default") {
+            #if os(watchOS)
+            ThemeColors([
+                \.primaryLabel: ThemeColor(darkColor: .white, darkHighContrast: .white),
+                \.primaryGroupedBackground: ThemeColor(darkColor: .black, darkHighContrast: .black),
+            ])
+            #else
+            ThemeColors([
+                \.primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
+                \.primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
+            ])
+            #endif
 
-        #if os(iOS) || os(visionOS)
-        colors = [
-            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
-            .primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
-        ]
-        #elseif os(watchOS)
-        colors = [
-            .primaryLabel: ThemeColor(darkColor: .white, darkHighContrast: .white),
-            .primaryGroupedBackground: ThemeColor(darkColor: .black, darkHighContrast: .black),
-        ]
-        #elseif os(macOS) || os(tvOS)
-        colors = [
-            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
-            .primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
-        ]
-        #endif
-        return Theme(name: "Default", colors: colors)
+            // Fonts and spacings use their default values.
+        }
     }
 
     private static func createCustomTheme() -> Theme {
-        let colors: Theme.ColorMap
+        return Theme(name: "Custom") {
+            #if os(watchOS)
+            ThemeColors([
+                \.primaryLabel: ThemeColor(darkColor: .red, darkHighContrast: .red),
+                \.primaryGroupedBackground: ThemeColor(darkColor: .blue, darkHighContrast: .purple),
+            ])
+            #else
+            ThemeColors([
+                \.primaryLabel: ThemeColor(lightColor: .blue, darkColor: .red),
+                \.primaryGroupedBackground: ThemeColor(lightColor: .red, darkColor: .blue),
+            ])
+            #endif
 
-        #if os(iOS) || os(visionOS)
-        colors = [
-            .primaryLabel: ThemeColor(lightColor: .blue, darkColor: .red),
-            .primaryGroupedBackground: ThemeColor(lightColor: .red, darkColor: .blue),
-        ]
-        #elseif os(watchOS)
-        colors = [
-            .primaryLabel: ThemeColor(darkColor: .red, darkHighContrast: .red),
-            .primaryGroupedBackground: ThemeColor(darkColor: .blue, darkHighContrast: .purple),
-        ]
-        #elseif os(macOS) || os(tvOS)
-        colors = [
-            .primaryLabel: ThemeColor(lightColor: .blue, darkColor: .red),
-            .primaryGroupedBackground: ThemeColor(lightColor: .red, darkColor: .blue),
-        ]
-        #endif
+            ThemeFonts([
+                .largeTitle: .custom("FuzzyBubbles-Regular", size: 34, relativeTo: .largeTitle),
+                .body: .custom("FuzzyBubbles-Regular", size: 17, relativeTo: .body),
+            ])
 
-        let fonts: Theme.FontMap = [
-            .largeTitle: Font.custom("FuzzyBubbles-Regular", size: 34, relativeTo: .largeTitle),
-            .body: Font.custom("FuzzyBubbles-Regular", size: 17, relativeTo: .body),
-        ]
+            ThemeSpacing([\.small: 8, \.medium: 16, \.large: 32])
 
-        return Theme(name: "Custom", colors: colors, fonts: fonts)
+            ThemeCornerRadius([\.card: 24])
+        }
     }
 }

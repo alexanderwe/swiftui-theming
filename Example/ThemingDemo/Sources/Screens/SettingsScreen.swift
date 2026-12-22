@@ -36,7 +36,7 @@ struct SettingsScreen: View {
             }
             #if os(iOS) || os(visionOS) || os(macOS)
             .scrollContentBackground(.hidden)
-            .background(.themeColor(for: .primaryGroupedBackground))
+            .background(.themeColor(for: \.primaryGroupedBackground))
             #endif
             .navigationTitle("Settings")
             #if os(iOS) || os(visionOS)
