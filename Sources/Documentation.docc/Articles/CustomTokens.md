@@ -102,13 +102,11 @@ The changes only apply to this theme. Other themes keep their own values.
 
 ## Colors at runtime
 
-Colors work the same way:
+``/Theming/ThemeColors`` is a token group as well, so colors work the same way:
 
 ```swift
-let promotion = ThemeColorStyle(name: "promotion")
-
 let theme = theme.adding {
-    ThemeColors([promotion: ThemeColor(lightColor: .orange, darkColor: .yellow)])
+    ThemeColors(named: ["promotion": ThemeColor(lightColor: .orange, darkColor: .yellow)])
 }
 
 theme.colors["promotion"] ?? theme.colors.primaryLabel

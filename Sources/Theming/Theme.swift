@@ -95,8 +95,15 @@ public struct Theme: Sendable, Identifiable {
     // MARK: - Accessing values
 
     /// The colors of the theme.
-    public var colors: ColorValues {
-        ColorValues(theme: self)
+    ///
+    /// Each ``ThemeColor`` is a shape style that adapts to light and dark mode, contrast and interface level where it is used:
+    ///
+    /// ```swift
+    /// Text("Hello World")
+    ///     .foregroundStyle(theme.colors.primaryLabel)
+    /// ```
+    public var colors: GroupValues<ThemeColors> {
+        self[ThemeColors.self]
     }
 
     /// The fonts of the theme.
@@ -177,12 +184,6 @@ public struct Theme: Sendable, Identifiable {
         return (content.groups[ObjectIdentifier(Group.self)] as? Group)?.values[token] ?? token.defaultValue
     }
 
-    /// Get the color for a style. Returns nil if no matching color is found.
-    func color(for style: ThemeColorStyle) -> ThemeColor? {
-        failIfMissing()
-        return content.colors[style]
-    }
-
     /// Get the font for a text style.
     func font(for style: Font.TextStyle) -> Font {
         themeFont(for: style).font
@@ -204,9 +205,6 @@ public struct Theme: Sendable, Identifiable {
 
 // MARK: - Typealias
 extension Theme {
-    /// A mapping from ``ThemeColorStyle`` to ``ThemeColor``
-    public typealias ColorMap = [ThemeColorStyle: ThemeColor]
-
     /// A mapping from ``/SwiftUI/Font/TextStyle`` to ``ThemeFont``
     public typealias FontMap = [Font.TextStyle: ThemeFont]
 }

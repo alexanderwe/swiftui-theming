@@ -30,23 +30,23 @@ let package = Package(
 
 > Note: Be sure to checkout <doc:MeetSwiftUITheming> for an interactive tutorial.
 
-### Step 1: Define Color Styles
+### Step 1: Define Colors
 
-Before creating a new theme, define the color styles available in your app:
+Before creating a new theme, define the colors available in your app:
 
 ```swift
 import Theming
 
 extension ThemeColors {
     /// The color of primary labels
-    var primaryLabel: ThemeColorStyle { ThemeColorStyle(name: "primaryLabel") }
+    var primaryLabel: Token { Token("primaryLabel") }
     // Define additional colors as needed
 }
 ```
 
 ### Step 2: Create a Theme
 
-With color styles defined, create a theme. It has a name and consists of ``/Theming/ThemeColors``, ``/Theming/ThemeFonts`` and your own token groups. Depending on your needs you may need different colors on different platforms, since not all ``/Theming/ThemeColor`` variants are available on all platforms. You can use `#if os(…)` directly inside of the theme.
+With your colors defined, create a theme. It has a name and consists of ``/Theming/ThemeColors``, ``/Theming/ThemeFonts`` and your own token groups. Depending on your needs you may need different colors on different platforms, since not all ``/Theming/ThemeColor`` variants are available on all platforms. You can use `#if os(…)` directly inside of the theme.
 
 ```swift
 import Theming

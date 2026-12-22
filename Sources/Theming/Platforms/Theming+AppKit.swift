@@ -81,14 +81,14 @@ extension NSColor {
     /// of a layer in `updateLayer()`, which is called again if the theme changes.
     ///
     /// - Parameters:
-    ///   - style: The color style to be used.
+    ///   - token: The token of the color to be used.
     ///   - view: The view that shows the color, or one of its superviews. AppKit does not tell a color where it is used.
     /// - Returns: A dynamic color. It is clear as long as the view has no theme.
-    public static func themeColor(for style: ThemeColorStyle, in view: NSView) -> NSColor {
+    public static func themeColor(for token: ThemeColors.Token, in view: NSView) -> NSColor {
         let theme = ThemeObserver.observe(view).currentTheme
 
         return NSColor(name: nil) { @Sendable appearance in
-            theme.value.map { NSColor($0.colors[style].resolve(with: appearance.themeTraits)) } ?? .clear
+            theme.value.map { NSColor($0.colors[token].resolve(with: appearance.themeTraits)) } ?? .clear
         }
     }
 
@@ -98,8 +98,8 @@ extension NSColor {
     ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
     ///   - view: The view that shows the color, or one of its superviews. AppKit does not tell a color where it is used.
     /// - Returns: A dynamic color. It is clear as long as the view has no theme.
-    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColorStyle>, in view: NSView) -> NSColor {
-        themeColor(for: ThemeColorStyle(keyPath), in: view)
+    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColors.Token>, in view: NSView) -> NSColor {
+        themeColor(for: ThemeColors.token(keyPath), in: view)
     }
 }
 

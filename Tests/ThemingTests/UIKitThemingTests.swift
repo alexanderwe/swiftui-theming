@@ -180,7 +180,7 @@ struct UIKitThemingTests {
         // Given
         let viewController = UIViewController()
         let view = LayoutView(frame: CGRect(x: 0, y: 0, width: 50, height: 50))
-        view.backgroundColor = .themeColor(for: .primaryGroupedBackground)
+        view.backgroundColor = .themeColor(for: \.primaryGroupedBackground)
         viewController.view.addSubview(view)
         #expect(view.traitCollection.theme == nil)
         let window = makeWindow(viewController)
@@ -233,9 +233,9 @@ struct UIKitThemingTests {
         let window = makeWindow(
             UIHostingController(
                 rootView: Rectangle()
-                    .fill(.themeColor(for: .primaryGroupedBackground))
+                    .fill(.themeColor(for: \.primaryGroupedBackground))
                     .ignoresSafeArea()
-                    .environment(\.theme, Theme(name: "Elevated") { ThemeColors([.primaryGroupedBackground: themeColor]) })
+                    .environment(\.theme, Theme(name: "Elevated") { ThemeColors([\.primaryGroupedBackground: themeColor]) })
             )
         )
         #expect(await eventually { pixel(of: window.layer, x: 100, y: 100) == "100" })

@@ -9,7 +9,7 @@
 
 /// A group of design tokens of the same kind, for example all spacings.
 ///
-/// Use this protocol to theme anything besides colors and fonts:
+/// ``ThemeColors`` is the group of all colors. Use this protocol to theme anything besides colors and fonts:
 ///
 /// ```swift
 /// struct ThemeSpacing: ThemeTokenGroup {
@@ -111,7 +111,13 @@ public struct GroupValues<Group: ThemeTokenGroup> {
     ///
     /// It is a programmer error if neither the theme nor the token define a value.
     public subscript(dynamicMember keyPath: KeyPath<Group, ThemeToken<Group>>) -> Group.Value {
-        let token = Group.token(keyPath)
+        self[Group.token(keyPath)]
+    }
+
+    /// Get the value of a token.
+    ///
+    /// It is a programmer error if neither the theme nor the token define a value.
+    public subscript(_ token: ThemeToken<Group>) -> Group.Value {
         guard let value = theme.value(for: token) else {
             fatalError(
                 "No value for token '\(token.name)' of '\(Group.self)' found in theme named '\(theme.name)'. Please make sure that all themes cover all available tokens or add a default value to the token. This is a programmer error"

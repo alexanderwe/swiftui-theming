@@ -255,16 +255,16 @@ extension Color {
 /// It is used to resolve a theme color when `themeColor(for:)` is used.
 public struct ThemeColorShapeStyle: ShapeStyle {
     // MARK: - Private Properties
-    private let style: ThemeColorStyle
+    private let token: ThemeColors.Token
 
     // MARK: - Initialisers
-    public init(style: ThemeColorStyle) {
-        self.style = style
+    public init(token: ThemeColors.Token) {
+        self.token = token
     }
 
     // MARK: - Resolve
     public func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-        environment.theme.colors[style]
+        environment.theme.colors[token]
     }
 }
 
@@ -272,10 +272,10 @@ extension ShapeStyle where Self == ThemeColorShapeStyle {
     /// A context-dependent theme color shape suitable for use in UI elements.
     ///
     /// - Parameters:
-    ///   - style: The color style to be used.
-    /// - Returns: A shape base on the current environment and color style.
-    public static func themeColor(for style: ThemeColorStyle) -> ThemeColorShapeStyle {
-        ThemeColorShapeStyle(style: style)
+    ///   - token: The token of the color to be used.
+    /// - Returns: A shape based on the current environment and color.
+    public static func themeColor(for token: ThemeColors.Token) -> ThemeColorShapeStyle {
+        ThemeColorShapeStyle(token: token)
     }
 
     /// A context-dependent theme color shape suitable for use in UI elements.
@@ -287,8 +287,8 @@ extension ShapeStyle where Self == ThemeColorShapeStyle {
     ///
     /// - Parameters:
     ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
-    /// - Returns: A shape base on the current environment and color style.
-    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColorStyle>) -> ThemeColorShapeStyle {
-        ThemeColorShapeStyle(style: ThemeColorStyle(keyPath))
+    /// - Returns: A shape based on the current environment and color.
+    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColors.Token>) -> ThemeColorShapeStyle {
+        ThemeColorShapeStyle(token: ThemeColors.token(keyPath))
     }
 }

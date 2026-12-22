@@ -10,15 +10,15 @@ import Theming
 
 // MARK: - Colors
 extension ThemeColors {
-    var background: ThemeColorStyle { ThemeColorStyle(name: "background") }
-    var cardBackground: ThemeColorStyle { ThemeColorStyle(name: "cardBackground") }
-    var primaryLabel: ThemeColorStyle { ThemeColorStyle(name: "primaryLabel") }
-    var secondaryLabel: ThemeColorStyle { ThemeColorStyle(name: "secondaryLabel") }
+    var background: Token { Token("background") }
+    var cardBackground: Token { Token("cardBackground") }
+    var primaryLabel: Token { Token("primaryLabel") }
+    var secondaryLabel: Token { Token("secondaryLabel") }
 
     /// The color of buttons and highlighted areas.
-    var accent: ThemeColorStyle { ThemeColorStyle(name: "accent") }
+    var accent: Token { Token("accent") }
     /// The color of content on top of the accent color.
-    var onAccent: ThemeColorStyle { ThemeColorStyle(name: "onAccent") }
+    var onAccent: Token { Token("onAccent") }
 }
 
 // MARK: - Spacing

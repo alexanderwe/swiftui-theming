@@ -31,7 +31,7 @@ struct AppKitThemingTests {
         }
 
         override func draw(_: NSRect) {
-            drawnColor = NSColor.themeColor(for: .primaryGroupedBackground, in: self).usingColorSpace(.sRGB)
+            drawnColor = NSColor.themeColor(for: \.primaryGroupedBackground, in: self).usingColorSpace(.sRGB)
         }
     }
 
@@ -390,7 +390,7 @@ struct AppKitThemingTests {
         autoreleasepool {
             let view = NSView()
             weakView = view
-            _ = NSColor.themeColor(for: .primaryGroupedBackground, in: view)
+            _ = NSColor.themeColor(for: \.primaryGroupedBackground, in: view)
             view.theme = .red
             window.contentView?.addSubview(view)
             view.removeFromSuperview()
@@ -414,11 +414,11 @@ struct AppKitThemingTests {
     func appearance(name: NSAppearance.Name, expectedRed: CGFloat) throws {
         // Given
         let theme = Theme(name: "Adaptive") {
-            ThemeColors([.primaryGroupedBackground: ThemeColor(lightColor: .mockRed, darkColor: .mockBlue)])
+            ThemeColors([\.primaryGroupedBackground: ThemeColor(lightColor: .mockRed, darkColor: .mockBlue)])
         }
         let view = NSView()
         view.theme = theme
-        let color = NSColor.themeColor(for: .primaryGroupedBackground, in: view)
+        let color = NSColor.themeColor(for: \.primaryGroupedBackground, in: view)
 
         // When
         var resolvedColor: NSColor?
@@ -448,7 +448,7 @@ struct AppKitThemingTests {
     func backgroundThread() async {
         // Given
         let view = NSView()
-        let color = NSColor.themeColor(for: .primaryGroupedBackground, in: view)
+        let color = NSColor.themeColor(for: \.primaryGroupedBackground, in: view)
         #expect(color.usingColorSpace(.sRGB)?.alphaComponent == 0)
         view.theme = .blue
 

@@ -89,11 +89,11 @@ extension UIColor {
     /// resolves colors before a view is added to a window.
     ///
     /// - Parameters:
-    ///   - style: The color style to be used.
+    ///   - token: The token of the color to be used.
     /// - Returns: A dynamic color.
-    public static func themeColor(for style: ThemeColorStyle) -> UIColor {
+    public static func themeColor(for token: ThemeColors.Token) -> UIColor {
         UIColor { traits in
-            traits.theme.map { UIColor($0.colors[style].resolve(with: traits.themeTraits)) } ?? .clear
+            traits.theme.map { UIColor($0.colors[token].resolve(with: traits.themeTraits)) } ?? .clear
         }
     }
 
@@ -106,8 +106,8 @@ extension UIColor {
     /// - Parameters:
     ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
     /// - Returns: A dynamic color. It is clear as long as there is no active theme.
-    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColorStyle>) -> UIColor {
-        themeColor(for: ThemeColorStyle(keyPath))
+    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColors.Token>) -> UIColor {
+        themeColor(for: ThemeColors.token(keyPath))
     }
 }
 

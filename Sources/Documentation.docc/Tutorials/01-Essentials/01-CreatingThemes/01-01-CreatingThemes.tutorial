@@ -28,13 +28,13 @@
            }
             
             @Step {
-               With the foundational setup complete, proceed to define your colors. Start by creating a new file named `ThemeColors.swift`. This file will define all the color styles your app supports, typically derived from your app's design guidelines. Each color style is uniquely identified by a name. 
+               With the foundational setup complete, proceed to define your colors. Start by creating a new file named `ThemeColors.swift`. This file will define all the colors your app supports, typically derived from your app's design guidelines. Each color is a token that is uniquely identified by its name. 
                
                @Code(name: "ThemesColors.swift", file: 01-01-01-code-0003.swift)
            }
             
             @Step {
-                Next, create the theme and give it a meaningful name. Use `ThemeColors` to link the color styles to their corresponding colors. 
+                Next, create the theme and give it a meaningful name. Use `ThemeColors` to set the value of each color. 
                 
                 @Code(name: "Themes.swift", file: 01-01-01-code-0004.swift)
             }

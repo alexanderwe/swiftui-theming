@@ -46,23 +46,23 @@ Then, add it to your target dependencies:
 
 ## Basic Usage
 
-### Step 1: Define Color Styles
+### Step 1: Define Colors
 
-Before creating a new theme, define the color styles available in your app:
+Before creating a new theme, define the colors available in your app:
 
 ```swift
 import Theming
 
 extension ThemeColors {
     /// The color of primary labels
-    var primaryLabel: ThemeColorStyle { ThemeColorStyle(name: "primaryLabel") }
+    var primaryLabel: Token { Token("primaryLabel") }
     // Define additional colors as needed
 }
 ```
 
 ### Step 2: Create a Theme
 
-With color styles defined, create a theme:
+With your colors defined, create a theme:
 
 ```swift
 import Theming
@@ -271,24 +271,30 @@ func updateNSView(_ nsView: MyView, context: Context) {
 
 ## Upgrading from 0.2
 
-**Themes are created with a builder.** Color and font mappings move into `ThemeColors` and `ThemeFonts`:
+**Themes are created with a builder.** Colors and fonts move into `ThemeColors` and `ThemeFonts`:
 
 ```swift
 // Before
-Theme(name: "Default", colors: colors, fonts: fonts)
+Theme(name: "Default", colors: [.primaryLabel: color], fonts: fonts)
 
 // After
 Theme(name: "Default") {
-    ThemeColors(colors)
+    ThemeColors([\.primaryLabel: color])
     ThemeFonts(fonts)
 }
 ```
 
-**Colors are declared as properties of `ThemeColors`**, which makes them available as `theme.colors.primaryLabel`. Existing static properties keep working with `ThemeColors` and `.themeColor(for:)`, you can reuse them:
+**Colors are declared as properties of `ThemeColors`**, which makes them available as `theme.colors.primaryLabel`. `ThemeColorStyle` is removed. Colors are tokens now, like your own spacings:
 
 ```swift
+// Before
+extension ThemeColorStyle {
+    static let primaryLabel: Self = Self(name: "primaryLabel")
+}
+
+// After
 extension ThemeColors {
-    var primaryLabel: ThemeColorStyle { .primaryLabel }
+    var primaryLabel: Token { Token("primaryLabel") }
 }
 ```
 
@@ -307,6 +313,7 @@ ThemeFonts([
 | Before | After |
 |---|---|
 | `.themeFont(.body)` | `.font(theme.fonts.body)` or `.font(.themeFont(for: .body))` |
+| `.themeColor(for: .primaryLabel)` | `.themeColor(for: \.primaryLabel)` |
 | `Color.themeColor(for: .primaryLabel)` | `theme.colors.primaryLabel` or `.themeColor(for: \.primaryLabel)` |
 | `@Environment(\.theme)` is optional | It is not optional. Using its values without setting a theme is a programmer error. |
 | Themes are equal if their names are equal | Themes are equal if their names and values are equal |

@@ -30,8 +30,7 @@ extension Theme {
 
 // MARK: - Mocked Colors
 extension ThemeColors {
-    /// The same style as the static property, which is how styles were declared before.
-    var primaryGroupedBackground: ThemeColorStyle { .primaryGroupedBackground }
+    var primaryGroupedBackground: Token { Token("primaryGroupedBackground") }
 }
 
 // MARK: - Mocked Themes

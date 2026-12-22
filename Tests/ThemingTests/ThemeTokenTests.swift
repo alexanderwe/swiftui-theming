@@ -36,7 +36,7 @@ struct ThemeTokenTests {
         #expect(Theme.red.spacing["small"] == 4)
         #expect(Theme.red.radius["small"] == nil)
         #expect(Theme.red.spacing["unknown"] == nil)
-        #expect(Theme.red.colors["primaryBackground"] == Theme.red.colors.primaryGroupedBackground)
+        #expect(Theme.red.colors["primaryGroupedBackground"] == Theme.red.colors.primaryGroupedBackground)
         #expect(Theme.red.colors["unknown"] == nil)
     }
 
@@ -45,7 +45,7 @@ struct ThemeTokenTests {
     func builder() {
         // Given
         @ThemeBuilder var shared: ThemeContent {
-            ThemeColors([.primaryGroupedBackground: .mock(light: .mockRed, dark: .mockRed)])
+            ThemeColors([\.primaryGroupedBackground: .mock(light: .mockRed, dark: .mockRed)])
             ThemeFonts([.body: .system(.title), .callout: .system(.caption)])
             ThemeSpacing([\.small: 5, \.medium: 6])
         }
@@ -97,15 +97,20 @@ struct ThemeTokenTests {
         )
     }
 
-    @Test("Color styles can be declared as property of the colors or as static property")
-    func colorStyleDeclarations() {
-        let color = ThemeColor.mock(light: .mockRed, dark: .mockBlue)
-        let theme = Theme(name: "Property") { ThemeColors([\.primaryGroupedBackground: color]) }
-        let staticTheme = Theme(name: "Property") { ThemeColors([.primaryGroupedBackground: color]) }
+    @Test("Colors are tokens")
+    func colors() {
+        // Given
+        let red = ThemeColor.mock(light: .mockRed, dark: .mockRed)
+        let blue = ThemeColor.mock(light: .mockBlue, dark: .mockBlue)
+        let accent = ThemeColors.Token("accent", default: blue)
+        let theme = Theme.red.adding { ThemeColors(values: [accent: red]) }
 
-        #expect(theme == staticTheme)
-        #expect(theme.colors.primaryGroupedBackground == color)
-        #expect(theme.colors[.primaryGroupedBackground] == color)
+        // Then
+        #expect(Theme.red.colors[accent] == blue)
+        #expect(theme.colors[accent] == red)
+        #expect(theme.colors.primaryGroupedBackground == red)
+        #expect(theme.removing(named: ["accent"], from: ThemeColors.self) == .red)
+        #expect(theme.removing([\.primaryGroupedBackground], from: ThemeColors.self).colors["primaryGroupedBackground"] == nil)
     }
 
     // MARK: - Runtime changes
@@ -118,7 +123,7 @@ struct ThemeTokenTests {
         // When
         let theme = Theme.red.adding {
             ThemeSpacing(named: spacings)
-            ThemeColors([ThemeColorStyle(name: "promotion"): .mock(light: .mockBlue, dark: .mockBlue)])
+            ThemeColors(named: ["promotion": .mock(light: .mockBlue, dark: .mockBlue)])
         }
 
         // Then

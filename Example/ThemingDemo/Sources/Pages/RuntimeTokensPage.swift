@@ -60,7 +60,7 @@ struct RuntimeTokensPage: View {
         var theme = theme
         if isColorAdded {
             theme = theme.adding {
-                ThemeColors([ThemeColorStyle(name: "promotion"): ThemeColor(lightColor: color, darkColor: color)])
+                ThemeColors(named: ["promotion": ThemeColor(lightColor: color, darkColor: color)])
             }
         }
         if isSpacingRemoved {
