@@ -8,7 +8,10 @@ extension Theme {
 // MARK: - Theme creation
 extension Theme {
     private static func createDefaultTheme() -> Theme {
-        // Color mapping
-        let colors: Theme.ColorMap = // your color setup
+        Theme(name: "Default") {
+            ThemeColors([
+                ...your colors,
+            ])
+        }
     }
 }

@@ -37,31 +37,30 @@ Before creating a new theme, define the color styles available in your app:
 ```swift
 import Theming
 
-extension ThemeColorStyle {
-    /// A style for primary labels
-    static let primaryLabel: Self = Self(name: "primaryLabel")
-    // Define additional styles as needed
+extension ThemeColors {
+    /// The color of primary labels
+    var primaryLabel: ThemeColorStyle { ThemeColorStyle(name: "primaryLabel") }
+    // Define additional colors as needed
 }
 ```
 
 ### Step 2: Create a Theme
 
-With color styles defined, implement a method to create a theme. Each theme requires to at least have a name and a color mapping. Depending on your needs you may need different mappings on different platforms since not all color ``/Theming/ThemeColor`` variants are available on all platforms.
+With color styles defined, create a theme. It has a name and consists of ``/Theming/ThemeColors``, ``/Theming/ThemeFonts`` and your own token groups. Depending on your needs you may need different colors on different platforms, since not all ``/Theming/ThemeColor`` variants are available on all platforms. You can use `#if os(…)` directly inside of the theme.
 
 ```swift
 import Theming
-// MARK: - Available Themes
-extension Theme {
-    static let `default`: Theme = .createDefaultTheme()
-}
 
-// MARK: - Theme Creation
 extension Theme {
-    private static func createDefaultTheme() -> Theme {
-        let colors: Theme.ColorMap = [
-            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary)
-        ]
-        return Theme(name: "Default", colors: colors)
+    static let `default`: Theme = Theme(name: "Default") {
+        ThemeColors([
+            \.primaryLabel: ThemeColor(lightColor: .black, darkColor: .white),
+        ])
+
+        // Optional, text styles you leave out use Apple's default font
+        ThemeFonts([
+            .largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+        ])
     }
 }
 ```
@@ -91,19 +90,41 @@ struct MyApp: App {
 }
 ```
 
-### Step 2: Access Theme Colors in Views
+### Step 2: Use the Theme in Views
 
-Use the `.themeColor` method to apply theme colors in your SwiftUI views:
+Read the active theme from the environment:
 
 ```swift
 struct ContentView: View {
+    @Environment(\.theme) private var theme
+
     var body: some View {
         Text("Hello World")
-            .foregroundStyle(.themeColor(for: .primaryLabel))
+            .font(theme.fonts.largeTitle)
+            .foregroundStyle(theme.colors.primaryLabel)
     }
 }
 ```
 
+Views that only need a color or a font can also use them without reading the theme:
+
+```swift
+Text("Hello World")
+    .font(.themeFont(for: .largeTitle))
+    .foregroundStyle(.themeColor(for: \.primaryLabel))
+```
+
+Theme colors are shape styles. Convert them if a `Color` is required, for example in gradients and shadows:
+
+```swift
+.shadow(color: Color(theme.colors.primaryLabel), radius: 4)
+```
+
+
+## Next steps
+
+- Theme spacings, corner radii and more with <doc:CustomTokens>.
+- Use your themes outside of SwiftUI with <doc:UIKitAndAppKit>.
 
 ## SwiftUI previews 
 
@@ -111,18 +132,18 @@ In order to test your themes in SwiftUI previews, you can either inject a ``/The
 
 ```swift
 #Preview(
-    traits: .withThemeManager(ThemeManager(initialTheme: .createDefaultTheme()))
+    traits: .withThemeManager(ThemeManager(initialTheme: .default))
 ) {
     Text("Hello, world!")
-            .foregroundStyle(.themeColor(for: .primaryLabel))
+            .foregroundStyle(.themeColor(for: \.primaryLabel))
 }
 ```
 
 ```swift
 #Preview(
-    traits: .withTheme(.createDefaultTheme())
+    traits: .withTheme(.default)
 ) {
     Text("Hello, world!")
-            .foregroundStyle(.themeColor(for: .primaryLabel))
+            .foregroundStyle(.themeColor(for: \.primaryLabel))
 }
 ```

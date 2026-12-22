@@ -16,7 +16,7 @@
             }
             
             @Step {
-                Each theme requires a name, a color mapping table, and optionally, a font mapping table. While the font mapping table is optional, the name and color mapping table are mandatory.
+                Each theme has a name and consists of colors and, optionally, fonts and your own tokens such as spacings. If you do not define any fonts, Apple's default fonts are used.
                 
                 @Code(name: "Themes.swift", file: 01-01-01-code-0001.swift)
             }
@@ -28,27 +28,21 @@
            }
             
             @Step {
-               With the foundational setup complete, proceed to create color mappings. Start by creating a new file named `ThemeColors.swift`. This file will define all the color styles your app supports, typically derived from your app's design guidelines. Each color style is uniquely identified by a name. 
+               With the foundational setup complete, proceed to define your colors. Start by creating a new file named `ThemeColors.swift`. This file will define all the color styles your app supports, typically derived from your app's design guidelines. Each color style is uniquely identified by a name. 
                
                @Code(name: "ThemesColors.swift", file: 01-01-01-code-0003.swift)
            }
             
             @Step {
-                Next, configure the mapping table to link color styles to their corresponding colors. 
+                Next, create the theme and give it a meaningful name. Use `ThemeColors` to link the color styles to their corresponding colors. 
                 
                 @Code(name: "Themes.swift", file: 01-01-01-code-0004.swift)
             }
             
             @Step {
-                If your app supports multiple platforms, you may need to create different mappings, as not all color variants are available across every platform. This also allows you to define distinct color sets tailored to each platform. 
+                If your app supports multiple platforms, you may need to define different colors, as not all color variants are available across every platform. This also allows you to define distinct color sets tailored to each platform. 
                 
                 @Code(name: "Themes.swift", file: 01-01-01-code-0005.swift)
-            }
-            
-            @Step {
-                Finally, create a theme instance, give it a meaningful name, and assign the color mapping you have defined. 
-                
-                @Code(name: "Themes.swift", file: 01-01-01-code-0006.swift)
             }
             
             @Step(isOptional: true) {
