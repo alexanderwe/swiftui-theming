@@ -13,12 +13,42 @@ extension Theme {
     static func createForestTheme() -> Theme {
         Theme(name: "Forest") {
             ThemeColors([
-                \.background: ThemeColor(lightColor: Color(hex: 0xE6ECD8), darkColor: Color(hex: 0x101812)),
-                \.cardBackground: ThemeColor(lightColor: Color(hex: 0xF9FAF0), darkColor: Color(hex: 0x1C271F)),
-                \.primaryLabel: ThemeColor(lightColor: Color(hex: 0x1B2A1F), darkColor: Color(hex: 0xE9F0E0)),
-                \.secondaryLabel: ThemeColor(lightColor: Color(hex: 0x4F5E4D), darkColor: Color(hex: 0xA7B7A3)),
-                \.accent: ThemeColor(lightColor: Color(hex: 0x2C6239), darkColor: Color(hex: 0x8FCB8D)),
-                \.onAccent: ThemeColor(lightColor: Color(hex: 0xF6FAEC), darkColor: Color(hex: 0x0F2012)),
+                \.background: ThemeColor(
+                    lightColor: Color(hex: 0xE6ECD8),
+                    lightHighContrast: Color(hex: 0xD5DEC2),
+                    darkColor: Color(hex: 0x101812),
+                    darkHighContrast: Color(hex: 0x050A06)
+                ),
+                \.cardBackground: ThemeColor(
+                    lightColor: Color(hex: 0xF9FAF0),
+                    lightHighContrast: Color(hex: 0xFFFFFF),
+                    darkColor: Color(hex: 0x1C271F),
+                    darkHighContrast: Color(hex: 0x18221B)
+                ),
+                \.primaryLabel: ThemeColor(
+                    lightColor: Color(hex: 0x1B2A1F),
+                    lightHighContrast: Color(hex: 0x0A140D),
+                    darkColor: Color(hex: 0xE9F0E0),
+                    darkHighContrast: Color(hex: 0xFFFFFF)
+                ),
+                \.secondaryLabel: ThemeColor(
+                    lightColor: Color(hex: 0x4F5E4D),
+                    lightHighContrast: Color(hex: 0x2C3A2B),
+                    darkColor: Color(hex: 0xA7B7A3),
+                    darkHighContrast: Color(hex: 0xD3E0CF)
+                ),
+                \.accent: ThemeColor(
+                    lightColor: Color(hex: 0x2C6239),
+                    lightHighContrast: Color(hex: 0x14401F),
+                    darkColor: Color(hex: 0x8FCB8D),
+                    darkHighContrast: Color(hex: 0xBCEBBA)
+                ),
+                \.onAccent: ThemeColor(
+                    lightColor: Color(hex: 0xF6FAEC),
+                    lightHighContrast: Color(hex: 0xFFFFFF),
+                    darkColor: Color(hex: 0x0F2012),
+                    darkHighContrast: Color(hex: 0x000000)
+                ),
             ])
 
             ThemeFonts { .system($0, design: .serif) }
