@@ -9,23 +9,58 @@ import SwiftUI
 import Theming
 
 struct ContentView: View {
-    var body: some View {
-        #if os(macOS)
-        HomeScreen()
-        #else
-        TabView {
-            Tab("Home", systemImage: "house") {
-                HomeScreen()
-            }
+    // MARK: - Environment Properties
+    @Environment(\.theme) private var theme
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
 
-            Tab("Settings", systemImage: "gear") {
-                SettingsScreen()
+    // MARK: - State Properties
+    #if os(macOS)
+    @State private var selectedPage: Page? = .colors
+    #else
+    @State private var selectedPage: Page?
+    #endif
+
+    // MARK: - Body
+    var body: some View {
+        NavigationSplitView {
+            sidebar
+        } detail: {
+            NavigationStack {
+                (selectedPage ?? .colors).content
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) {
+                            ThemePicker()
+                        }
+                    }
             }
         }
+        #if !os(tvOS) // Focused controls always have a white background on tvOS.
+        .tint(theme.colors.accent)
         #endif
+    }
+
+    // MARK: - Sidebar
+    private var sidebar: some View {
+        List(Page.allCases, selection: $selectedPage) { page in
+            NavigationLink(value: page) {
+                Label(page.rawValue, systemImage: page.systemImage)
+            }
+            #if os(iOS)
+            .foregroundStyle(page == selectedPage ? theme.colors.onAccent : theme.colors.primaryLabel)
+            .listRowBackground(horizontalSizeClass == .compact ? Color(theme.colors.cardBackground) : nil)
+            #endif
+        }
+        #if os(iOS)
+        .scrollContentBackground(.hidden)
+        .background(theme.colors.background)
+        #endif
+        .navigationTitle("Theming")
+        .navigationSplitViewColumnWidth(min: 200, ideal: 240)
     }
 }
 
-#Preview {
+#Preview(traits: .withThemeManager(ThemeManager(initialTheme: .classic))) {
     ContentView()
 }

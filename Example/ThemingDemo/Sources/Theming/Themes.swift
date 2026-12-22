@@ -10,52 +10,27 @@ import Theming
 
 // MARK: - Available Themes
 extension Theme {
-    static let `default`: Theme = .createDefaultTheme()
-    static let custom: Theme = .createCustomTheme()
+    static let classic: Theme = .createClassicTheme()
+    static let forest: Theme = .createForestTheme()
+    static let midnight: Theme = .createMidnightTheme()
+
+    static let all: [Theme] = [.classic, .forest, .midnight]
 }
 
-// MARK: - Theme creation
-extension Theme {
-    private static func createDefaultTheme() -> Theme {
-        Theme(name: "Default") {
-            #if os(watchOS)
-            ThemeColors([
-                \.primaryLabel: ThemeColor(darkColor: .white, darkHighContrast: .white),
-                \.primaryGroupedBackground: ThemeColor(darkColor: .black, darkHighContrast: .black),
-            ])
-            #else
-            ThemeColors([
-                \.primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
-                \.primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
-            ])
-            #endif
-
-            // Fonts and spacings use their default values.
-        }
+// MARK: - Helper
+extension ThemeFonts {
+    /// Creates a font for every text style of Apple.
+    init(_ font: (Font.TextStyle) -> Font) {
+        self.init(Dictionary(uniqueKeysWithValues: Font.TextStyle.allCases.map { ($0, ThemeFont(font($0))) }))
     }
+}
 
-    private static func createCustomTheme() -> Theme {
-        return Theme(name: "Custom") {
-            #if os(watchOS)
-            ThemeColors([
-                \.primaryLabel: ThemeColor(darkColor: .red, darkHighContrast: .red),
-                \.primaryGroupedBackground: ThemeColor(darkColor: .blue, darkHighContrast: .purple),
-            ])
-            #else
-            ThemeColors([
-                \.primaryLabel: ThemeColor(lightColor: .blue, darkColor: .red),
-                \.primaryGroupedBackground: ThemeColor(lightColor: .red, darkColor: .blue),
-            ])
-            #endif
-
-            ThemeFonts([
-                .largeTitle: .custom("FuzzyBubbles-Regular", size: 34, relativeTo: .largeTitle),
-                .body: .custom("FuzzyBubbles-Regular", size: 17, relativeTo: .body),
-            ])
-
-            ThemeSpacing([\.small: 8, \.medium: 16, \.large: 32])
-
-            ThemeCornerRadius([\.card: 24])
-        }
+extension Color {
+    init(hex: UInt32) {
+        self.init(
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255
+        )
     }
 }

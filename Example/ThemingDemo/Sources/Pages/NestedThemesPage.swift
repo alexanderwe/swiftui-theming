@@ -1,0 +1,80 @@
+//
+//  NestedThemesPage.swift
+//  ThemingDemo
+//
+//  Created by Weiß, Alexander on 22.12.26.
+//
+
+import SwiftUI
+import Theming
+
+/// Uses different themes at the same time.
+struct NestedThemesPage: View {
+    // MARK: - State Properties
+    @State private var sheetTheme: Theme = .midnight
+    @State private var isSheetPresented: Bool = false
+
+    // MARK: - Body
+    var body: some View {
+        ThemedForm(title: "Nested Themes") {
+            Section("Views") {
+                ForEach(Theme.all) { theme in
+                    SampleCard(title: theme.name, subtitle: "Has its own theme")
+                        .environment(\.theme, theme)
+                        .listRowBackground(Color(theme.colors.background))
+                }
+            }
+
+            Section {
+                Picker("Theme of the sheet", selection: $sheetTheme) {
+                    ForEach(Theme.all) { theme in
+                        Text(theme.name).tag(theme)
+                    }
+                }
+                Button("Open sheet") { isSheetPresented = true }
+                    #if !os(tvOS)
+                    .foregroundStyle(.themeColor(for: \.accent))
+                    #endif
+            } header: {
+                Text("Sheet")
+            } footer: {
+                FooterText("A sheet uses the theme of the view that opens it, unless it gets its own.")
+            }
+        }
+        .sheet(isPresented: $isSheetPresented) {
+            SheetPage()
+                .environment(\.theme, sheetTheme)
+        }
+    }
+}
+
+// MARK: - SheetPage
+private struct SheetPage: View {
+    // MARK: - Environment Properties
+    @Environment(\.theme) private var theme
+    @Environment(\.dismiss) private var dismiss
+
+    // MARK: - Body
+    var body: some View {
+        NavigationStack {
+            ThemedForm(title: theme.name) {
+                Text("This sheet has its own theme.")
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
+        }
+        #if !os(tvOS) // Focused controls always have a white background on tvOS.
+        .tint(theme.colors.accent)
+        #endif
+        #if os(macOS)
+        .frame(width: 360, height: 240)
+        #endif
+    }
+}
+
+#Preview(traits: .withTheme(.classic)) {
+    NestedThemesPage()
+}
