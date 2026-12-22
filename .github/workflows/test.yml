@@ -17,13 +17,13 @@ jobs:
       matrix:
         include:
           - platform: iOS
-            destination: "platform=iOS Simulator,OS=27.3,name=iPhone 18 Pro"
+            destination: "platform=iOS Simulator,OS=27.2,name=iPhone 18 Pro"
           - platform: watchOS
-            destination: "platform=watchOS Simulator,OS=27.3,name=Apple Watch Ultra 4 (49mm)"
+            destination: "platform=watchOS Simulator,OS=27.2,name=Apple Watch Ultra 4 (49mm)"
           - platform: visionOS
-            destination: "platform=visionOS Simulator,OS=27.3,name=Apple Vision Pro"
+            destination: "platform=visionOS Simulator,OS=27.2,name=Apple Vision Pro"
           - platform: tvOS
-            destination: "platform=tvOS Simulator,OS=27.3,name=Apple TV"
+            destination: "platform=tvOS Simulator,OS=27.2,name=Apple TV"
           - platform: macOS
             destination: "platform=macOS"
     steps:
