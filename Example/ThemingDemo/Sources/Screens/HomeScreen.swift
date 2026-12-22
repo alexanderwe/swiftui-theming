@@ -40,7 +40,7 @@ struct HomeScreen: View {
             }
             .navigationTitle("Home")
             #if os(iOS) || os(visionOS)
-                .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.inline)
             #endif
         }
     }

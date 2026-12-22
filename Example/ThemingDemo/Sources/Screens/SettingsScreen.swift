@@ -40,7 +40,7 @@ struct SettingsScreen: View {
             #endif
             .navigationTitle("Settings")
             #if os(iOS) || os(visionOS)
-                .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.inline)
             #endif
         }
     }
