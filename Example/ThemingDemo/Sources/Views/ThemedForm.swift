@@ -8,7 +8,7 @@
 import SwiftUI
 import Theming
 
-/// Applies the theme to a native form. All pages of the app use it.
+/// Applies the theme to a native form. All screens of the app use it.
 struct ThemedForm<Content: View>: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme

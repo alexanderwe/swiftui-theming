@@ -1,5 +1,5 @@
 //
-//  NestedThemesPage.swift
+//  NestedThemesScreen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -9,7 +9,7 @@ import SwiftUI
 import Theming
 
 /// Uses different themes at the same time.
-struct NestedThemesPage: View {
+struct NestedThemesScreen: View {
     // MARK: - State Properties
     @State private var sheetTheme: Theme = .midnight
     @State private var isSheetPresented: Bool = false
@@ -42,14 +42,14 @@ struct NestedThemesPage: View {
             }
         }
         .sheet(isPresented: $isSheetPresented) {
-            SheetPage()
+            SheetScreen()
                 .environment(\.theme, sheetTheme)
         }
     }
 }
 
-// MARK: - SheetPage
-private struct SheetPage: View {
+// MARK: - SheetScreen
+private struct SheetScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
@@ -76,5 +76,5 @@ private struct SheetPage: View {
 }
 
 #Preview(traits: .withTheme(.classic)) {
-    NestedThemesPage()
+    NestedThemesScreen()
 }

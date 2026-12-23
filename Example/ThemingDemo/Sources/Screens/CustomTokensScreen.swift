@@ -1,5 +1,5 @@
 //
-//  CustomTokensPage.swift
+//  CustomTokensScreen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -9,7 +9,7 @@ import SwiftUI
 import Theming
 
 /// Changes the custom tokens which are defined in `ThemeTokens.swift`.
-struct CustomTokensPage: View {
+struct CustomTokensScreen: View {
     enum Shadow: String, CaseIterable {
         case theme = "Theme"
         case none = "None"
@@ -90,5 +90,5 @@ struct CustomTokensPage: View {
 }
 
 #Preview(traits: .withTheme(.classic)) {
-    CustomTokensPage()
+    CustomTokensScreen()
 }

@@ -1,5 +1,5 @@
 //
-//  FontsPage.swift
+//  FontsScreen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -9,7 +9,7 @@ import SwiftUI
 import Theming
 
 /// Shows the fonts of the theme for all text styles.
-struct FontsPage: View {
+struct FontsScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
@@ -100,5 +100,5 @@ extension ThemeFonts {
 }
 
 #Preview(traits: .withTheme(.forest)) {
-    FontsPage()
+    FontsScreen()
 }

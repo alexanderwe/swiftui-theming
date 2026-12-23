@@ -1,5 +1,5 @@
 //
-//  RuntimeTokensPage.swift
+//  RuntimeTokensScreen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -9,7 +9,7 @@ import SwiftUI
 import Theming
 
 /// Adds and removes tokens while the app is running, for example because they come from a server.
-struct RuntimeTokensPage: View {
+struct RuntimeTokensScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
@@ -71,5 +71,5 @@ struct RuntimeTokensPage: View {
 }
 
 #Preview(traits: .withTheme(.forest)) {
-    RuntimeTokensPage()
+    RuntimeTokensScreen()
 }

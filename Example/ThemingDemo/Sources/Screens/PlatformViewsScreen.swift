@@ -1,5 +1,5 @@
 //
-//  PlatformViewsPage.swift
+//  PlatformViewsScreen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -9,10 +9,10 @@ import SwiftUI
 import Theming
 
 /// Passes the theme on to UIKit and AppKit, see `PlatformCardView.swift`.
-struct PlatformViewsPage: View {
+struct PlatformViewsScreen: View {
     // MARK: - Body
     var body: some View {
-        ThemedForm(title: Page.platformViews.rawValue) {
+        ThemedForm(title: Screen.platformViews.rawValue) {
             Section {
                 SampleCard(title: "SwiftUI", subtitle: "A VStack, drawn with the modifiers of SwiftUI")
                 PlatformCardView()
@@ -49,5 +49,5 @@ struct PlatformViewsPage: View {
 }
 
 #Preview(traits: .withTheme(.midnight)) {
-    PlatformViewsPage()
+    PlatformViewsScreen()
 }

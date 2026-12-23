@@ -1,5 +1,5 @@
 //
-//  ColorsPage.swift
+//  ColorsScreen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -9,7 +9,7 @@ import SwiftUI
 import Theming
 
 /// Shows the colors of the theme and how to use them.
-struct ColorsPage: View {
+struct ColorsScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
@@ -93,5 +93,5 @@ private struct ColorRow: View {
 }
 
 #Preview(traits: .withTheme(.classic)) {
-    ColorsPage()
+    ColorsScreen()
 }

@@ -1,5 +1,5 @@
 //
-//  Page.swift
+//  Screen.swift
 //  ThemingDemo
 //
 //  Created by Weiß, Alexander on 22.12.26.
@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-/// Every page shows one feature of the library.
-enum Page: String, CaseIterable, Identifiable {
+/// Every screen shows one feature of the library.
+enum Screen: String, CaseIterable, Identifiable {
     case colors = "Colors"
     case fonts = "Fonts"
     case customTokens = "Custom Tokens"
@@ -35,12 +35,12 @@ enum Page: String, CaseIterable, Identifiable {
 
     @MainActor @ViewBuilder var content: some View {
         switch self {
-        case .colors: ColorsPage()
-        case .fonts: FontsPage()
-        case .customTokens: CustomTokensPage()
-        case .runtimeTokens: RuntimeTokensPage()
-        case .nestedThemes: NestedThemesPage()
-        case .platformViews: PlatformViewsPage()
+        case .colors: ColorsScreen()
+        case .fonts: FontsScreen()
+        case .customTokens: CustomTokensScreen()
+        case .runtimeTokens: RuntimeTokensScreen()
+        case .nestedThemes: NestedThemesScreen()
+        case .platformViews: PlatformViewsScreen()
         }
     }
 }

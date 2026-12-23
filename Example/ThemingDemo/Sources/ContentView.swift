@@ -17,9 +17,9 @@ struct ContentView: View {
 
     // MARK: - State Properties
     #if os(macOS)
-    @State private var selectedPage: Page? = .colors
+    @State private var selectedScreen: Screen? = .colors
     #else
-    @State private var selectedPage: Page?
+    @State private var selectedScreen: Screen?
     #endif
 
     // MARK: - Body
@@ -28,7 +28,7 @@ struct ContentView: View {
             sidebar
         } detail: {
             NavigationStack {
-                (selectedPage ?? .colors).content
+                (selectedScreen ?? .colors).content
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
                             ThemePicker()
@@ -43,12 +43,12 @@ struct ContentView: View {
 
     // MARK: - Sidebar
     private var sidebar: some View {
-        List(Page.allCases, selection: $selectedPage) { page in
-            NavigationLink(value: page) {
-                Label(page.rawValue, systemImage: page.systemImage)
+        List(Screen.allCases, selection: $selectedScreen) { screen in
+            NavigationLink(value: screen) {
+                Label(screen.rawValue, systemImage: screen.systemImage)
             }
             #if os(iOS)
-            .foregroundStyle(page == selectedPage ? theme.colors.onAccent : theme.colors.primaryLabel)
+            .foregroundStyle(screen == selectedScreen ? theme.colors.onAccent : theme.colors.primaryLabel)
             .listRowBackground(horizontalSizeClass == .compact ? Color(theme.colors.cardBackground) : nil)
             #endif
         }
