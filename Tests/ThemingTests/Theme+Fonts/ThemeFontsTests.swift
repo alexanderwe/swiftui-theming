@@ -38,14 +38,14 @@ struct ThemeFontsTests {
     @Test("Fonts are tokens")
     func tokens() {
         // Given
-        let courier = ThemeFont.custom("Courier", size: 20, relativeTo: .title)
+        let courier = Font.custom("Courier", size: 20, relativeTo: .title)
         let theme = Theme.red.adding { ThemeFonts([\.price: courier]) }
 
         // Then
         #expect(Theme.red.fonts.price == .title)
         #expect(Theme.red.fonts.code == .caption.monospaced())
-        #expect(theme.fonts.price == courier.font)
-        #expect(theme.fonts["price"] == courier.font)
+        #expect(theme.fonts.price == courier)
+        #expect(theme.fonts["price"] == courier)
         #expect(theme.fonts.body == Theme.red.fonts.body)
         #expect(theme.removing([\.price], from: ThemeFonts.self) == .red)
         #expect(theme.removing([\.body], from: ThemeFonts.self).fonts.body == .body)

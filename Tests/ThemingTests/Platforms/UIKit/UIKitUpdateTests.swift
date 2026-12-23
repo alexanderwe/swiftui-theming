@@ -55,6 +55,25 @@ extension UIKitTests {
             #expect(await eventually { view.spacing == 11 })
         }
 
+        @Test("Fonts update if the dynamic type size changes")
+        func dynamicType() async {
+            // Given
+            let view = LayoutView(frame: CGRect(x: 0, y: 0, width: 50, height: 50))
+            let viewController = UIViewController()
+            viewController.view.addSubview(view)
+            let window = makeWindow(viewController)
+            window.traitOverrides.preferredContentSizeCategory = .large
+            window.traitOverrides.theme = .blue
+            #expect(await eventually { view.font?.pointSize == 20 })
+
+            // When
+            window.traitOverrides.preferredContentSizeCategory = .accessibilityExtraLarge
+
+            // Then
+            #expect(await eventually { view.font.map { $0.pointSize > 20 } ?? false })
+            #expect(view.font?.familyName == "Courier")
+        }
+
         @Test("Changed values are applied even if the name of the theme stays the same")
         func sameName() async {
             // Given

@@ -29,15 +29,11 @@ public import SwiftUI
 /// }
 /// ```
 ///
-/// A theme stores each font as ``ThemeFont``, so that it can be used in UIKit and AppKit, and returns it as `Font`.
+/// The fonts are available in UIKit and AppKit, too. SwiftUI converts them to a `UIFont` or `NSFont`.
 @ThemeTokenGroup
 public struct ThemeFonts: ThemeTokenGroup {
     /// The protocol is declared here, because Xcode does not suggest tokens in other modules if only the macro adds it.
-    public let values: ThemeValues<ThemeFont>
-
-    public static func output(for value: ThemeFont) -> Font {
-        value.font
-    }
+    public let values: ThemeValues<Font>
 }
 
 // MARK: - Text styles
@@ -63,25 +59,6 @@ extension ThemeFonts {
 extension ThemeFonts {
     /// Get the token that is declared by a property. Returns nil for calculated properties.
     static func token(_ keyPath: KeyPath<ThemeFonts, Font>) -> Token? {
-        token(keyPath, settingItTo: .system(.body))
-    }
-}
-
-extension ThemeToken where Group == ThemeFonts {
-    /// Create a new token with any SwiftUI font as its default value.
-    ///
-    /// - Parameters:
-    ///   - name: The name that identifies the token in its group.
-    ///   - defaultValue: The font used by themes that do not define a font for this token.
-    @_disfavoredOverload
-    public init(_ name: String, default defaultValue: Font) {
-        self.init(name, default: ThemeFont(defaultValue))
-    }
-
-    /// The text style of the default font, or `body` if there is none.
-    ///
-    /// UIKit and AppKit use its system font if there is no theme or if the font of the theme cannot be converted.
-    var textStyle: Font.TextStyle {
-        defaultValue?.textStyle ?? .body
+        token(keyPath, settingItTo: .body)
     }
 }

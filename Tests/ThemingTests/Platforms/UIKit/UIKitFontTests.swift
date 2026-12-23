@@ -18,14 +18,12 @@ extension UIKitTests {
         func additionalFont() {
             // Given
             let traits = UITraitCollection(preferredContentSizeCategory: .large)
-            let courier = ThemeFont.custom("Courier", size: 20, relativeTo: .title)
+            let courier = Font.custom("Courier", size: 20, relativeTo: .title)
             let themedTraits = traits.modifyingTraits { $0.theme = .red.adding { ThemeFonts([\.price: courier]) } }
 
             // Then
-            #expect(
-                UIFont.themeFont(for: \.price, compatibleWith: traits)
-                    == .preferredFont(forTextStyle: .title1, compatibleWith: traits)
-            )
+            let defaultFont = UIFont.themeFont(for: \.price, compatibleWith: traits)
+            #expect(isSame(defaultFont, .preferredFont(forTextStyle: .title1, compatibleWith: traits)))
             #expect(UIFont.themeFont(for: \.price, compatibleWith: themedTraits).familyName == "Courier")
         }
 
@@ -46,7 +44,6 @@ extension UIKitTests {
             #expect(themeColor.resolvedColor(with: darkTraits) == UIColor(Color.mockBlue))
         }
 
-        @available(iOS 26, tvOS 26, visionOS 26, *)
         @Test("Calculated fonts and colors are available in UIKit")
         func calculatedProperties() {
             // Given
@@ -57,32 +54,77 @@ extension UIKitTests {
             #expect(UIColor.themeColor(for: \.calculated).resolvedColor(with: traits) == UIColor(Color.mockRed))
         }
 
-        @available(iOS 26, tvOS 26, visionOS 26, *)
+        // MARK: - Conversion
         @Test(
-            "UIKit uses the same font as SwiftUI",
+            "Text styles are the same fonts as in UIKit",
             arguments: [
-                ThemeFont.system(.largeTitle),
-                .system(.body),
-                .custom("Courier", size: 17, relativeTo: .body),
-                ThemeFont(.system(size: 21, weight: .bold)),
+                (Font.system(.title), UIFont.TextStyle.title1),
+                (.system(.headline), .headline),
+                (.system(.body), .body),
+                (.system(.caption2), .caption2),
             ],
-            [(DynamicTypeSize.large, UIContentSizeCategory.large), (.accessibility3, .accessibilityExtraLarge)]
+            [UIContentSizeCategory.extraSmall, .large, .accessibilityExtraLarge]
         )
-        func platformFont(themeFont: ThemeFont, size: (swiftUI: DynamicTypeSize, uiKit: UIContentSizeCategory)) {
+        func textStyle(style: (swiftUI: Font, uiKit: UIFont.TextStyle), size: UIContentSizeCategory) {
             // Given
-            var environment = EnvironmentValues()
-            environment.dynamicTypeSize = size.swiftUI
-            let expected = themeFont.font.resolve(in: environment.fontResolutionContext).ctFont as UIFont
-
-            // When
-            let font = themeFont.uiFont(
-                for: .body,
-                compatibleWith: UITraitCollection(preferredContentSizeCategory: size.uiKit)
-            )
+            let traits = UITraitCollection(preferredContentSizeCategory: size)
+            let expected = UIFont.preferredFont(forTextStyle: style.uiKit, compatibleWith: traits)
 
             // Then
-            #expect(font.pointSize == expected.pointSize)
-            #expect(font.fontName == expected.fontName)
+            #expect(isSame(style.swiftUI.uiFont(compatibleWith: traits), expected))
+        }
+
+        @Test(
+            "Custom fonts scale with dynamic type",
+            arguments: [UIContentSizeCategory.extraSmall, .large, .accessibilityExtraLarge]
+        )
+        func customFont(size: UIContentSizeCategory) throws {
+            // Given
+            let traits = UITraitCollection(preferredContentSizeCategory: size)
+            let courier = try #require(UIFont(name: "Courier", size: 17))
+            let expected = UIFontMetrics(forTextStyle: .body).scaledFont(for: courier, compatibleWith: traits)
+
+            // Then
+            let font = Font.custom("Courier", size: 17, relativeTo: .body)
+            #expect(isSame(font.uiFont(compatibleWith: traits), expected))
+        }
+
+        @Test("The design and width of a font are kept", arguments: [UIFont.TextStyle.body, .caption2])
+        func designAndWidth(textStyle: UIFont.TextStyle) throws {
+            // Given
+            let traits = UITraitCollection(preferredContentSizeCategory: .large)
+            let descriptor = UIFont.preferredFont(forTextStyle: textStyle, compatibleWith: traits).fontDescriptor
+            let serifDescriptor = try #require(descriptor.withDesign(.serif))
+            let serif = UIFont(descriptor: serifDescriptor, size: 0)
+            let width: [UIFontDescriptor.TraitKey: Any] = [.width: Font.Width.condensed.value]
+            let condensed = UIFont(descriptor: descriptor.addingAttributes([.traits: width]), size: 0)
+
+            // Then
+            let style: Font.TextStyle = textStyle == .body ? .body : .caption2
+            #expect(isSame(Font.system(style, design: .serif).uiFont(compatibleWith: traits), serif))
+            #expect(isSame(Font.system(style).width(.condensed).uiFont(compatibleWith: traits), condensed))
+        }
+
+        @Test("Fonts are bolder if bold text is enabled")
+        func boldText() {
+            // Given
+            let traits = UITraitCollection(preferredContentSizeCategory: .large)
+            let boldTraits = traits.modifyingTraits { $0.legibilityWeight = .bold }
+
+            // Then
+            let font = Font.system(.body)
+            #expect(textWidth(font.uiFont(compatibleWith: boldTraits)) > textWidth(font.uiFont(compatibleWith: traits)))
+        }
+
+        // MARK: - Helpers
+        /// A font that SwiftUI converts is never equal to one of UIKit, even if they look the same.
+        private func isSame(_ font: UIFont, _ other: UIFont) -> Bool {
+            font.fontName == other.fontName && font.pointSize == other.pointSize
+        }
+
+        /// Bolder text is wider. The weight of the font itself does not contain the effect of bold text.
+        private func textWidth(_ font: UIFont) -> CGFloat {
+            NSAttributedString(string: "Hello World", attributes: [.font: font]).size().width
         }
     }
 }

@@ -39,7 +39,7 @@
             }
 
             @Step {
-                To incorporate custom fonts into a theme, add `ThemeFonts` to it. There is a token for each of Apple's text styles, which you can set to a `ThemeFont`. Text styles you leave out keep using Apple's default font.
+                To incorporate custom fonts into a theme, add `ThemeFonts` to it. There is a token for each of Apple's text styles, which you can set to any `Font`. Text styles you leave out keep using Apple's default font.
 
                 > Tip: Use `custom(_:size:relativeTo:)` to support dynamic type and ensure accessibility.
 

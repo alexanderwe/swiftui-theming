@@ -26,6 +26,8 @@ let package = Package(
 )
 ```
 
+The library requires iOS 26, macOS 26, tvOS 26, watchOS 26 or visionOS 26, and Xcode 26 to build it.
+
 The library contains macros. Xcode asks you to allow them the first time you build your app: click the error message and select **Trust & Enable**. If you build your app with `xcodebuild`, for example on a CI, add `-skipMacroValidation`.
 
 ## Create your first theme

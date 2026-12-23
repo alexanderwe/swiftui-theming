@@ -125,13 +125,13 @@ extension UIFont {
     /// - Parameters:
     ///   - token: The token of the font to be used.
     ///   - traitCollection: The trait collection containing the theme and the dynamic type size.
-    /// - Returns: The font of the theme. Returns the system font if there is no active theme.
+    /// - Returns: The font of the theme. Returns the default font of the token if there is no active theme.
     public static func themeFont(
         for token: ThemeFonts.Token,
         compatibleWith traitCollection: UITraitCollection
     ) -> UIFont {
-        let themeFont = traitCollection.theme?.fonts.value(for: token) ?? token.defaultValue ?? .system(token.textStyle)
-        return themeFont.uiFont(for: token.textStyle, compatibleWith: traitCollection)
+        let font = traitCollection.theme?.fonts[token] ?? token.defaultValue ?? .body
+        return font.uiFont(compatibleWith: traitCollection)
     }
 
     /// Get a font of the active theme.
@@ -149,79 +149,28 @@ extension UIFont {
     /// - Parameters:
     ///   - keyPath: The font to be used, a text style or a font that is declared in an extension of ``ThemeFonts``.
     ///   - traitCollection: The trait collection containing the theme and the dynamic type size.
-    /// - Returns: The font of the theme. Returns the system font if there is no active theme.
+    /// - Returns: The font of the theme. Returns the default font of the token if there is no active theme.
     public static func themeFont(
         for keyPath: KeyPath<ThemeFonts, Font>,
         compatibleWith traitCollection: UITraitCollection
     ) -> UIFont {
-        if let token = ThemeFonts.token(keyPath) {
-            return themeFont(for: token, compatibleWith: traitCollection)
-        }
-
-        let themeFont = traitCollection.theme.map { ThemeFont($0.fonts[keyPath: keyPath]) } ?? .system(.body)
-        return themeFont.uiFont(for: .body, compatibleWith: traitCollection)
+        let font = traitCollection.theme?.fonts[keyPath: keyPath] ?? ThemeFonts.token(keyPath)?.defaultValue ?? .body
+        return font.uiFont(compatibleWith: traitCollection)
     }
 }
 
-extension ThemeFont {
-    /// Convert the font to a `UIFont`.
+extension Font {
+    /// Let SwiftUI convert the font to a `UIFont`.
     ///
     /// - Parameters:
-    ///   - style: The text style this font is used for. Determines the system font that is used if a conversion is not possible.
-    ///   - traitCollection: The trait collection containing the dynamic type size.
-    func uiFont(for style: Font.TextStyle, compatibleWith traitCollection: UITraitCollection) -> UIFont {
-        switch storage {
-        case let .system(style):
-            #if os(tvOS)
-            // UIKit has no large title on tvOS, but SwiftUI does.
-            if style == .largeTitle, let font = resolvedFont(compatibleWith: traitCollection) {
-                return font
-            }
-            #endif
-            return .preferredFont(forTextStyle: UIFont.TextStyle(style), compatibleWith: traitCollection)
-
-        case let .custom(name, size, textStyle):
-            let font = UIFont(name: name, size: size) ?? .systemFont(ofSize: size)
-            return UIFontMetrics(forTextStyle: UIFont.TextStyle(textStyle)).scaledFont(for: font, compatibleWith: traitCollection)
-
-        case .font:
-            return resolvedFont(compatibleWith: traitCollection)
-                ?? .preferredFont(forTextStyle: UIFont.TextStyle(style), compatibleWith: traitCollection)
-        }
-    }
-
-    /// Let SwiftUI resolve the font. Returns nil if this is not supported by the operating system.
-    private func resolvedFont(compatibleWith traitCollection: UITraitCollection) -> UIFont? {
-        guard #available(iOS 26, tvOS 26, visionOS 26, *) else { return nil }
-
+    ///   - traitCollection: The trait collection containing the dynamic type size and whether bold text is enabled.
+    func uiFont(compatibleWith traitCollection: UITraitCollection) -> UIFont {
         var environment = EnvironmentValues()
         if let dynamicTypeSize = DynamicTypeSize(traitCollection.preferredContentSizeCategory) {
             environment.dynamicTypeSize = dynamicTypeSize
         }
         environment.legibilityWeight = LegibilityWeight(traitCollection.legibilityWeight)
-        return font.resolve(in: environment.fontResolutionContext).ctFont as UIFont
-    }
-}
-
-extension UIFont.TextStyle {
-    init(_ style: Font.TextStyle) {
-        self = switch style {
-        #if os(tvOS)
-        case .largeTitle: .title1
-        #else
-        case .largeTitle: .largeTitle
-        #endif
-        case .title: .title1
-        case .title2: .title2
-        case .title3: .title3
-        case .headline: .headline
-        case .subheadline: .subheadline
-        case .callout: .callout
-        case .footnote: .footnote
-        case .caption: .caption1
-        case .caption2: .caption2
-        default: .body
-        }
+        return resolve(in: environment.fontResolutionContext).ctFont as UIFont
     }
 }
 #endif

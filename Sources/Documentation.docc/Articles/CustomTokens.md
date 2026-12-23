@@ -9,7 +9,7 @@ Theme anything besides colors and fonts.
 The library comes with the two most common kinds of tokens:
 
 - **Colors:** ``/Theming/ThemeColors`` contains the colors you declare. Each one is a ``/Theming/ThemeColor`` with variants, for example for light and dark mode.
-- **Fonts:** ``/Theming/ThemeFonts`` contains a font for each of Apple's text styles, and you can add your own. Themes set them as a ``/Theming/ThemeFont``.
+- **Fonts:** ``/Theming/ThemeFonts`` contains a font for each of Apple's text styles, and you can add your own.
 
 Everything else is up to you. Define your own token groups, for example for spacings or corner radii:
 
@@ -169,8 +169,6 @@ Theme(name: "Calm") {
 
 .animation(theme.animation.short, value: isExpanded)
 ```
-
-``/Theming/ThemeFonts`` works like this, too. It stores a ``/Theming/ThemeFont``, which can be used in UIKit and AppKit, and returns a `Font`.
 
 ## Tokens without a default value
 

@@ -17,24 +17,21 @@ extension ThemeFonts {
     ///
     /// The extra large titles of visionOS are left out and use Apple's default font.
     ///
-    /// - Note: Before version 26 of the operating systems, UIKit and AppKit use the system font instead, because they cannot
-    /// convert a `Font`. Use `.custom(_:size:relativeTo:)` or `.system(_:)` of ``ThemeFont`` if this matters to you.
-    ///
     /// - Parameters:
     ///   - font: Returns the font for a text style.
     init(_ font: (Font.TextStyle) -> Font) {
         self.init([
-            \.largeTitle: ThemeFont(font(.largeTitle)),
-            \.title: ThemeFont(font(.title)),
-            \.title2: ThemeFont(font(.title2)),
-            \.title3: ThemeFont(font(.title3)),
-            \.headline: ThemeFont(font(.headline)),
-            \.subheadline: ThemeFont(font(.subheadline)),
-            \.body: ThemeFont(font(.body)),
-            \.callout: ThemeFont(font(.callout)),
-            \.footnote: ThemeFont(font(.footnote)),
-            \.caption: ThemeFont(font(.caption)),
-            \.caption2: ThemeFont(font(.caption2)),
+            \.largeTitle: font(.largeTitle),
+            \.title: font(.title),
+            \.title2: font(.title2),
+            \.title3: font(.title3),
+            \.headline: font(.headline),
+            \.subheadline: font(.subheadline),
+            \.body: font(.body),
+            \.callout: font(.callout),
+            \.footnote: font(.footnote),
+            \.caption: font(.caption),
+            \.caption2: font(.caption2),
         ])
     }
 }

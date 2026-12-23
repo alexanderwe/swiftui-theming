@@ -57,7 +57,7 @@ struct ThemeSpacing {
 @ThemeTokenGroup
 struct ThemeCornerRadius {
     /// The corner radius of cards.
-    @ThemeToken var card: CGFloat = 20
+    @ThemeToken var card: CGFloat = 26
 }
 
 // MARK: - Shadow

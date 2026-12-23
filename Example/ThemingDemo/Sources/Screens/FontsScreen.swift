@@ -42,7 +42,7 @@ struct FontsScreen: View {
             } header: {
                 Text("Custom font file")
             } footer: {
-                FooterText("Replaces only some of the text styles, the others stay the same.")
+                FooterText("A font file has no text styles, so the theme sets a font and size for each one.")
             }
 
             Section("Text styles") {
@@ -90,16 +90,23 @@ private struct FontRow: View {
 
 // MARK: - Font File
 extension ThemeFonts {
-    /// The fonts of the font file. Text styles that are not listed keep the font of the theme.
+    /// The fonts of the font file for all text styles. The sizes are the default ones of Apple's text styles on iOS.
     ///
     /// Each name is the PostScript name of the font, which can be different from the name of the file. The fonts scale with
     /// dynamic type like the text style they are relative to.
     fileprivate static var fuzzyBubbles: ThemeFonts {
         ThemeFonts([
             \.largeTitle: .custom("FuzzyBubbles-Bold", size: 34 * scale, relativeTo: .largeTitle),
+            \.title: .custom("FuzzyBubbles-Bold", size: 28 * scale, relativeTo: .title),
+            \.title2: .custom("FuzzyBubbles-Bold", size: 22 * scale, relativeTo: .title2),
+            \.title3: .custom("FuzzyBubbles-Bold", size: 20 * scale, relativeTo: .title3),
             \.headline: .custom("FuzzyBubbles-Bold", size: 17 * scale, relativeTo: .headline),
+            \.subheadline: .custom("FuzzyBubbles-Regular", size: 15 * scale, relativeTo: .subheadline),
             \.body: .custom("FuzzyBubbles-Regular", size: 17 * scale, relativeTo: .body),
+            \.callout: .custom("FuzzyBubbles-Regular", size: 16 * scale, relativeTo: .callout),
             \.footnote: .custom("FuzzyBubbles-Regular", size: 13 * scale, relativeTo: .footnote),
+            \.caption: .custom("FuzzyBubbles-Regular", size: 12 * scale, relativeTo: .caption),
+            \.caption2: .custom("FuzzyBubbles-Regular", size: 11 * scale, relativeTo: .caption2),
         ])
     }
 

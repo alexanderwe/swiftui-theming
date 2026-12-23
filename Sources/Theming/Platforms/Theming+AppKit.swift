@@ -127,14 +127,10 @@ extension NSFont {
     /// - Parameters:
     ///   - keyPath: The font to be used, a text style or a font that is declared in an extension of ``ThemeFonts``.
     ///   - view: The view providing the theme.
-    /// - Returns: The font of the theme or the system font if the view has no theme.
+    /// - Returns: The font of the theme or the default font of the token if the view has no theme.
     public static func themeFont(for keyPath: KeyPath<ThemeFonts, Font>, in view: NSView) -> NSFont {
-        if let token = ThemeFonts.token(keyPath) {
-            return themeFont(for: token, in: view)
-        }
-
-        let themeFont = view.effectiveTheme.map { ThemeFont($0.fonts[keyPath: keyPath]) } ?? .system(.body)
-        return themeFont.nsFont(for: .body)
+        let font = view.effectiveTheme?.fonts[keyPath: keyPath] ?? ThemeFonts.token(keyPath)?.defaultValue ?? .body
+        return font.nsFont
     }
 
     /// Get a font of a view's theme.
@@ -142,50 +138,17 @@ extension NSFont {
     /// - Parameters:
     ///   - token: The token of the font to be used.
     ///   - view: The view providing the theme.
-    /// - Returns: The font of the theme or the system font if the view has no theme.
+    /// - Returns: The font of the theme or the default font of the token if the view has no theme.
     public static func themeFont(for token: ThemeFonts.Token, in view: NSView) -> NSFont {
-        let themeFont = view.effectiveTheme?.fonts.value(for: token) ?? token.defaultValue ?? .system(token.textStyle)
-        return themeFont.nsFont(for: token.textStyle)
+        let font = view.effectiveTheme?.fonts[token] ?? token.defaultValue ?? .body
+        return font.nsFont
     }
 }
 
-extension ThemeFont {
-    /// Convert the font to a `NSFont`.
-    ///
-    /// - Parameters:
-    ///   - style: The text style this font is used for. Determines the system font that is used if a conversion is not possible.
-    func nsFont(for style: Font.TextStyle) -> NSFont {
-        switch storage {
-        case let .system(style):
-            return .preferredFont(forTextStyle: NSFont.TextStyle(style))
-
-        case let .custom(name, size, _):
-            return NSFont(name: name, size: size) ?? .systemFont(ofSize: size)
-
-        case let .font(font):
-            guard #available(macOS 26, *) else {
-                return .preferredFont(forTextStyle: NSFont.TextStyle(style))
-            }
-            return font.resolve(in: EnvironmentValues().fontResolutionContext).ctFont as NSFont
-        }
-    }
-}
-
-extension NSFont.TextStyle {
-    init(_ style: Font.TextStyle) {
-        self = switch style {
-        case .largeTitle: .largeTitle
-        case .title: .title1
-        case .title2: .title2
-        case .title3: .title3
-        case .headline: .headline
-        case .subheadline: .subheadline
-        case .callout: .callout
-        case .footnote: .footnote
-        case .caption: .caption1
-        case .caption2: .caption2
-        default: .body
-        }
+extension Font {
+    /// The font converted to a `NSFont` by SwiftUI.
+    var nsFont: NSFont {
+        resolve(in: EnvironmentValues().fontResolutionContext).ctFont as NSFont
     }
 }
 

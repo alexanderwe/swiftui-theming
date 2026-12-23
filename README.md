@@ -21,6 +21,8 @@ Colors and fonts are built in, because almost every app needs them. Everything e
 
 ## Installation
 
+The library requires iOS 26, macOS 26, tvOS 26, watchOS 26 or visionOS 26, and Xcode 26 to build it.
+
 You can integrate **swiftui-theming** into your Xcode project as a Swift Package:
 
 ### Xcode GUI
@@ -180,7 +182,7 @@ Use the `withThemeManager`or `withTheme` preview traits to inject your themes in
 The library comes with the two most common kinds of tokens:
 
 - **Colors:** `ThemeColors` contains the colors you declare. Each one is a `ThemeColor` with variants, for example for light and dark mode.
-- **Fonts:** `ThemeFonts` contains a font for each of Apple's text styles, and you can add your own. Themes set them as a `ThemeFont`.
+- **Fonts:** `ThemeFonts` contains a font for each of Apple's text styles, and you can add your own.
 
 Everything else is up to you. Define your own token groups, for example for spacings or corner radii:
 
@@ -292,6 +294,8 @@ func updateNSView(_ nsView: MyView, context: Context) {
 
 ## Upgrading from 0.2
 
+**The library requires version 26 of the operating systems** and Xcode 26. Stay on 0.2 if your app supports older versions.
+
 **Themes are created with a builder.** Colors and fonts move into `ThemeColors` and `ThemeFonts`:
 
 ```swift
@@ -301,7 +305,7 @@ Theme(name: "Default", colors: [.primaryLabel: color], fonts: [.body: font])
 // After
 Theme(name: "Default") {
     ThemeColors([\.primaryLabel: color])
-    ThemeFonts([\.body: ThemeFont(font)])
+    ThemeFonts([\.body: font])
 }
 ```
 
@@ -319,14 +323,14 @@ extension ThemeColors {
 }
 ```
 
-**Fonts are set as `ThemeFont` instead of `Font`**, so that they can be used in UIKit and AppKit. Like colors, they need a backslash. `Theme.FontMap` is removed. Text styles you leave out now use Apple's default font:
+**Fonts are tokens, too.** Like colors, they need a backslash. `Theme.FontMap` is removed. Text styles you leave out now use Apple's default font:
 
 ```swift
-ThemeFonts([
-    \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle), // before: Font.custom(…)
-    \.headline: .system(.headline),                                              // before: Font.headline
-    \.body: ThemeFont(.system(size: 17, design: .serif)),                        // any other Font
-])
+// Before
+fonts: [.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle)]
+
+// After
+ThemeFonts([\.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle)])
 ```
 
 **Replaced and changed:**
