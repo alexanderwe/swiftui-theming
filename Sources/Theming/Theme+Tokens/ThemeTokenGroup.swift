@@ -9,18 +9,17 @@
 
 /// A group of design tokens of the same kind, for example all spacings.
 ///
-/// Colors and fonts are the groups ``ThemeColors`` and ``ThemeFonts``. Use this protocol to theme anything else:
+/// Colors and fonts are the groups ``ThemeColors`` and ``ThemeFonts``. Create your own groups to theme anything else:
 ///
 /// ```swift
-/// struct ThemeSpacing: ThemeTokenGroup {
-///     var values: [ThemeToken<ThemeSpacing>: CGFloat]
-///
-///     var small: Token { Token("small", default: 4) }
-///     var medium: Token { Token("medium", default: 8) }
+/// @ThemeTokenGroup
+/// struct ThemeSpacing {
+///     @ThemeToken var small: CGFloat = 4
+///     @ThemeToken var medium: CGFloat = 8
 /// }
 ///
 /// extension Theme {
-///     var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
+///     @ThemeEntry var spacing: ThemeSpacing
 /// }
 /// ```
 ///
@@ -43,34 +42,39 @@
 /// }
 /// ```
 ///
-/// A group can return a different type than the one it stores. Implement ``output(for:)`` to convert the values.
+/// The macro ``ThemeTokenGroup()`` adds everything this protocol requires.
 public protocol ThemeTokenGroup: Sendable {
-    /// The type of the values in this group.
+    /// The type of the values a theme stores for this group.
     associatedtype Value: Equatable & Sendable
 
-    /// The type a theme returns for the tokens of this group. It is ``Value`` unless you implement ``output(for:)``.
+    /// The type of the tokens. It is ``Value`` unless you implement ``output(for:)``.
     associatedtype Output = Value
 
-    /// The type of the tokens in this group.
+    /// A token of this group.
     typealias Token = ThemeToken<Self>
 
-    /// The value of each token.
-    var values: [ThemeToken<Self>: Value] { get }
+    /// The values of the tokens.
+    var values: ThemeValues<Value> { get }
 
-    /// Create a group with a value for each token.
-    init(values: [ThemeToken<Self>: Value])
+    /// Create a group with values for its tokens.
+    init(values: ThemeValues<Value>)
 
-    /// Convert a value of this group to the type a theme returns.
+    /// Convert a value a theme stores to the type of the tokens.
     ///
-    /// Implement it if you want to store a different type than the one you use in your views. For example, a `Double` can be
-    /// decoded from JSON, but an `Animation` cannot:
+    /// Only implement it if you want to store a different type than the one you use in your views. For example, a `Double` can be
+    /// decoded from JSON, but an `Animation` cannot. The macro cannot know the stored type in this case, so declare ``values``
+    /// yourself and pass the default value to ``ThemeToken(_:default:)``:
     ///
     /// ```swift
-    /// struct ThemeAnimation: ThemeTokenGroup {
-    ///     var values: [ThemeToken<ThemeAnimation>: Double]
+    /// @ThemeTokenGroup
+    /// struct ThemeAnimation {
+    ///     // The type the theme stores.
+    ///     let values: ThemeValues<Double>
     ///
-    ///     var short: Token { Token("short", default: 0.2) }
+    ///     // The type your views use. The default value has the stored type.
+    ///     @ThemeToken(default: 0.2) var short: Animation
     ///
+    ///     // Converts the stored type to the type your views use.
     ///     static func output(for value: Double) -> Animation {
     ///         .easeInOut(duration: value)
     ///     }
@@ -99,8 +103,16 @@ extension ThemeTokenGroup {
     ///
     /// - Parameters:
     ///   - values: The value of each token. Tokens that are not part of it keep their value or use their default value.
-    public init(_ values: [KeyPath<Self, ThemeToken<Self>>: Value]) {
-        self.init(values: Dictionary(values.map { (Self.token($0.key), $0.value) }) { _, new in new })
+    public init(_ values: [WritableKeyPath<Self, Output>: Value]) {
+        let group = values.reduce(Self(values: ThemeValues())) { $0.assigning($1.value, to: $1.key) }
+        self.init(named: group.values.valuesByName)
+    }
+
+    /// Explains why a property cannot be set. It also makes Xcode suggest the tokens.
+    @_disfavoredOverload
+    @available(*, unavailable, message: "Only properties that are declared with '@ThemeToken' can be set")
+    public init(_: [KeyPath<Self, Output>: Value]) {
+        fatalError("Unavailable")
     }
 
     /// Create a group with tokens that are only known at runtime, for example because they are downloaded.
@@ -108,58 +120,99 @@ extension ThemeTokenGroup {
     /// - Parameters:
     ///   - values: The value for each token name.
     public init(named values: [String: Value]) {
-        self.init(values: Dictionary(uniqueKeysWithValues: values.map { (ThemeToken($0.key), $0.value) }))
+        self.init(values: ThemeValues(valuesByName: values))
+    }
+}
+
+// MARK: - Accessing values
+extension ThemeTokenGroup {
+    /// The value of a token.
+    ///
+    /// It is a programmer error if neither the theme nor the token define a value.
+    public subscript(_ token: ThemeToken<Self>) -> Output {
+        get {
+            Self.output(for: value(for: token))
+        }
+        set {
+            guard let value = newValue as? Value ?? values.assignment?.value else {
+                fatalError(
+                    "'\(token.name)' of '\(Self.self)' cannot be set to a '\(Output.self)'. Create the group with a '\(Value.self)' instead. This is a programmer error"
+                )
+            }
+            var values = values
+            values.valuesByName[token.name] = value
+            values.assignment?.token = (token.name, token.defaultValue)
+            self = Self(values: values)
+        }
+    }
+
+    /// The value of a token that is only known at runtime.
+    ///
+    /// - Parameters:
+    ///   - name: The name of the token.
+    /// - Returns: The value set in the theme. Returns nil if there is none, even if a token with this name has a default value.
+    public subscript(_ name: String) -> Output? {
+        failIfThemeIsMissing()
+        return values.valuesByName[name].map(Self.output)
+    }
+
+    /// The stored value of a token. It is a programmer error if neither the theme nor the token define a value.
+    func value(for token: ThemeToken<Self>) -> Value {
+        // Swift reads a property before it sets it with a key path.
+        if let assignment = values.assignment { return assignment.value }
+
+        failIfThemeIsMissing()
+
+        guard let value = values.valuesByName[token.name] ?? token.defaultValue else {
+            let location = if case let .theme(name) = values.source { " found in theme named '\(name)'" } else { "" }
+            fatalError(
+                "No value for token '\(token.name)' of '\(Self.self)'\(location). Please make sure that all themes cover all available tokens or add a default value to the token. This is a programmer error"
+            )
+        }
+        return value
+    }
+
+    private func failIfThemeIsMissing() {
+        guard case .missingTheme = values.source else { return }
+        fatalError(
+            "No theme was attached to the environment but one of its values was requested.\nUse `withThemeManager(themeManager:)` on your scene or view. This is a programmer error."
+        )
     }
 }
 
 // MARK: - Internal access
 extension ThemeTokenGroup {
     /// Get the token that is declared by a property of the group.
-    static func token(_ keyPath: KeyPath<Self, ThemeToken<Self>>) -> ThemeToken<Self> {
-        Self(values: [:])[keyPath: keyPath]
+    ///
+    /// - Parameters:
+    ///   - keyPath: The property that declares the token.
+    ///   - value: Any value. The token of a key path is only known after setting it.
+    /// - Returns: The token. Returns nil if the property is not declared with `@ThemeToken`.
+    static func token(_ keyPath: KeyPath<Self, Output>, settingItTo value: Value) -> ThemeToken<Self>? {
+        guard let keyPath = keyPath as? WritableKeyPath<Self, Output> else { return nil }
+
+        return Self(values: ThemeValues()).assigning(value, to: keyPath).values.assignment?.token.map {
+            ThemeToken($0.name, default: $0.defaultValue)
+        }
+    }
+
+    /// Set the value of a token.
+    private func assigning(_ value: Value, to keyPath: WritableKeyPath<Self, Output>) -> Self {
+        var values = values
+        values.assignment = ThemeValues.Assignment(value: value)
+
+        var group = Self(values: values)
+        group[keyPath: keyPath] = Self.output(for: value)
+        return group
     }
 
     /// Combine two groups of the same type. If both define the same token, the value of `other` is used.
     func merging(_ other: any ThemeTokenGroup) -> any ThemeTokenGroup {
         guard let other = other as? Self else { return self }
-        return Self(values: values.merging(other.values) { _, new in new })
+        return Self(named: values.valuesByName.merging(other.values.valuesByName) { _, new in new })
     }
 
     func hasSameValues(as other: any ThemeTokenGroup) -> Bool {
         (other as? Self)?.values == values
-    }
-}
-
-// MARK: - ThemeValues
-
-/// The values of a ``ThemeTokenGroup`` in a specific ``Theme``.
-///
-/// Tokens that are declared in code are available as properties, for example `theme.spacing.small`. Use a name to access tokens
-/// that are only known at runtime, for example `theme.spacing["hero"]`.
-@dynamicMemberLookup
-public struct ThemeValues<Group: ThemeTokenGroup> {
-    let theme: Theme
-
-    /// Get the value of a token that is declared as a property of the group.
-    ///
-    /// It is a programmer error if neither the theme nor the token define a value.
-    public subscript(dynamicMember keyPath: KeyPath<Group, ThemeToken<Group>>) -> Group.Output {
-        self[Group.token(keyPath)]
-    }
-
-    /// Get the value of a token.
-    ///
-    /// It is a programmer error if neither the theme nor the token define a value.
-    public subscript(_ token: ThemeToken<Group>) -> Group.Output {
-        Group.output(for: theme.requiredValue(for: token))
-    }
-
-    /// Get the value of a token that is only known at runtime.
-    ///
-    /// - Parameters:
-    ///   - name: The name of the token.
-    /// - Returns: The value set in the theme. Returns nil if there is none, even if a token with this name has a default value.
-    public subscript(_ name: String) -> Group.Output? {
-        theme.value(for: ThemeToken<Group>(name)).map(Group.output)
     }
 }

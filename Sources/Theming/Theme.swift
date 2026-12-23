@@ -100,26 +100,27 @@ public struct Theme: Sendable, Identifiable {
     /// Text("Hello World")
     ///     .foregroundStyle(theme.colors.primaryLabel)
     /// ```
-    public var colors: ThemeValues<ThemeColors> {
-        self[ThemeColors.self]
-    }
+    @ThemeEntry public var colors: ThemeColors
 
     /// The fonts of the theme.
-    public var fonts: ThemeValues<ThemeFonts> {
-        self[ThemeFonts.self]
-    }
+    @ThemeEntry public var fonts: ThemeFonts
 
-    /// The values of a custom token group.
+    /// A token group with the values of the theme.
     ///
-    /// Add a property for each of your groups:
+    /// Use ``ThemeEntry()`` to add a property for each of your groups:
     ///
     /// ```swift
     /// extension Theme {
-    ///     var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    ///     @ThemeEntry var spacing: ThemeSpacing
     /// }
     /// ```
-    public subscript<Group: ThemeTokenGroup>(_: Group.Type) -> ThemeValues<Group> {
-        ThemeValues(theme: self)
+    public subscript<Group: ThemeTokenGroup>(_: Group.Type) -> Group {
+        Group(
+            values: ThemeValues(
+                valuesByName: content.group(Group.self)?.values.valuesByName ?? [:],
+                source: isMissing ? .missingTheme : .theme(name: name)
+            )
+        )
     }
 
     // MARK: - Changing values
@@ -154,10 +155,19 @@ public struct Theme: Sendable, Identifiable {
     ///   - group: The group the tokens belong to.
     /// - Returns: A theme with the same name and the remaining values.
     public func removing<Group: ThemeTokenGroup>(
-        _ tokens: Set<KeyPath<Group, ThemeToken<Group>>>,
-        from _: Group.Type
+        _ tokens: Set<WritableKeyPath<Group, Group.Output>>,
+        from group: Group.Type
     ) -> Theme {
-        Theme(name: name, content: content.removing(Set(tokens.map(Group.token))), isMissing: isMissing)
+        // The value does not matter, it is only needed to find the names. Without values, there is nothing to remove.
+        guard let value = content.group(group)?.values.valuesByName.first?.value else { return self }
+        return removing(named: Set(tokens.compactMap { Group.token($0, settingItTo: value)?.name }), from: group)
+    }
+
+    /// Explains why a property cannot be removed.
+    @_disfavoredOverload
+    @available(*, unavailable, message: "Only properties that are declared with '@ThemeToken' can be removed")
+    public func removing<Group: ThemeTokenGroup>(_: Set<KeyPath<Group, Group.Output>>, from _: Group.Type) -> Theme {
+        fatalError("Unavailable")
     }
 
     /// Create a copy of the theme without the values of some tokens that are only known at runtime.
@@ -170,33 +180,8 @@ public struct Theme: Sendable, Identifiable {
     ///   - names: The names of the tokens to remove.
     ///   - group: The group the tokens belong to.
     /// - Returns: A theme with the same name and the remaining values.
-    public func removing<Group: ThemeTokenGroup>(named names: Set<String>, from _: Group.Type) -> Theme {
-        Theme(name: name, content: content.removing(Set(names.map { ThemeToken<Group>($0) })), isMissing: isMissing)
-    }
-
-    // MARK: - Internal Methods
-
-    /// Get the value of a token. Returns nil if neither the theme nor the token define a value.
-    func value<Group: ThemeTokenGroup>(for token: ThemeToken<Group>) -> Group.Value? {
-        failIfMissing()
-        return (content.groups[ObjectIdentifier(Group.self)] as? Group)?.values[token] ?? token.defaultValue
-    }
-
-    /// Get the value of a token. It is a programmer error if neither the theme nor the token define a value.
-    func requiredValue<Group: ThemeTokenGroup>(for token: ThemeToken<Group>) -> Group.Value {
-        guard let value = value(for: token) else {
-            fatalError(
-                "No value for token '\(token.name)' of '\(Group.self)' found in theme named '\(name)'. Please make sure that all themes cover all available tokens or add a default value to the token. This is a programmer error"
-            )
-        }
-        return value
-    }
-
-    private func failIfMissing() {
-        guard isMissing else { return }
-        fatalError(
-            "No theme was attached to the environment but one of its values was requested.\nUse `withThemeManager(themeManager:)` on your scene or view. This is a programmer error."
-        )
+    public func removing(named names: Set<String>, from group: (some ThemeTokenGroup).Type) -> Theme {
+        Theme(name: name, content: content.removing(names, from: group), isMissing: isMissing)
     }
 }
 

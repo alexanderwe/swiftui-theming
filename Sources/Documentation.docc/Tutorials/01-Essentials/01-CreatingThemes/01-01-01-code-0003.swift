@@ -2,17 +2,17 @@ import Theming
 
 extension ThemeColors {
     /// The color for a primary label.
-    var primaryLabel: Token { Token("primaryLabel") }
+    @ThemeToken var primaryLabel: ThemeColor
 
     /// The color for a secondary label.
-    var secondaryLabel: Token { Token("secondaryLabel") }
+    @ThemeToken var secondaryLabel: ThemeColor
 
     /// The color for a tertiary label.
-    var tertiaryLabel: Token { Token("tertiaryLabel") }
+    @ThemeToken var tertiaryLabel: ThemeColor
 
     /// The color for a primary background.
-    var primaryBackground: Token { Token("primaryBackground") }
+    @ThemeToken var primaryBackground: ThemeColor
 
     /// The color for a primary background used in a grouped list.
-    var primaryGroupedBackground: Token { Token("primaryGroupedBackground") }
+    @ThemeToken var primaryGroupedBackground: ThemeColor
 }

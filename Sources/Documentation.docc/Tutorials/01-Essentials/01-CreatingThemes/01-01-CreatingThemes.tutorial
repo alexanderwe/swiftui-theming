@@ -28,7 +28,9 @@
            }
             
             @Step {
-               With the foundational setup complete, proceed to define your colors. Start by creating a new file named `ThemeColors.swift`. This file will define all the colors your app supports, typically derived from your app's design guidelines. Each color is a token that is uniquely identified by its name. 
+               With the foundational setup complete, proceed to define your colors. Start by creating a new file named `ThemeColors.swift`. This file will define all the colors your app supports, typically derived from your app's design guidelines. Add `@ThemeToken` to each color. A token is uniquely identified by its name, which is the name of the property.
+
+               > Note: Xcode asks you to allow the macros of this package the first time you use them. Click the error message and select **Trust & Enable**.
                
                @Code(name: "ThemesColors.swift", file: 01-01-01-code-0003.swift)
            }

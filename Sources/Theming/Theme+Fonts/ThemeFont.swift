@@ -87,23 +87,23 @@ public struct ThemeFont: Hashable, Sendable {
 /// Text("Hello World")
 ///     .font(.themeFont(for: \.body))
 /// ```
-public struct ThemeFontReference: Hashable, Sendable {
-    let token: ThemeFonts.Token
+public struct ThemeFontReference: Sendable {
+    let font: @Sendable (ThemeFonts) -> Font
 
     /// The font the active theme uses for a token.
     ///
     /// - Parameters:
     ///   - token: The token of the font to be used.
     public static func themeFont(for token: ThemeFonts.Token) -> Self {
-        Self(token: token)
+        Self { $0[token] }
     }
 
     /// The font the active theme uses for a text style or a font that is declared in an extension of ``ThemeFonts``.
     ///
     /// - Parameters:
     ///   - keyPath: The font to be used, for example `\.body`.
-    public static func themeFont(for keyPath: KeyPath<ThemeFonts, ThemeFonts.Token>) -> Self {
-        Self(token: ThemeFonts.token(keyPath))
+    public static func themeFont(for keyPath: any KeyPath<ThemeFonts, Font> & Sendable) -> Self {
+        Self { $0[keyPath: keyPath] }
     }
 }
 
@@ -122,7 +122,7 @@ extension View {
     ///   - reference: The theme font to use in this view.
     /// - Returns: A view with the default font set to the font of the theme.
     public func font(_ reference: ThemeFontReference) -> some View {
-        modifier(ThemeFontModifier(token: reference.token))
+        modifier(ThemeFontModifier(reference: reference))
     }
 }
 
@@ -133,10 +133,10 @@ struct ThemeFontModifier: ViewModifier {
     @Environment(\.theme) private var theme
 
     // MARK: - Properties
-    let token: ThemeFonts.Token
+    let reference: ThemeFontReference
 
     // MARK: - Body
     func body(content: Content) -> some View {
-        content.font(theme.fonts[token])
+        content.font(reference.font(theme.fonts))
     }
 }

@@ -33,6 +33,14 @@ SwiftUI Theming is a cross-platform library designed to simplify and enhance the
 - ``/Theming/ThemeToken``
 - ``/Theming/ThemeValues``
 
+### Macros
+
+- ``/Theming/ThemeTokenGroup()``
+- ``/Theming/ThemeToken()``
+- ``/Theming/ThemeToken(_:)``
+- ``/Theming/ThemeToken(_:default:)``
+- ``/Theming/ThemeEntry()``
+
 ### Frameworks
 
 SwiftUI Theming offers a comprehensive set of features distributed via frameworks. Below is a list of the frameworks that power SwiftUI Theming:

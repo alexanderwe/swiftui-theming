@@ -57,7 +57,7 @@
   <path class="arrow" d="M260 359H280" marker-end="url(#head)"/>
   <text class="step" x="288" y="298">6. Find the value</text>
   <rect class="box" x="288" y="310" width="256" height="98" rx="12"/>
-  <text class="code bold" x="302" y="336">ThemeValues&lt;ThemeSpacing&gt;</text>
+  <text class="code bold" x="302" y="336">ThemeSpacing</text>
   <text class="code accent" x="302" y="368">.small</text>
   <text class="note accent" x="530" y="368" text-anchor="end">6 from the theme</text>
   <text class="code" x="302" y="392">.medium</text>

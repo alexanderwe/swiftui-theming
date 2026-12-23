@@ -12,15 +12,14 @@ Define your own token groups to theme anything besides colors and fonts, such as
 import SwiftUI
 import Theming
 
-struct ThemeSpacing: ThemeTokenGroup {
-    var values: [ThemeToken<ThemeSpacing>: CGFloat]
-
-    var small: Token { Token("small", default: 4) }
-    var medium: Token { Token("medium", default: 8) }
+@ThemeTokenGroup
+struct ThemeSpacing {
+    @ThemeToken var small: CGFloat = 4
+    @ThemeToken var medium: CGFloat = 8
 }
 
 extension Theme {
-    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    @ThemeEntry var spacing: ThemeSpacing
 }
 ```
 
@@ -50,7 +49,7 @@ struct CardView: View {
 
 Each group is a separate type. The token `small` of `ThemeSpacing` and a token `small` of another group never collide, even if both are a `CGFloat`.
 
-> Important: Two tokens with the same name in the same group are the same token.
+All tokens of a group have the same type. It has to conform to `Equatable` and `Sendable`.
 
 ## Share values between themes
 
@@ -91,6 +90,16 @@ Access tokens that are not declared in code with their name. The result is optio
 theme.spacing["hero"] ?? theme.spacing.medium
 ```
 
+A token has the same name as its property. If you rename the property, the name in your JSON no longer matches. Set the name yourself to keep it:
+
+```swift
+extension ThemeSpacing {
+    @ThemeToken("extra-large") var extraLarge: CGFloat = 32
+}
+```
+
+> Important: Two tokens with the same name in the same group are the same token.
+
 Remove tokens to go back to their default value:
 
 ```swift
@@ -116,23 +125,35 @@ theme.fonts["promotion"] ?? theme.fonts.title
 
 ## Return a different type
 
-A group can store a different type than the one you use in your views. For example, a `Double` can be decoded from JSON, but an `Animation` cannot. Implement ``/Theming/ThemeTokenGroup/output(for:)`` to convert the values:
+Usually, a theme stores exactly what your views use: a `CGFloat` is set and a `CGFloat` is returned. Sometimes these types have to differ. For example, a `Double` can be decoded from JSON, but an `Animation` cannot. In this case, the theme stores the `Double` and your views receive the `Animation`.
+
+The macro cannot know the stored type, because the tokens only contain the type for your views. This is why such a group needs three additions:
 
 ```swift
-struct ThemeAnimation: ThemeTokenGroup {
-    var values: [ThemeToken<ThemeAnimation>: Double]
+@ThemeTokenGroup
+struct ThemeAnimation {
+    // 1. The type the theme stores.
+    let values: ThemeValues<Double>
 
-    var short: Token { Token("short", default: 0.2) }
+    // 2. The type your views use.
+    @ThemeToken(default: 0.2) var short: Animation
 
+    // 3. Converts the stored type to the type your views use.
     static func output(for value: Double) -> Animation {
         .easeInOut(duration: value)
     }
 }
 
 extension Theme {
-    var animation: ThemeValues<ThemeAnimation> { self[ThemeAnimation.self] }
+    @ThemeEntry var animation: ThemeAnimation
 }
 ```
+
+1. **Declare `values`:** ``/Theming/ThemeValues`` contains the values of the theme. Its type is the stored type.
+2. **Pass the default value to the macro:** It has the stored type. Swift does not allow `var short: Animation = 0.2`, because a `Double` is not an `Animation`.
+3. **Implement ``/Theming/ThemeTokenGroup/output(for:)``:** It is called every time a view accesses a token.
+
+> Important: Only do this if the types differ. In all other groups, `@ThemeTokenGroup` adds `values` for you and the default value is the value of the property: `@ThemeToken var small: CGFloat = 4`.
 
 Themes set the duration, views receive the animation:
 
@@ -152,6 +173,24 @@ You can leave out the default value to require every theme to define one. Using 
 
 ```swift
 extension ThemeSpacing {
-    var large: Token { Token("large") }
+    @ThemeToken var large: CGFloat
 }
 ```
+
+## Define tokens in a separate package
+
+If your tokens are part of a separate package or framework, make them public and add the protocol ``/Theming/ThemeTokenGroup`` to the struct:
+
+```swift
+@ThemeTokenGroup
+public struct ThemeSpacing: ThemeTokenGroup {
+    @ThemeToken public var small: CGFloat = 4
+    @ThemeToken public var medium: CGFloat = 8
+}
+
+extension Theme {
+    @ThemeEntry public var spacing: ThemeSpacing
+}
+```
+
+The macro adds the protocol as well, so your code also works without it. However, Xcode would not suggest the tokens when you set them in your app.

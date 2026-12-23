@@ -75,7 +75,7 @@
             }
 
             @Step {
-                If Apple's text styles are not enough, declare your own fonts in an extension of `ThemeFonts`. The default font is used by all themes that do not set it.
+                If Apple's text styles are not enough, declare your own fonts in an extension of `ThemeFonts`. The value of the property is the default font, which is used by all themes that do not set it.
 
                 @Code(name: "ThemeFonts.swift", file: 01-03-02-code-0008.swift)
             }

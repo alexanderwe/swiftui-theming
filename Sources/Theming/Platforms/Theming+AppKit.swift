@@ -7,7 +7,7 @@
 
 #if canImport(AppKit) && !targetEnvironment(macCatalyst)
 public import AppKit
-import SwiftUI
+public import SwiftUI
 
 // MARK: - ThemeCustomization
 /// An object that can have its own theme and passes it on to everything it contains.
@@ -85,11 +85,7 @@ extension NSColor {
     ///   - view: The view that shows the color, or one of its superviews. AppKit does not tell a color where it is used.
     /// - Returns: A dynamic color. It is clear as long as the view has no theme.
     public static func themeColor(for token: ThemeColors.Token, in view: NSView) -> NSColor {
-        let theme = ThemeObserver.observe(view).currentTheme
-
-        return NSColor(name: nil) { @Sendable appearance in
-            theme.value.map { NSColor($0.colors[token].resolve(with: appearance.themeTraits)) } ?? .clear
-        }
+        themeColor(in: view) { $0[token] }
     }
 
     /// A dynamic theme color that adapts to the theme of a view, light and dark mode and contrast.
@@ -98,8 +94,19 @@ extension NSColor {
     ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
     ///   - view: The view that shows the color, or one of its superviews. AppKit does not tell a color where it is used.
     /// - Returns: A dynamic color. It is clear as long as the view has no theme.
-    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColors.Token>, in view: NSView) -> NSColor {
-        themeColor(for: ThemeColors.token(keyPath), in: view)
+    public static func themeColor(
+        for keyPath: any KeyPath<ThemeColors, ThemeColor> & Sendable,
+        in view: NSView
+    ) -> NSColor {
+        themeColor(in: view) { $0[keyPath: keyPath] }
+    }
+
+    private static func themeColor(in view: NSView, color: @escaping @Sendable (ThemeColors) -> ThemeColor) -> NSColor {
+        let theme = ThemeObserver.observe(view).currentTheme
+
+        return NSColor(name: nil) { @Sendable appearance in
+            theme.value.map { NSColor(color($0.colors).resolve(with: appearance.themeTraits)) } ?? .clear
+        }
     }
 }
 
@@ -121,8 +128,13 @@ extension NSFont {
     ///   - keyPath: The font to be used, a text style or a font that is declared in an extension of ``ThemeFonts``.
     ///   - view: The view providing the theme.
     /// - Returns: The font of the theme or the system font if the view has no theme.
-    public static func themeFont(for keyPath: KeyPath<ThemeFonts, ThemeFonts.Token>, in view: NSView) -> NSFont {
-        themeFont(for: ThemeFonts.token(keyPath), in: view)
+    public static func themeFont(for keyPath: KeyPath<ThemeFonts, Font>, in view: NSView) -> NSFont {
+        if let token = ThemeFonts.token(keyPath) {
+            return themeFont(for: token, in: view)
+        }
+
+        let themeFont = view.effectiveTheme.map { ThemeFont($0.fonts[keyPath: keyPath]) } ?? .system(.body)
+        return themeFont.nsFont(for: .body)
     }
 
     /// Get a font of a view's theme.
@@ -132,7 +144,7 @@ extension NSFont {
     ///   - view: The view providing the theme.
     /// - Returns: The font of the theme or the system font if the view has no theme.
     public static func themeFont(for token: ThemeFonts.Token, in view: NSView) -> NSFont {
-        let themeFont = view.effectiveTheme?.requiredValue(for: token) ?? token.defaultValue ?? .system(token.textStyle)
+        let themeFont = view.effectiveTheme?.fonts.value(for: token) ?? token.defaultValue ?? .system(token.textStyle)
         return themeFont.nsFont(for: token.textStyle)
     }
 }

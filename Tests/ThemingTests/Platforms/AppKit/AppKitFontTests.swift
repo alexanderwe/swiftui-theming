@@ -28,6 +28,18 @@ extension AppKitTests {
             #expect(NSFont.themeFont(for: \.price, in: NSView()) == .preferredFont(forTextStyle: .title1))
             #expect(ThemeFont.system(.largeTitle).nsFont(for: .body) == .preferredFont(forTextStyle: .largeTitle))
         }
+
+        @available(macOS 26, *)
+        @Test("Calculated fonts are available as NSFont")
+        func calculatedFont() {
+            // Given
+            let view = NSView()
+            #expect(NSFont.themeFont(for: \.calculated, in: view) == .preferredFont(forTextStyle: .body))
+            view.theme = .red
+
+            // Then
+            #expect(NSFont.themeFont(for: \.calculated, in: view).pointSize == 42)
+        }
     }
 }
 #endif

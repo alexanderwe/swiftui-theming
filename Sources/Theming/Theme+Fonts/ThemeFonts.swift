@@ -25,17 +25,15 @@ public import SwiftUI
 ///
 /// ```swift
 /// extension ThemeFonts {
-///     var price: Token { Token("price", default: .system(.title)) }
+///     @ThemeToken var price: Font = .system(.title)
 /// }
 /// ```
 ///
 /// A theme stores each font as ``ThemeFont``, so that it can be used in UIKit and AppKit, and returns it as `Font`.
+@ThemeTokenGroup
 public struct ThemeFonts: ThemeTokenGroup {
-    public let values: [ThemeToken<ThemeFonts>: ThemeFont]
-
-    public init(values: [ThemeToken<ThemeFonts>: ThemeFont]) {
-        self.values = values
-    }
+    /// The protocol is declared here, because Xcode does not suggest tokens in other modules if only the macro adds it.
+    public let values: ThemeValues<ThemeFont>
 
     public static func output(for value: ThemeFont) -> Font {
         value.font
@@ -44,25 +42,42 @@ public struct ThemeFonts: ThemeTokenGroup {
 
 // MARK: - Text styles
 extension ThemeFonts {
-    public var largeTitle: Token { Token("largeTitle", default: .system(.largeTitle)) }
-    public var title: Token { Token("title", default: .system(.title)) }
-    public var title2: Token { Token("title2", default: .system(.title2)) }
-    public var title3: Token { Token("title3", default: .system(.title3)) }
-    public var headline: Token { Token("headline", default: .system(.headline)) }
-    public var subheadline: Token { Token("subheadline", default: .system(.subheadline)) }
-    public var body: Token { Token("body", default: .system(.body)) }
-    public var callout: Token { Token("callout", default: .system(.callout)) }
-    public var footnote: Token { Token("footnote", default: .system(.footnote)) }
-    public var caption: Token { Token("caption", default: .system(.caption)) }
-    public var caption2: Token { Token("caption2", default: .system(.caption2)) }
+    @ThemeToken public var largeTitle: Font = .system(.largeTitle)
+    @ThemeToken public var title: Font = .system(.title)
+    @ThemeToken public var title2: Font = .system(.title2)
+    @ThemeToken public var title3: Font = .system(.title3)
+    @ThemeToken public var headline: Font = .system(.headline)
+    @ThemeToken public var subheadline: Font = .system(.subheadline)
+    @ThemeToken public var body: Font = .system(.body)
+    @ThemeToken public var callout: Font = .system(.callout)
+    @ThemeToken public var footnote: Font = .system(.footnote)
+    @ThemeToken public var caption: Font = .system(.caption)
+    @ThemeToken public var caption2: Font = .system(.caption2)
 
     #if os(visionOS)
-    public var extraLargeTitle: Token { Token("extraLargeTitle", default: .system(.extraLargeTitle)) }
-    public var extraLargeTitle2: Token { Token("extraLargeTitle2", default: .system(.extraLargeTitle2)) }
+    @ThemeToken public var extraLargeTitle: Font = .system(.extraLargeTitle)
+    @ThemeToken public var extraLargeTitle2: Font = .system(.extraLargeTitle2)
     #endif
 }
 
+extension ThemeFonts {
+    /// Get the token that is declared by a property. Returns nil for calculated properties.
+    static func token(_ keyPath: KeyPath<ThemeFonts, Font>) -> Token? {
+        token(keyPath, settingItTo: .system(.body))
+    }
+}
+
 extension ThemeToken where Group == ThemeFonts {
+    /// Create a new token with any SwiftUI font as its default value.
+    ///
+    /// - Parameters:
+    ///   - name: The name that identifies the token in its group.
+    ///   - defaultValue: The font used by themes that do not define a font for this token.
+    @_disfavoredOverload
+    public init(_ name: String, default defaultValue: Font) {
+        self.init(name, default: ThemeFont(defaultValue))
+    }
+
     /// The text style of the default font, or `body` if there is none.
     ///
     /// UIKit and AppKit use its system font if there is no theme or if the font of the theme cannot be converted.

@@ -2,23 +2,21 @@ import SwiftUI
 import Theming
 
 // MARK: - Spacing
-struct ThemeSpacing: ThemeTokenGroup {
-    var values: [ThemeToken<ThemeSpacing>: CGFloat]
-
-    var small: Token { Token("small", default: 4) }
-    var medium: Token { Token("medium", default: 8) }
-    var large: Token { Token("large", default: 16) }
+@ThemeTokenGroup
+struct ThemeSpacing {
+    @ThemeToken var small: CGFloat = 4
+    @ThemeToken var medium: CGFloat = 8
+    @ThemeToken var large: CGFloat = 16
 }
 
 // MARK: - Corner Radius
-struct ThemeCornerRadius: ThemeTokenGroup {
-    var values: [ThemeToken<ThemeCornerRadius>: CGFloat]
-
-    var card: Token { Token("card", default: 8) }
+@ThemeTokenGroup
+struct ThemeCornerRadius {
+    @ThemeToken var card: CGFloat = 8
 }
 
 // MARK: - Theme
 extension Theme {
-    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
-    var cornerRadius: ThemeValues<ThemeCornerRadius> { self[ThemeCornerRadius.self] }
+    @ThemeEntry var spacing: ThemeSpacing
+    @ThemeEntry var cornerRadius: ThemeCornerRadius
 }

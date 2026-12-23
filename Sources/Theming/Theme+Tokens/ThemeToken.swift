@@ -9,12 +9,14 @@
 
 /// A single design token, for example a small spacing.
 ///
-/// Tokens are declared as properties of their ``ThemeTokenGroup`` and are identified by their name:
+/// The macro ``ThemeToken()`` creates it for a property of a ``ThemeTokenGroup``. Create it yourself if a token is not declared
+/// as
+/// a property, but should have a default value:
 ///
 /// ```swift
-/// extension ThemeSpacing {
-///     var small: Token { Token("small", default: 4) }
-/// }
+/// let hero = ThemeSpacing.Token("hero", default: 40)
+///
+/// theme.spacing[hero]
 /// ```
 ///
 /// - Important: Two tokens with the same name in the same group are the same token.

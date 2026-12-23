@@ -255,16 +255,20 @@ extension Color {
 /// It is used to resolve a theme color when `themeColor(for:)` is used.
 public struct ThemeColorShapeStyle: ShapeStyle {
     // MARK: - Private Properties
-    private let token: ThemeColors.Token
+    private let color: @Sendable (ThemeColors) -> ThemeColor
 
     // MARK: - Initialisers
     public init(token: ThemeColors.Token) {
-        self.token = token
+        self.color = { $0[token] }
+    }
+
+    init(keyPath: any KeyPath<ThemeColors, ThemeColor> & Sendable) {
+        self.color = { $0[keyPath: keyPath] }
     }
 
     // MARK: - Resolve
     public func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-        environment.theme.colors[token]
+        color(environment.theme.colors)
     }
 }
 
@@ -288,7 +292,7 @@ extension ShapeStyle where Self == ThemeColorShapeStyle {
     /// - Parameters:
     ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
     /// - Returns: A shape based on the current environment and color.
-    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColors.Token>) -> ThemeColorShapeStyle {
-        ThemeColorShapeStyle(token: ThemeColors.token(keyPath))
+    public static func themeColor(for keyPath: any KeyPath<ThemeColors, ThemeColor> & Sendable) -> ThemeColorShapeStyle {
+        ThemeColorShapeStyle(keyPath: keyPath)
     }
 }

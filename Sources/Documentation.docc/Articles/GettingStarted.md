@@ -26,6 +26,8 @@ let package = Package(
 )
 ```
 
+The library contains macros. Xcode asks you to allow them the first time you build your app: click the error message and select **Trust & Enable**. If you build your app with `xcodebuild`, for example on a CI, add `-skipMacroValidation`.
+
 ## Create your first theme
 
 > Note: Be sure to checkout <doc:MeetSwiftUITheming> for an interactive tutorial.
@@ -39,7 +41,7 @@ import Theming
 
 extension ThemeColors {
     /// The color of primary labels
-    var primaryLabel: Token { Token("primaryLabel") }
+    @ThemeToken var primaryLabel: ThemeColor
     // Define additional colors as needed
 }
 ```
@@ -118,7 +120,7 @@ There is a font for each of Apple's text styles. Declare your own ones like colo
 
 ```swift
 extension ThemeFonts {
-    var price: Token { Token("price", default: .system(.title)) }
+    @ThemeToken var price: Font = .system(.title)
 }
 
 Text("4,50 €")

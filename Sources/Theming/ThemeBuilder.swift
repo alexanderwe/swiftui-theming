@@ -34,13 +34,17 @@ public struct ThemeContent: Sendable {
         ThemeContent(groups: groups.merging(other.groups) { current, new in current.merging(new) })
     }
 
-    /// Remove the values of the given tokens.
-    func removing<Group: ThemeTokenGroup>(_ tokens: Set<ThemeToken<Group>>) -> ThemeContent {
-        let key = ObjectIdentifier(Group.self)
-        guard let values = (groups[key] as? Group)?.values.filter({ !tokens.contains($0.key) }) else { return self }
+    /// Get the group of a type. Returns nil if none of its values are set.
+    func group<Group: ThemeTokenGroup>(_: Group.Type) -> Group? {
+        groups[ObjectIdentifier(Group.self)] as? Group
+    }
+
+    /// Remove the values of the tokens with the given names.
+    func removing<Group: ThemeTokenGroup>(_ names: Set<String>, from group: Group.Type) -> ThemeContent {
+        guard let values = self.group(group)?.values.valuesByName.filter({ !names.contains($0.key) }) else { return self }
 
         var result = self
-        result.groups[key] = values.isEmpty ? nil : Group(values: values)
+        result.groups[ObjectIdentifier(group)] = values.isEmpty ? nil : Group(named: values)
         return result
     }
 }

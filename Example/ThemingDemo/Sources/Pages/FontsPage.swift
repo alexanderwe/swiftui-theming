@@ -43,26 +43,43 @@ struct FontsPage: View {
             }
 
             Section("Text styles") {
-                ForEach(ThemeFonts([:]).textStyles, id: \.name) { token in
-                    Text(token.name)
-                        .font(.themeFont(for: token))
-                        #if os(tvOS)
-                        .focusable() // Is required to scroll to the view.
-                        #endif
-                }
+                FontRow(name: "largeTitle", font: fonts.largeTitle)
+                FontRow(name: "title", font: fonts.title)
+                FontRow(name: "title2", font: fonts.title2)
+                FontRow(name: "title3", font: fonts.title3)
+                FontRow(name: "headline", font: fonts.headline)
+                FontRow(name: "subheadline", font: fonts.subheadline)
+                FontRow(name: "body", font: fonts.body)
+                FontRow(name: "callout", font: fonts.callout)
+                FontRow(name: "footnote", font: fonts.footnote)
+                FontRow(name: "caption", font: fonts.caption)
+                FontRow(name: "caption2", font: fonts.caption2)
             }
-            .environment(\.theme, usesFontFile ? theme.adding { ThemeFonts.fuzzyBubbles } : theme)
         }
+    }
+
+    // MARK: - Fonts
+    private var fonts: ThemeFonts {
+        usesFontFile ? theme.adding { ThemeFonts.fuzzyBubbles }.fonts : theme.fonts
+    }
+}
+
+// MARK: - FontRow
+private struct FontRow: View {
+    let name: String
+    let font: Font
+
+    var body: some View {
+        Text(name)
+            .font(font)
+            #if os(tvOS)
+            .focusable() // Is required to scroll to the view.
+            #endif
     }
 }
 
 // MARK: - Font File
 extension ThemeFonts {
-    /// The tokens of all text styles of Apple.
-    fileprivate var textStyles: [Token] {
-        [largeTitle, title, title2, title3, headline, subheadline, body, callout, footnote, caption, caption2]
-    }
-
     fileprivate static var fuzzyBubbles: ThemeFonts {
         ThemeFonts([
             \.largeTitle: .custom("FuzzyBubbles-Bold", size: 34 * scale, relativeTo: .largeTitle),

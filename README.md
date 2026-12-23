@@ -42,6 +42,10 @@ Then, add it to your target dependencies:
 .product(name: "Theming", package: "swiftui-theming")
 ```
 
+### Allow the Macros
+
+The library contains macros. Xcode asks you to allow them the first time you build your app: click the error message and select **Trust & Enable**. If you build your app with `xcodebuild`, for example on a CI, add `-skipMacroValidation`.
+
 ---
 
 ## Basic Usage
@@ -55,7 +59,7 @@ import Theming
 
 extension ThemeColors {
     /// The color of primary labels
-    var primaryLabel: Token { Token("primaryLabel") }
+    @ThemeToken var primaryLabel: ThemeColor
     // Define additional colors as needed
 }
 ```
@@ -134,7 +138,7 @@ There is a font for each of Apple's text styles. Declare your own ones like colo
 
 ```swift
 extension ThemeFonts {
-    var price: Token { Token("price", default: .system(.title)) }
+    @ThemeToken var price: Font = .system(.title)
 }
 
 Text("4,50 €")
@@ -177,15 +181,14 @@ Define your own token groups to theme anything besides colors and fonts, such as
 import SwiftUI
 import Theming
 
-struct ThemeSpacing: ThemeTokenGroup {
-    var values: [ThemeToken<ThemeSpacing>: CGFloat]
-
-    var small: Token { Token("small", default: 4) }
-    var medium: Token { Token("medium", default: 8) }
+@ThemeTokenGroup
+struct ThemeSpacing {
+    @ThemeToken var small: CGFloat = 4
+    @ThemeToken var medium: CGFloat = 8
 }
 
 extension Theme {
-    var spacing: ThemeValues<ThemeSpacing> { self[ThemeSpacing.self] }
+    @ThemeEntry var spacing: ThemeSpacing
 }
 ```
 
@@ -305,7 +308,7 @@ extension ThemeColorStyle {
 
 // After
 extension ThemeColors {
-    var primaryLabel: Token { Token("primaryLabel") }
+    @ThemeToken var primaryLabel: ThemeColor
 }
 ```
 

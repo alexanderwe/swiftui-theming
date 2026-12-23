@@ -9,7 +9,7 @@ import SwiftUI
 import Testing
 import Theming
 
-private let fonts: ThemeFonts = ThemeFonts([:])
+private let fonts: ThemeFonts = Theme(name: "Default") {}.fonts
 
 @MainActor
 struct ThemeFontsTests {
@@ -30,8 +30,8 @@ struct ThemeFontsTests {
             (fonts.caption2, Font.caption2),
         ]
     )
-    func defaultFonts(token: ThemeFonts.Token, expectedFont: Font) {
-        #expect(Theme(name: "Default") {}.fonts[token] == expectedFont)
+    func defaultFonts(font: Font, expectedFont: Font) {
+        #expect(font == expectedFont)
     }
 
     // MARK: - Tokens
@@ -43,6 +43,7 @@ struct ThemeFontsTests {
 
         // Then
         #expect(Theme.red.fonts.price == .title)
+        #expect(Theme.red.fonts.code == .caption.monospaced())
         #expect(theme.fonts.price == courier.font)
         #expect(theme.fonts["price"] == courier.font)
         #expect(theme.fonts.body == Theme.red.fonts.body)

@@ -1,6 +1,7 @@
 // swift-tools-version: 6.0
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
+import CompilerPluginSupport
 import PackageDescription
 
 let package = Package(
@@ -21,11 +22,25 @@ let package = Package(
             ]
         ),
     ],
+    dependencies: [
+        // Needed for the macros. The wide range avoids conflicts with other packages that contain macros.
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", "600.0.0" ..< "605.0.0"),
+    ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
+        .macro(
+            name: "ThemingMacros",
+            dependencies: [
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
+        ),
         .target(
             name: "Theming",
+            dependencies: [
+                "ThemingMacros"
+            ],
              resources: [
                 .process("Resources/PrivacyInfo.xcprivacy")
             ]
@@ -34,6 +49,18 @@ let package = Package(
             name: "ThemingTests",
             dependencies: [
                 "Theming"
+            ]
+        ),
+        // Macros run on the Mac that builds an app, so their tests only run on macOS.
+        .testTarget(
+            name: "ThemingMacrosTests",
+            dependencies: [
+                .target(name: "ThemingMacros", condition: .when(platforms: [.macOS])),
+                .product(
+                    name: "SwiftSyntaxMacrosGenericTestSupport",
+                    package: "swift-syntax",
+                    condition: .when(platforms: [.macOS])
+                ),
             ]
         ),
     ]

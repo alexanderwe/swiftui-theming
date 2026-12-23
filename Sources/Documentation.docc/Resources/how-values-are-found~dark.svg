@@ -22,12 +22,11 @@
   <text class="code" x="14" y="60">theme.spacing<tspan class="accent">.small</tspan></text>
   <path class="arrow" d="M184 43H212" marker-end="url(#head)"/>
   <rect class="box" x="220" y="1" width="240" height="84" rx="12"/>
-  <text class="code bold" x="234" y="28">ThemeValues&lt;ThemeSpacing&gt;</text>
-  <text class="note" x="234" y="60">finds the token with</text>
-  <text class="code accent" x="446" y="60" text-anchor="end">\.small</text>
+  <text class="code bold" x="234" y="28">ThemeSpacing</text>
+  <text class="note" x="234" y="60">with the values of the theme</text>
   <path class="arrow" d="M464 43H492" marker-end="url(#head)"/>
   <rect class="box" x="500" y="1" width="180" height="84" rx="12"/>
-  <text class="code bold" x="514" y="28">ThemeToken</text>
+  <text class="code bold" x="514" y="28">@ThemeToken</text>
   <text class="accent" x="514" y="60">“small”</text>
   <text class="note" x="666" y="60" text-anchor="end">default 4</text>
   <path class="arrow" d="M590 89V110H120V134" marker-end="url(#head)"/>

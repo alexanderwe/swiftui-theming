@@ -6,7 +6,7 @@
 //
 
 #if canImport(UIKit) && !os(watchOS)
-import SwiftUI
+public import SwiftUI
 public import UIKit
 
 // MARK: - ThemeTrait
@@ -73,7 +73,7 @@ extension UITraitCollection {
         return ThemeTraits(
             colorScheme: colorScheme,
             colorSchemeContrast: colorSchemeContrast,
-            interfaceLevel: userInterfaceLevel
+            interfaceLevel: userInterfaceLevel == .elevated ? .elevated : .base
         )
         #else
         return ThemeTraits(colorScheme: colorScheme, colorSchemeContrast: colorSchemeContrast)
@@ -92,9 +92,7 @@ extension UIColor {
     ///   - token: The token of the color to be used.
     /// - Returns: A dynamic color.
     public static func themeColor(for token: ThemeColors.Token) -> UIColor {
-        UIColor { traits in
-            traits.theme.map { UIColor($0.colors[token].resolve(with: traits.themeTraits)) } ?? .clear
-        }
+        themeColor { $0[token] }
     }
 
     /// A dynamic theme color that adapts to the active theme, light and dark mode, contrast and interface level.
@@ -106,8 +104,14 @@ extension UIColor {
     /// - Parameters:
     ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
     /// - Returns: A dynamic color. It is clear as long as there is no active theme.
-    public static func themeColor(for keyPath: KeyPath<ThemeColors, ThemeColors.Token>) -> UIColor {
-        themeColor(for: ThemeColors.token(keyPath))
+    public static func themeColor(for keyPath: any KeyPath<ThemeColors, ThemeColor> & Sendable) -> UIColor {
+        themeColor { $0[keyPath: keyPath] }
+    }
+
+    private static func themeColor(_ color: @escaping @Sendable (ThemeColors) -> ThemeColor) -> UIColor {
+        UIColor { traits in
+            traits.theme.map { UIColor(color($0.colors).resolve(with: traits.themeTraits)) } ?? .clear
+        }
     }
 }
 
@@ -126,7 +130,7 @@ extension UIFont {
         for token: ThemeFonts.Token,
         compatibleWith traitCollection: UITraitCollection
     ) -> UIFont {
-        let themeFont = traitCollection.theme?.requiredValue(for: token) ?? token.defaultValue ?? .system(token.textStyle)
+        let themeFont = traitCollection.theme?.fonts.value(for: token) ?? token.defaultValue ?? .system(token.textStyle)
         return themeFont.uiFont(for: token.textStyle, compatibleWith: traitCollection)
     }
 
@@ -147,10 +151,15 @@ extension UIFont {
     ///   - traitCollection: The trait collection containing the theme and the dynamic type size.
     /// - Returns: The font of the theme. Returns the system font if there is no active theme.
     public static func themeFont(
-        for keyPath: KeyPath<ThemeFonts, ThemeFonts.Token>,
+        for keyPath: KeyPath<ThemeFonts, Font>,
         compatibleWith traitCollection: UITraitCollection
     ) -> UIFont {
-        themeFont(for: ThemeFonts.token(keyPath), compatibleWith: traitCollection)
+        if let token = ThemeFonts.token(keyPath) {
+            return themeFont(for: token, compatibleWith: traitCollection)
+        }
+
+        let themeFont = traitCollection.theme.map { ThemeFont($0.fonts[keyPath: keyPath]) } ?? .system(.body)
+        return themeFont.uiFont(for: .body, compatibleWith: traitCollection)
     }
 }
 

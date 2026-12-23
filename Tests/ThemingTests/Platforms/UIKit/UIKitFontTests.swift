@@ -29,6 +29,34 @@ extension UIKitTests {
             #expect(UIFont.themeFont(for: \.price, compatibleWith: themedTraits).familyName == "Courier")
         }
 
+        @Test("Colors can be resolved with traits that only contain some values")
+        func incompleteTraits() {
+            // Given
+            let color = ThemeColor(lightColor: .mockRed, darkColor: .mockBlue)
+            let theme = Theme(name: "Incomplete") { ThemeColors([\.primaryGroupedBackground: color]) }
+            let traits = UITraitCollection { $0.theme = theme }
+            let darkTraits = UITraitCollection {
+                $0.theme = theme
+                $0.userInterfaceStyle = .dark
+            }
+
+            // Then
+            let themeColor = UIColor.themeColor(for: \.primaryGroupedBackground)
+            #expect(themeColor.resolvedColor(with: traits) == UIColor(Color.mockRed))
+            #expect(themeColor.resolvedColor(with: darkTraits) == UIColor(Color.mockBlue))
+        }
+
+        @available(iOS 26, tvOS 26, visionOS 26, *)
+        @Test("Calculated fonts and colors are available in UIKit")
+        func calculatedProperties() {
+            // Given
+            let traits = UITraitCollection(preferredContentSizeCategory: .large).modifyingTraits { $0.theme = .red }
+
+            // Then
+            #expect(UIFont.themeFont(for: \.calculated, compatibleWith: traits).pointSize == 42)
+            #expect(UIColor.themeColor(for: \.calculated).resolvedColor(with: traits) == UIColor(Color.mockRed))
+        }
+
         @available(iOS 26, tvOS 26, visionOS 26, *)
         @Test(
             "UIKit uses the same font as SwiftUI",

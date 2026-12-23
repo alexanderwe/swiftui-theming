@@ -41,7 +41,7 @@ extension AppKitTests {
                     let view = NSBox()
                     view.boxType = .custom
                     view.borderWidth = 0
-                    view.fillColor = .themeColor(for: \.primaryGroupedBackground, in: view)
+                    view.fillColor = .themeColor(for: \.calculated, in: view)
                     return view
                 case .scrollView:
                     let view = NSScrollView()

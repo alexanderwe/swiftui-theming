@@ -24,7 +24,7 @@ struct ThemeColorTests {
         let red = ThemeColor.mock(light: .mockRed, dark: .mockRed)
         let blue = ThemeColor.mock(light: .mockBlue, dark: .mockBlue)
         let accent = ThemeColors.Token("accent", default: blue)
-        let theme = Theme.red.adding { ThemeColors(values: [accent: red]) }
+        let theme = Theme.red.adding { ThemeColors(named: [accent.name: red]) }
 
         // Then
         #expect(Theme.red.colors[accent] == blue)

@@ -13,7 +13,7 @@
 ///
 /// ```swift
 /// extension ThemeColors {
-///     var primaryLabel: Token { Token("primaryLabel") }
+///     @ThemeToken var primaryLabel: ThemeColor
 /// }
 /// ```
 ///
@@ -28,10 +28,8 @@
 /// ```
 ///
 /// Like in every other ``ThemeTokenGroup``, a color can have a default value. Without one, every theme has to define it.
+@ThemeTokenGroup
 public struct ThemeColors: ThemeTokenGroup {
-    public let values: [ThemeToken<ThemeColors>: ThemeColor]
-
-    public init(values: [ThemeToken<ThemeColors>: ThemeColor]) {
-        self.values = values
-    }
+    /// The protocol is declared here, because Xcode does not suggest tokens in other modules if only the macro adds it.
+    public let values: ThemeValues<ThemeColor>
 }

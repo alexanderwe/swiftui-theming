@@ -2,6 +2,7 @@ import SwiftUI
 import Theming
 
 // MARK: - Spacing
-struct ThemeSpacing: ThemeTokenGroup {
-    var values: [ThemeToken<ThemeSpacing>: CGFloat]
+@ThemeTokenGroup
+struct ThemeSpacing {
+    @ThemeToken var small: CGFloat = 4
 }
