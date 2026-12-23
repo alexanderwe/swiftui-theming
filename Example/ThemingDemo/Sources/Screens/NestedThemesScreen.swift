@@ -9,9 +9,14 @@ import SwiftUI
 import Theming
 
 /// Uses different themes at the same time.
+///
+/// The theme is part of the environment. Set a different one on a view to change the theme of everything inside of it.
 struct NestedThemesScreen: View {
     // MARK: - State Properties
+    /// The theme that is used by the sheet only.
     @State private var sheetTheme: Theme = .midnight
+
+    /// Whether the sheet is open.
     @State private var isSheetPresented: Bool = false
 
     // MARK: - Body
@@ -21,6 +26,7 @@ struct NestedThemesScreen: View {
                 ForEach(Theme.all) { theme in
                     SampleCard(title: theme.name, subtitle: "Has its own theme")
                         .environment(\.theme, theme)
+                        // The background of a row is a view, so the theme color has to be converted to a `Color`.
                         .listRowBackground(Color(theme.colors.background))
                 }
             }
@@ -49,8 +55,12 @@ struct NestedThemesScreen: View {
 }
 
 // MARK: - SheetScreen
+/// The content of the sheet.
+///
+/// It is a separate view, because a view cannot read an environment value that it sets on its own content.
 private struct SheetScreen: View {
     // MARK: - Environment Properties
+    /// The theme of the sheet, not the one of the app.
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
 

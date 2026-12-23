@@ -9,7 +9,9 @@ import SwiftUI
 import Theming
 
 extension Theme {
-    /// Clean and neutral. Fonts, spacings, corner radii and the shadow use their default values.
+    /// Clean and neutral.
+    ///
+    /// Only sets the colors, because they have no default values. Fonts, spacings, corner radii and the shadow use theirs.
     static func createClassicTheme() -> Theme {
         Theme(name: "Classic") {
             ThemeColors([

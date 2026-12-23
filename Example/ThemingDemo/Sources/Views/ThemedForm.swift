@@ -9,12 +9,17 @@ import SwiftUI
 import Theming
 
 /// Applies the theme to a native form. All screens of the app use it.
+///
+/// Font and text color are set on the form and passed on to its content. Views only have to set them if they need others.
 struct ThemedForm<Content: View>: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
     // MARK: - Properties
+    /// The title in the navigation bar, or of the window on the Mac.
     let title: String
+
+    /// The sections of the form.
     @ViewBuilder let content: Content
 
     // MARK: - Body
@@ -31,6 +36,7 @@ struct ThemedForm<Content: View>: View {
         .formStyle(.grouped)
         #if !os(tvOS)
         .foregroundStyle(theme.colors.primaryLabel)
+        // The form has its own background, which would cover the one of the theme.
         .scrollContentBackground(.hidden)
         #endif
         .background(theme.colors.background)

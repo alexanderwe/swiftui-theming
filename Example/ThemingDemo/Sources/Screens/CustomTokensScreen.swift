@@ -9,10 +9,18 @@ import SwiftUI
 import Theming
 
 /// Changes the custom tokens which are defined in `ThemeTokens.swift`.
+///
+/// Only the card uses the changed theme. The rest of the app keeps the selected one.
 struct CustomTokensScreen: View {
+    /// The shadows that can be selected for the card. The raw value is the title in the picker.
     enum Shadow: String, CaseIterable {
+        /// The shadow of the theme.
         case theme = "Theme"
+
+        /// No shadow at all.
         case none = "None"
+
+        /// A dark shadow without a blur.
         case hard = "Hard"
     }
 
@@ -20,8 +28,13 @@ struct CustomTokensScreen: View {
     @Environment(\.theme) private var theme
 
     // MARK: - State Properties
+    /// The changed spacing. Nil means that the card uses the one of the theme.
     @State private var spacing: CGFloat?
+
+    /// The changed corner radius. Nil means that the card uses the one of the theme.
     @State private var cornerRadius: CGFloat?
+
+    /// The selected shadow.
     @State private var shadow: Shadow = .theme
 
     // MARK: - Body
@@ -72,6 +85,9 @@ struct CustomTokensScreen: View {
     }
 
     // MARK: - Theme
+    /// The selected theme with the changed tokens.
+    ///
+    /// The content of a theme supports conditions, like the body of a view. Tokens that are not set keep the value of the theme.
     private var customizedTheme: Theme {
         theme.adding {
             if let spacing {
@@ -81,6 +97,7 @@ struct CustomTokensScreen: View {
                 ThemeCornerRadius([\.card: cornerRadius])
             }
             switch shadow {
+            // Every case needs a value. An empty group changes nothing.
             case .theme: ThemeShadow([:])
             case .none: ThemeShadow([\.card: .drop(color: .clear, radius: 0)])
             case .hard: ThemeShadow([\.card: .drop(color: .black.opacity(0.4), radius: 0, y: 6)])

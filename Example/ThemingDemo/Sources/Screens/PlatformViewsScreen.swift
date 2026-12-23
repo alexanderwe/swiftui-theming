@@ -8,7 +8,9 @@
 import SwiftUI
 import Theming
 
-/// Passes the theme on to UIKit and AppKit, see `PlatformCardView.swift`.
+/// Shows the same card in SwiftUI and in UIKit or AppKit.
+///
+/// The interesting part is in `PlatformCardView.swift`, which passes the theme on.
 struct PlatformViewsScreen: View {
     // MARK: - Body
     var body: some View {

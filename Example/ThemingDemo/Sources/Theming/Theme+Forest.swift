@@ -10,6 +10,8 @@ import Theming
 
 extension Theme {
     /// Calm and airy with a serif font, crisp corners and no shadows.
+    ///
+    /// Sets values for all groups, the built-in ones and the ones of the app.
     static func createForestTheme() -> Theme {
         Theme(name: "Forest") {
             ThemeColors([
@@ -55,6 +57,8 @@ extension Theme {
 
             ThemeSpacing([\.small: 8, \.medium: 18])
             ThemeCornerRadius([\.card: 4])
+
+            // There is no style for "no shadow", an invisible one has the same effect.
             ThemeShadow([\.card: .drop(color: .clear, radius: 0)])
         }
     }

@@ -8,14 +8,21 @@
 import SwiftUI
 import Theming
 
+/// Shows the list of all screens and the selected one.
+///
+/// The theme picker is part of the toolbar, so that the theme can be changed on every screen.
 struct ContentView: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
     // MARK: - State Properties
     #if os(macOS)
+    /// The screen that is selected in the sidebar.
     @State private var selectedScreen: Screen? = .colors
     #else
+    /// The screen that is selected in the sidebar.
+    ///
+    /// Nothing is selected at first. Otherwise, an iPhone would open the screen instead of the list.
     @State private var selectedScreen: Screen?
     #endif
 
@@ -25,6 +32,7 @@ struct ContentView: View {
             sidebar
         } detail: {
             NavigationStack {
+                // Larger devices like an iPad show the detail next to the list, even if nothing is selected yet.
                 (selectedScreen ?? .colors).content
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {

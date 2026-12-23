@@ -9,7 +9,7 @@ import SwiftUI
 import Theming
 
 extension Theme {
-    /// Compact and high in contrast.
+    /// Compact and high in contrast with a condensed font, small spacings and no shadows.
     static func createMidnightTheme() -> Theme {
         Theme(name: "Midnight") {
             ThemeColors([
@@ -54,7 +54,10 @@ extension Theme {
             ThemeFonts { .system($0).width(.condensed) }
 
             ThemeSpacing([\.small: 4, \.medium: 12])
+
             ThemeCornerRadius([\.card: 12])
+
+            // There is no style for "no shadow", an invisible one has the same effect.
             ThemeShadow([\.card: .drop(color: .clear, radius: 0)])
         }
     }

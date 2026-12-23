@@ -9,13 +9,20 @@ import SwiftUI
 import Theming
 
 /// Adds and removes tokens while the app is running, for example because they come from a server.
+///
+/// Only the examples on this screen use the changed theme. To change the whole app, set `selectedTheme` of the ``ThemeManager``.
 struct RuntimeTokensScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
     // MARK: - State Properties
+    /// Whether the theme contains the color "promotion".
     @State private var isColorAdded: Bool = false
+
+    /// Whether the theme does not contain the medium spacing.
     @State private var isSpacingRemoved: Bool = false
+
+    /// The value of the color "promotion".
     @State private var color: Color = .orange
 
     // MARK: - Body
@@ -56,10 +63,14 @@ struct RuntimeTokensScreen: View {
     }
 
     // MARK: - Theme
+    /// The selected theme with the added and without the removed tokens.
+    ///
+    /// A theme is a value type. `adding` and `removing` return a changed copy.
     private var runtimeTheme: Theme {
         var theme = theme
         if isColorAdded {
             theme = theme.adding {
+                // There is no property for this color, so it is identified by its name.
                 ThemeColors(named: ["promotion": ThemeColor(lightColor: color, darkColor: color)])
             }
         }

@@ -9,12 +9,18 @@ import SwiftUI
 import Theming
 
 /// Uses colors, fonts and custom tokens of the theme with the modifiers of SwiftUI.
+///
+/// The card does not know which theme it uses, it reads the one of its environment. ``PlatformCardView`` is the same card in
+/// UIKit and AppKit.
 struct SampleCard: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
     // MARK: - Properties
+    /// The headline of the card, shown in the accent color.
     let title: String
+
+    /// The text below the title.
     let subtitle: String
 
     // MARK: - Body

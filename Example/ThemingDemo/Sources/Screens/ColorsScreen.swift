@@ -9,6 +9,8 @@ import SwiftUI
 import Theming
 
 /// Shows the colors of the theme and how to use them.
+///
+/// A ``ThemeColor`` is a shape style. It works with every modifier that accepts one and adapts to light and dark mode.
 struct ColorsScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
@@ -39,6 +41,7 @@ struct ColorsScreen: View {
             }
 
             Section {
+                // The header of the table. The symbols are in the same order as the colors of a `ColorRow`.
                 LabeledContent("Token") {
                     HStack {
                         ForEach(["sun.max", "sun.max.fill", "moon", "moon.fill"], id: \.self) { image in
@@ -65,14 +68,20 @@ struct ColorsScreen: View {
 }
 
 // MARK: - ColorRow
-/// Shows all variations of a color. SwiftUI selects the matching one if the color is used in a view.
+/// Shows the variations of a color for light and dark mode, each with standard and increased contrast.
+///
+/// This is only needed to show them side by side. SwiftUI selects the matching one if the color is used in a view.
 private struct ColorRow: View {
+    /// The name of the token.
     let name: String
+
+    /// The color of the current theme.
     let color: ThemeColor
 
     var body: some View {
         LabeledContent(name) {
             HStack {
+                // The colors for increased contrast are optional. Without them, the library uses the standard ones as well.
                 swatch(color.lightColor)
                 swatch(color.lightHighContrast ?? color.lightColor)
                 swatch(color.darkColor)
@@ -84,6 +93,7 @@ private struct ColorRow: View {
         #endif
     }
 
+    /// A circle with a single variation. The border keeps it visible if it has the same color as the background.
     private func swatch(_ color: Color) -> some View {
         Circle()
             .fill(color)
@@ -92,6 +102,7 @@ private struct ColorRow: View {
     }
 }
 
+// MARK: - Previews
 #Preview(traits: .withTheme(.classic)) {
     ColorsScreen()
 }

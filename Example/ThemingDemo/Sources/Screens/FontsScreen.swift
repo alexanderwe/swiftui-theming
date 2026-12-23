@@ -8,12 +8,15 @@
 import SwiftUI
 import Theming
 
-/// Shows the fonts of the theme for all text styles.
+/// Shows the fonts of the theme for all text styles and how to use them.
+///
+/// It also shows how to use a font file. The files are part of `Resources/Fonts` and are registered in the `Info.plist`.
 struct FontsScreen: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
 
     // MARK: - State Properties
+    /// Whether the list of text styles uses the font file.
     @State private var usesFontFile: Bool = false
 
     // MARK: - Body
@@ -59,14 +62,21 @@ struct FontsScreen: View {
     }
 
     // MARK: - Fonts
+    /// The fonts for the list of text styles.
+    ///
+    /// `adding` returns a copy, the theme of the app stays the same.
     private var fonts: ThemeFonts {
         usesFontFile ? theme.adding { ThemeFonts.fuzzyBubbles }.fonts : theme.fonts
     }
 }
 
 // MARK: - FontRow
+/// Shows the name of a text style in its own font.
 private struct FontRow: View {
+    /// The name of the text style.
     let name: String
+
+    /// The font of the text style.
     let font: Font
 
     var body: some View {
@@ -80,6 +90,10 @@ private struct FontRow: View {
 
 // MARK: - Font File
 extension ThemeFonts {
+    /// The fonts of the font file. Text styles that are not listed keep the font of the theme.
+    ///
+    /// Each name is the PostScript name of the font, which can be different from the name of the file. The fonts scale with
+    /// dynamic type like the text style they are relative to.
     fileprivate static var fuzzyBubbles: ThemeFonts {
         ThemeFonts([
             \.largeTitle: .custom("FuzzyBubbles-Bold", size: 34 * scale, relativeTo: .largeTitle),
@@ -89,7 +103,7 @@ extension ThemeFonts {
         ])
     }
 
-    /// Text on a TV is read from further away.
+    /// Increases the size on tvOS, because text on a TV is read from further away. The text styles of Apple do this on their own.
     private static var scale: CGFloat {
         #if os(tvOS)
         1.7

@@ -7,7 +7,9 @@
 
 import SwiftUI
 
-/// Every screen shows one feature of the library.
+/// The screens of the app. Each one shows one feature of the library.
+///
+/// The raw value is the title in the sidebar.
 enum Screen: String, CaseIterable, Identifiable {
     case colors = "Colors"
     case fonts = "Fonts"
@@ -15,13 +17,16 @@ enum Screen: String, CaseIterable, Identifiable {
     case runtimeTokens = "Runtime Tokens"
     case nestedThemes = "Nested Themes"
     #if os(macOS)
+    /// Uses the theme in an AppKit view.
     case platformViews = "AppKit"
     #else
+    /// Uses the theme in a UIKit view.
     case platformViews = "UIKit"
     #endif
 
     var id: Self { self }
 
+    /// The name of the SF Symbol in the sidebar.
     var systemImage: String {
         switch self {
         case .colors: "paintpalette"
@@ -33,6 +38,7 @@ enum Screen: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The view of the screen.
     @MainActor @ViewBuilder var content: some View {
         switch self {
         case .colors: ColorsScreen()

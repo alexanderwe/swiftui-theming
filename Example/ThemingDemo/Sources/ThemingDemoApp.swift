@@ -8,10 +8,19 @@
 import SwiftUI
 import Theming
 
+/// A sample app that shows every feature of the library on its own screen.
+///
+/// A good place to start reading:
+/// - `ThemeTokens.swift` declares the colors, fonts and custom tokens of the app.
+/// - `Themes.swift` lists the themes that set their values.
+/// - ``Screen`` lists the screens that use them.
 @main
 struct ThemingDemoApp: App {
     // MARK: - State Properties
+    /// Holds the selected theme. There is one instance for the whole app, so that all windows show the same theme.
     @State private var themeManager: ThemeManager
+
+    /// Remembers the selected theme for the next launch. The name is sufficient, because the themes are part of the app.
     @AppStorage("selectedTheme") private var selectedThemeName: String = Theme.classic.name
 
     // MARK: - Initializer
@@ -27,12 +36,14 @@ struct ThemingDemoApp: App {
         WindowGroup {
             ContentView()
         }
+        // Makes the theme and the theme manager available in the environment of all views.
         .withThemeManager(themeManager: themeManager)
         .onChange(of: themeManager.selectedTheme) { _, theme in
             selectedThemeName = theme.name
         }
 
         #if os(macOS)
+        // Scenes do not share their environment, each one needs the theme manager.
         Settings {
             Form {
                 ThemePicker()
