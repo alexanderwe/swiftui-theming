@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="410" viewBox="-1 0 682 410" role="img">
+  <title>How themes work</title>
+  <defs>
+    <style>
+      text { font: 13px -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; fill: #1d1d1f; }
+      .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+      .title, .bold { font-weight: 600; }
+      .step, .note { fill: #66666b; }
+      .accent { fill: #0060c0; }
+      .result { font-size: 34px; font-weight: 600; }
+      .box { fill: #f7f7f9; stroke: #d9d9de; }
+      .arrow { fill: none; stroke: #66666b; stroke-width: 1.5; }
+    </style>
+    <marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5L7.5 4L0 7.5Z" fill="#66666b"/>
+    </marker>
+  </defs>
+  <text class="step" x="0" y="14">1. Declare tokens</text>
+  <rect class="box" x="0" y="26" width="190" height="128" rx="12"/>
+  <text class="code bold" x="14" y="52">ThemeSpacing</text>
+  <text class="code accent" x="14" y="84">small</text>
+  <text class="note" x="176" y="84" text-anchor="end">default 4</text>
+  <text class="code" x="14" y="108">medium</text>
+  <text class="note" x="176" y="108" text-anchor="end">default 8</text>
+  <path class="arrow" d="M194 90H222" marker-end="url(#head)"/>
+  <text class="step" x="230" y="14">2. Set values</text>
+  <rect class="box" x="230" y="26" width="215" height="128" rx="12"/>
+  <text class="title" x="244" y="52">Theme “Compact”</text>
+  <text class="code" x="244" y="84">ThemeColors</text>
+  <circle cx="395" cy="80" r="5.5" fill="#0b5cd6"/>
+  <circle cx="410" cy="80" r="5.5" fill="#2c6239"/>
+  <circle cx="425" cy="80" r="5.5" fill="#5b2fd6"/>
+  <text class="code" x="244" y="108">ThemeFonts</text>
+  <text class="title" x="431" y="108" text-anchor="end">Aa</text>
+  <text class="code" x="244" y="132">ThemeSpacing</text>
+  <text class="code accent" x="431" y="132" text-anchor="end">small = 6</text>
+  <path class="arrow" d="M449 90H477" marker-end="url(#head)"/>
+  <text class="step" x="485" y="14">3. Select a theme</text>
+  <rect class="box" x="485" y="26" width="195" height="128" rx="12"/>
+  <text class="code bold" x="499" y="52">ThemeManager</text>
+  <text class="code" x="499" y="84">selectedTheme</text>
+  <text class="note" x="499" y="108">“Compact”</text>
+  <path class="arrow" d="M582 158V190" marker-end="url(#head)"/>
+  <text class="step" x="0" y="186">4. Get the theme</text>
+  <rect class="box" x="0" y="198" width="680" height="66" rx="12"/>
+  <text class="title" x="14" y="223">SwiftUI</text>
+  <text class="code" x="14" y="247">@Environment(\.theme)</text>
+  <text class="title" x="243" y="223">UIKit</text>
+  <text class="code" x="243" y="247">traitCollection.theme</text>
+  <text class="title" x="472" y="223">AppKit</text>
+  <text class="code" x="472" y="247">view.effectiveTheme</text>
+  <path class="arrow" d="M200 268V302" marker-end="url(#head)"/>
+  <text class="step" x="0" y="298">5. Access a token</text>
+  <rect class="box" x="0" y="310" width="256" height="98" rx="12"/>
+  <text class="title" x="14" y="336">Your view</text>
+  <text class="code" x="14" y="368">.padding(theme.spacing<tspan class="accent">.small</tspan>)</text>
+  <path class="arrow" d="M260 359H280" marker-end="url(#head)"/>
+  <text class="step" x="288" y="298">6. Find the value</text>
+  <rect class="box" x="288" y="310" width="256" height="98" rx="12"/>
+  <text class="code bold" x="302" y="336">ThemeSpacing</text>
+  <text class="code accent" x="302" y="368">.small</text>
+  <text class="note accent" x="530" y="368" text-anchor="end">6 from the theme</text>
+  <text class="code" x="302" y="392">.medium</text>
+  <text class="note" x="530" y="392" text-anchor="end">8 by default</text>
+  <path class="arrow" d="M548 359H568" marker-end="url(#head)"/>
+  <text class="step" x="576" y="298">7. Use it</text>
+  <rect class="box" x="576" y="310" width="104" height="98" rx="12"/>
+  <text class="result accent" x="628" y="371" text-anchor="middle">6</text>
+</svg>

@@ -1,6 +1,7 @@
 excluded:
   - "Package.swift"
   - ".swiftpm/"
+  - ".build/"
   - "Sources/Documentation.docc"
   - ".deriveddata/"
 

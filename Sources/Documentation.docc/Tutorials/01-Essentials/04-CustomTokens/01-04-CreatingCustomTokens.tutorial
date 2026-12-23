@@ -1,0 +1,119 @@
+@Tutorial(time: 10) {
+    @Intro(title: "Create custom tokens") {
+        Learn how to theme anything besides colors and fonts, such as spacings and corner radii.
+    }
+
+    @Section(title: "Define your tokens") {
+        @ContentAndMedia {
+            A token is a named value that every theme can set differently. Tokens of the same kind, for example all spacings, belong to a token group.
+        }
+
+        @Steps {
+            @Step {
+                Create a new file named `ThemeTokens.swift` and add a struct for your spacings. `@ThemeTokenGroup` turns it into a token group and `@ThemeToken` turns its property into a token.
+
+                @Code(name: "ThemeTokens.swift", file: 01-04-01-code-0001.swift)
+            }
+
+            @Step {
+                Add the other spacings. The value of a property is the default value of the token. It is used by all themes that do not set the token.
+
+                @Code(name: "ThemeTokens.swift", file: 01-04-01-code-0002.swift)
+            }
+
+            @Step {
+                Extend `Theme` with a property for the group and add `@ThemeEntry` to it. This makes the tokens available in your views, for example as `theme.spacing.small`.
+
+                @Code(name: "ThemeTokens.swift", file: 01-04-01-code-0003.swift)
+            }
+
+            @Step {
+                Repeat this for every kind of value you want to theme. Here, a second group defines the corner radius of a card.
+
+                > Tip: Tokens are not limited to `CGFloat`. You can use any type that conforms to `Equatable` and `Sendable`, but all tokens of a group need the same type.
+
+                @Code(name: "ThemeTokens.swift", file: 01-04-01-code-0004.swift)
+            }
+        }
+    }
+
+    @Section(title: "Set the values in your themes") {
+        @ContentAndMedia {
+            Token groups are part of a theme, just like its colors and fonts.
+        }
+
+        @Steps {
+            @Step {
+                Start by using your existing code for creating themes.
+
+                @Code(name: "Themes.swift", file: 01-04-02-code-0001.swift)
+            }
+
+            @Step {
+                Add `ThemeSpacing` to the theme and set the tokens you want to change. Tokens you leave out use their default value. In this theme, these are `large` and the corner radius of the card.
+
+                > Important: Using a token that has neither a default value nor a value in the active theme is a programmer error and crashes.
+
+                @Code(name: "Themes.swift", file: 01-04-02-code-0002.swift)
+            }
+
+            @Step {
+                Create a second theme with different values.
+
+                @Code(name: "Themes.swift", file: 01-04-02-code-0003.swift)
+            }
+        }
+    }
+
+    @Section(title: "Use the tokens in a view") {
+        @ContentAndMedia {
+            The values of your tokens work with SwiftUI's standard modifiers.
+        }
+
+        @Steps {
+            @Step {
+                Create a new SwiftUI View file named `CardView.swift` and add a simple card.
+
+                @Code(name: "CardView.swift", file: 01-04-03-code-0001.swift)
+            }
+
+            @Step {
+                Read the active theme from the environment.
+
+                @Code(name: "CardView.swift", file: 01-04-03-code-0002.swift)
+            }
+
+            @Step {
+                Use the spacing tokens for the stack and the padding.
+
+                @Code(name: "CardView.swift", file: 01-04-03-code-0003.swift)
+            }
+
+            @Step {
+                Use the corner radius token for the shape of the background.
+
+                @Code(name: "CardView.swift", file: 01-04-03-code-0004.swift) {
+                    @Image(
+                        source: "01-04-03-image-0001.png",
+                        alt: "An iOS application displaying a card with the default theme. The card has small spacings and slightly rounded corners."
+                    )
+                }
+            }
+
+            @Step {
+                Add a preview for each theme to compare them. The card uses the values of the custom theme without any changes to the view.
+
+                @Code(name: "CardView.swift", file: 01-04-03-code-0005.swift) {
+                    @Image(
+                        source: "01-04-03-image-0002.png",
+                        alt: "An iOS application displaying the same card with the custom theme. The card has larger spacings and strongly rounded corners."
+                    )
+                }
+            }
+
+            @Step {
+                That's it! You can now theme anything in your application. To learn how to share values between themes or add tokens at runtime, see the Custom Tokens article in the documentation.
+            }
+        }
+    }
+}

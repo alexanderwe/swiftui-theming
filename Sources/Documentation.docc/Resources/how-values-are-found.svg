@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="414" viewBox="-1 0 682 414" role="img">
+  <title>How a value is found</title>
+  <defs>
+    <style>
+      text { font: 13px -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; fill: #1d1d1f; }
+      .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+      .title, .bold { font-weight: 600; }
+      .note { fill: #66666b; }
+      .accent { fill: #0060c0; }
+      .value { font-size: 22px; font-weight: 600; }
+      .box { fill: #f7f7f9; stroke: #d9d9de; }
+      .error { stroke: #c4241b; }
+      .error-text { fill: #c4241b; }
+      .arrow { fill: none; stroke: #66666b; stroke-width: 1.5; }
+    </style>
+    <marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5L7.5 4L0 7.5Z" fill="#66666b"/>
+    </marker>
+  </defs>
+  <rect class="box" x="0" y="1" width="180" height="84" rx="12"/>
+  <text class="title" x="14" y="28">Your view</text>
+  <text class="code" x="14" y="60">theme.spacing<tspan class="accent">.small</tspan></text>
+  <path class="arrow" d="M184 43H212" marker-end="url(#head)"/>
+  <rect class="box" x="220" y="1" width="240" height="84" rx="12"/>
+  <text class="code bold" x="234" y="28">ThemeSpacing</text>
+  <text class="note" x="234" y="60">with the values of the theme</text>
+  <path class="arrow" d="M464 43H492" marker-end="url(#head)"/>
+  <rect class="box" x="500" y="1" width="180" height="84" rx="12"/>
+  <text class="code bold" x="514" y="28">@ThemeToken</text>
+  <text class="accent" x="514" y="60">“small”</text>
+  <text class="note" x="666" y="60" text-anchor="end">default 4</text>
+  <path class="arrow" d="M590 89V110H120V134" marker-end="url(#head)"/>
+  <rect class="box" x="0" y="142" width="240" height="64" rx="12"/>
+  <text class="title" x="120" y="179" text-anchor="middle">Value in the theme?</text>
+  <path class="arrow" d="M244 174H292" marker-end="url(#head)"/>
+  <text class="note" x="264" y="166" text-anchor="middle">yes</text>
+  <rect class="box" x="300" y="142" width="160" height="64" rx="12"/>
+  <text class="value accent" x="314" y="182">6</text>
+  <text class="note" x="446" y="179" text-anchor="end">from the theme</text>
+  <path class="arrow" d="M464 174H492" marker-end="url(#head)"/>
+  <path class="arrow" d="M120 210V238" marker-end="url(#head)"/>
+  <text class="note" x="130" y="228">no</text>
+  <rect class="box" x="0" y="246" width="240" height="64" rx="12"/>
+  <text class="title" x="120" y="283" text-anchor="middle">Default value?</text>
+  <path class="arrow" d="M244 278H292" marker-end="url(#head)"/>
+  <text class="note" x="264" y="270" text-anchor="middle">yes</text>
+  <rect class="box" x="300" y="246" width="160" height="64" rx="12"/>
+  <text class="value " x="314" y="286">4</text>
+  <text class="note" x="446" y="283" text-anchor="end">by default</text>
+  <path class="arrow" d="M464 278H492" marker-end="url(#head)"/>
+  <path class="arrow" d="M120 314V342" marker-end="url(#head)"/>
+  <text class="note" x="130" y="332">no</text>
+  <rect class="box error" x="0" y="349" width="240" height="64" rx="12"/>
+  <text class="title error-text" x="14" y="376">Crash</text>
+  <text class="note" x="14" y="398">Set a value or add a default value</text>
+  <rect class="box" x="500" y="142" width="180" height="64" rx="12"/>
+  <text class="code" x="514" y="179">.padding(<tspan class="accent">6</tspan>)</text>
+  <rect class="box" x="500" y="246" width="180" height="64" rx="12"/>
+  <text class="code" x="514" y="283">.padding(4)</text>
+</svg>

@@ -11,24 +11,24 @@ on:
 jobs:
   test:
     name: Test ${{ matrix.platform }}
-    runs-on: macos-26
+    runs-on: xcode-27
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: iOS
-            destination: "platform=iOS Simulator,OS=26.5,name=iPhone 17 Pro"
+            destination: "platform=iOS Simulator,OS=27.2,name=iPhone 18 Pro"
           - platform: watchOS
-            destination: "platform=watchOS Simulator,OS=26.5,name=Apple Watch Ultra 3 (49mm)"
+            destination: "platform=watchOS Simulator,OS=27.2,name=Apple Watch Ultra 4 (49mm)"
           - platform: visionOS
-            destination: "platform=visionOS Simulator,OS=26.5,name=Apple Vision Pro"
+            destination: "platform=visionOS Simulator,OS=27.2,name=Apple Vision Pro"
           - platform: tvOS
-            destination: "platform=tvOS Simulator,OS=26.5,name=Apple TV"
+            destination: "platform=tvOS Simulator,OS=27.2,name=Apple TV"
           - platform: macOS
             destination: "platform=macOS"
     steps:
-      - name: Select Xcode 26.5
-        run: sudo xcode-select -s /Applications/Xcode_26.5.app
+      - name: Select Xcode 27.3
+        run: sudo xcode-select -s /Applications/Xcode_27.3.0.app
       - name: Checkout
         uses: actions/checkout@v6
         with:

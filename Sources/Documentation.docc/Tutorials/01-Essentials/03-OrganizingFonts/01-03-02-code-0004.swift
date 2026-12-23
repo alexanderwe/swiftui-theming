@@ -8,22 +8,24 @@ extension Theme {
 // MARK: - Theme creation
 extension Theme {
     private static func createDefaultTheme() -> Theme {
-        // Color mapping
-        let colors: Theme.ColorMap = // your color setup
+        Theme(name: "Default") {
+            ThemeColors([
+                ...your colors,
+            ])
 
-            // Font mapping
             #if os(iOS) || os(visionOS)
-            let fonts: Theme.FontMap = [
+            ThemeFonts([
                 ...,
-            ]
+            ])
             #elseif os(macOS)
-            let fonts: Theme.FontMap = [
+            ThemeFonts([
                 ...,
-            ]
+            ])
             #elseif os(watchOS)
-            let fonts: Theme.FontMap = [
+            ThemeFonts([
                 ...,
-            ]
+            ])
             #endif
+        }
     }
 }
