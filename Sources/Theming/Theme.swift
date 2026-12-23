@@ -62,15 +62,17 @@ public struct Theme: Sendable, Identifiable {
     // MARK: - Internal Properties
 
     /// Stands in for the theme if there is none in the environment. Accessing any of its values is a programmer error.
-    static let missing: Theme = Theme(name: "", content: ThemeContent(), isMissing: true)
+    static let missing: Theme = Theme(name: "", content: nil)
 
     /// Whether this is ``missing``.
-    let isMissing: Bool
+    var isMissing: Bool {
+        content == nil
+    }
 
     // MARK: - Private Properties
 
-    /// All values set in this theme.
-    private let content: ThemeContent
+    /// All values set in this theme. Nil if there is no theme in the environment.
+    private let content: ThemeContent?
 
     // MARK: - Initilizer
 
@@ -81,13 +83,12 @@ public struct Theme: Sendable, Identifiable {
     ///   - content: The ``ThemeColors``, ``ThemeFonts`` and ``ThemeTokenGroup``s of the theme. If a value is set more than once,
     ///   the last one is used.
     public init(name: String, @ThemeBuilder content: () -> ThemeContent) {
-        self.init(name: name, content: content(), isMissing: false)
+        self.init(name: name, content: content())
     }
 
-    private init(name: String, content: ThemeContent, isMissing: Bool) {
+    private init(name: String, content: ThemeContent?) {
         self.name = name
         self.content = content
-        self.isMissing = isMissing
     }
 
     // MARK: - Accessing values
@@ -117,7 +118,7 @@ public struct Theme: Sendable, Identifiable {
     public subscript<Group: ThemeTokenGroup>(_: Group.Type) -> Group {
         Group(
             values: ThemeValues(
-                valuesByName: content.group(Group.self)?.values.valuesByName ?? [:],
+                valuesByName: content?.group(Group.self)?.values.valuesByName ?? [:],
                 source: isMissing ? .missingTheme : .theme(name: name)
             )
         )
@@ -141,7 +142,7 @@ public struct Theme: Sendable, Identifiable {
     ///   - content: The values to add. They replace existing values, all others stay the same.
     /// - Returns: A theme with the same name and the combined values.
     public func adding(@ThemeBuilder _ content: () -> ThemeContent) -> Theme {
-        Theme(name: name, content: self.content.merging(content()), isMissing: isMissing)
+        Theme(name: name, content: self.content?.merging(content()))
     }
 
     /// Create a copy of the theme without the values of some tokens.
@@ -159,7 +160,7 @@ public struct Theme: Sendable, Identifiable {
         from group: Group.Type
     ) -> Theme {
         // The value does not matter, it is only needed to find the names. Without values, there is nothing to remove.
-        guard let value = content.group(group)?.values.valuesByName.first?.value else { return self }
+        guard let value = content?.group(group)?.values.valuesByName.first?.value else { return self }
         return removing(named: Set(tokens.compactMap { Group.token($0, settingItTo: value)?.name }), from: group)
     }
 
@@ -181,7 +182,7 @@ public struct Theme: Sendable, Identifiable {
     ///   - group: The group the tokens belong to.
     /// - Returns: A theme with the same name and the remaining values.
     public func removing(named names: Set<String>, from group: (some ThemeTokenGroup).Type) -> Theme {
-        Theme(name: name, content: content.removing(names, from: group), isMissing: isMissing)
+        Theme(name: name, content: content?.removing(names, from: group))
     }
 }
 
@@ -189,7 +190,7 @@ public struct Theme: Sendable, Identifiable {
 extension Theme: Hashable {
     /// Two themes are equal if they have the same name and define the same values.
     public static func == (lhs: Theme, rhs: Theme) -> Bool {
-        return lhs.id == rhs.id && lhs.content == rhs.content && lhs.isMissing == rhs.isMissing
+        return lhs.id == rhs.id && lhs.content == rhs.content
     }
 
     public func hash(into hasher: inout Hasher) {
