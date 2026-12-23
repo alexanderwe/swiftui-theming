@@ -32,6 +32,8 @@ The library contains macros. Xcode asks you to allow them the first time you bui
 
 > Note: Be sure to checkout <doc:MeetSwiftUITheming> for an interactive tutorial.
 
+This guide uses colors and fonts, which are built into the library. You can add everything else, such as spacings, with <doc:CustomTokens>.
+
 ### Step 1: Define Colors
 
 Before creating a new theme, define the colors available in your app:

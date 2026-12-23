@@ -8,6 +8,8 @@
 
 SwiftUI Theming is a cross-platform library designed to simplify and enhance theming for SwiftUI applications.
 
+Colors and fonts are built in with ``/Theming/ThemeColor`` and ``/Theming/ThemeFont``, because almost every app needs them once starting to think of theming. Everything else is up to you, see <doc:CustomTokens>.
+
 ## Topics
 
 ### Essentials

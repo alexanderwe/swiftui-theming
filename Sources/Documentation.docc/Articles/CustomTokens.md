@@ -6,7 +6,12 @@ Theme anything besides colors and fonts.
 
 > Note: Be sure to checkout <doc:01-04-CreatingCustomTokens> for an interactive tutorial.
 
-Define your own token groups to theme anything besides colors and fonts, such as spacings or corner radii:
+The library comes with the two most common kinds of tokens:
+
+- **Colors:** ``/Theming/ThemeColors`` contains the colors you declare. Each one is a ``/Theming/ThemeColor`` with variants, for example for light and dark mode.
+- **Fonts:** ``/Theming/ThemeFonts`` contains a font for each of Apple's text styles, and you can add your own. Themes set them as a ``/Theming/ThemeFont``.
+
+Everything else is up to you. Define your own token groups, for example for spacings or corner radii:
 
 ```swift
 import SwiftUI

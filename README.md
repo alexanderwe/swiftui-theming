@@ -6,6 +6,8 @@
 
 **SwiftUI Theming** is a library that enables seamless theming in SwiftUI across all Apple platforms, including iOS, macOS, tvOS, watchOS, and visionOS. Themes can also be used in UIKit and AppKit.
 
+Colors and fonts are built in, because almost every app needs them. Everything else is up to you: theme spacings, corner radii or shadows with your own [custom tokens](#custom-tokens).
+
 ## Table of Contents
 
 1. [Installation](#installation)
@@ -175,7 +177,12 @@ Use the `withThemeManager`or `withTheme` preview traits to inject your themes in
 
 ## Custom Tokens
 
-Define your own token groups to theme anything besides colors and fonts, such as spacings or corner radii:
+The library comes with the two most common kinds of tokens:
+
+- **Colors:** `ThemeColors` contains the colors you declare. Each one is a `ThemeColor` with variants, for example for light and dark mode.
+- **Fonts:** `ThemeFonts` contains a font for each of Apple's text styles, and you can add your own. Themes set them as a `ThemeFont`.
+
+Everything else is up to you. Define your own token groups, for example for spacings or corner radii:
 
 ```swift
 import SwiftUI
