@@ -20,11 +20,11 @@ struct ThemedForm<Content: View>: View {
     // MARK: - Body
     var body: some View {
         Form {
-            #if os(tvOS)
-            // tvOS highlights the focused row with its own background and text color.
+            #if os(tvOS) || os(visionOS)
+            // tvOS/visionOS highlights the focused row with its own background and text color.
             content
             #else
-            Group { content }
+            content
                 .listRowBackground(Color(theme.colors.cardBackground))
             #endif
         }
