@@ -11,9 +11,6 @@ import Theming
 struct ContentView: View {
     // MARK: - Environment Properties
     @Environment(\.theme) private var theme
-    #if os(iOS)
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
 
     // MARK: - State Properties
     #if os(macOS)
@@ -47,17 +44,8 @@ struct ContentView: View {
             NavigationLink(value: screen) {
                 Label(screen.rawValue, systemImage: screen.systemImage)
             }
-            #if os(iOS)
-            .foregroundStyle(screen == selectedScreen ? theme.colors.onAccent : theme.colors.primaryLabel)
-            .listRowBackground(horizontalSizeClass == .compact ? Color(theme.colors.cardBackground) : nil)
-            #endif
         }
-        #if os(iOS)
-        .scrollContentBackground(.hidden)
-        .background(theme.colors.background)
-        #endif
         .navigationTitle("Theming")
-        .navigationSplitViewColumnWidth(min: 200, ideal: 240)
     }
 }
 
