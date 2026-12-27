@@ -17,8 +17,7 @@ struct ThemePreviewTrait: PreviewModifier {
     // MARK: - Body
     func body(content: Content, context _: Void) -> some View {
         content
-            .environment(themeManager)
-            .environment(\.theme, themeManager.selectedTheme)
+            .withThemeManager(themeManager: themeManager)
     }
 }
 
@@ -30,10 +29,10 @@ extension PreviewTrait where T == Preview.ViewTraits {
     ///
     /// ```swift
     /// #Preview(
-    ///     traits: .withTheme(.createDefaultTheme())
+    ///     traits: .withTheme(.default)
     /// ) {
     ///     Text("Hello, world!")
-    ///             .foregroundStyle(.themeColor(for: .primaryLabel))
+    ///             .foregroundStyle(.themeColor(for: \.primaryLabel))
     /// }
     /// ```
     /// - Parameters:
@@ -50,10 +49,10 @@ extension PreviewTrait where T == Preview.ViewTraits {
     ///
     /// ```swift
     /// #Preview(
-    ///     traits: .withTheme(.createDefaultTheme())
+    ///     traits: .withTheme(.default)
     /// ) {
     ///     Text("Hello, world!")
-    ///             .foregroundStyle(.themeColor(for: .primaryLabel))
+    ///             .foregroundStyle(.themeColor(for: \.primaryLabel))
     /// }
     /// ```
     ///

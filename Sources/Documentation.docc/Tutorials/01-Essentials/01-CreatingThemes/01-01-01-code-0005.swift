@@ -8,20 +8,20 @@ extension Theme {
 // MARK: - Theme creation
 extension Theme {
     private static func createDefaultTheme() -> Theme {
-        let colors: Theme.ColorMap
-
-        #if os(iOS) || os(visionOS)
-        colors = [
-            ...define iOS and visionOS color mappings,
-        ]
-        #elseif os(watchOS)
-        colors = [
-            ...define watchOS color mappings,
-        ]
-        #elseif os(macOS) || os(tvOS)
-        colors = [
-            ...define macOS and tvOS color mappings,
-        ]
-        #endif
+        Theme(name: "Default") {
+            #if os(iOS) || os(visionOS)
+            ThemeColors([
+                ...define iOS and visionOS colors,
+            ])
+            #elseif os(watchOS)
+            ThemeColors([
+                ...define watchOS colors,
+            ])
+            #elseif os(macOS) || os(tvOS)
+            ThemeColors([
+                ...define macOS and tvOS colors,
+            ])
+            #endif
+        }
     }
 }

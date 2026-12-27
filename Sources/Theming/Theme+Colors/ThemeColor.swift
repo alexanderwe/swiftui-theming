@@ -6,6 +6,11 @@
 //
 
 public import SwiftUI
+#if canImport(AppKit) && !targetEnvironment(macCatalyst)
+import AppKit
+#elseif canImport(UIKit)
+import UIKit
+#endif
 
 // MARK: - ThemeColor
 
@@ -16,9 +21,12 @@ public import SwiftUI
 /// * base/elevated interface level
 /// * standard/high contrast
 ///
+/// It is a shape style that picks the matching variation where it is used. Convert it with ``SwiftUICore/Color/init(_:)`` if a
+/// `Color` is required.
+///
 /// Not all traits are available on all platforms. iOS and visionOS platforms offer all three traits. watchOS and visionOS
 /// platforms only offer dark mode and standard/high contrast colors.
-public struct ThemeColor: Sendable {
+public struct ThemeColor: Hashable, Sendable {
     // MARK: - Public Properties
     #if os(visionOS) || os(iOS) || os(macOS) || os(tvOS)
     /// The color used in light mode.
@@ -169,20 +177,12 @@ public struct ThemeColor: Sendable {
     #endif
 
     #if os(watchOS)
-    /// Resolves a color based on the given traits.
+    /// Get the correct color for the given traits.
     ///
-    /// - Parameters:
-    ///   - traits: The traits used to resolve the color.
-    /// - Returns: A color matching the given traits.
+    /// There is only dark mode on watchOS. The color scheme is ignored, since it can still be light, for example in an
+    /// `ImageRenderer`.
     func resolve(with traits: ThemeTraits) -> Color {
-        return switch (traits.colorScheme, traits.colorSchemeContrast) {
-        case (.dark, .standard):
-            darkColor
-        case (.dark, .increased):
-            darkHighContrast ?? darkColor
-        default:
-            fatalError()
-        }
+        traits.colorSchemeContrast == .increased ? darkHighContrast ?? darkColor : darkColor
     }
     #endif
 
@@ -213,34 +213,62 @@ public struct ThemeColor: Sendable {
     #endif
 }
 
+// MARK: - ShapeStyle
+extension ThemeColor: ShapeStyle {
+    public func resolve(in environment: EnvironmentValues) -> Color {
+        resolve(with: environment.themeTraits)
+    }
+}
+
+// MARK: - Color
+extension Color {
+    /// Create a color from a theme color.
+    ///
+    /// Only use it where a shape style is not accepted, for example in gradients and shadows:
+    ///
+    /// ```swift
+    /// LinearGradient(colors: [Color(theme.colors.accent), .clear], startPoint: .top, endPoint: .bottom)
+    /// ```
+    ///
+    /// The color adapts to light and dark mode, contrast and interface level.
+    ///
+    /// - Note: watchOS has no adaptive colors. There, ``ThemeColor/darkColor`` is used even if high contrast is enabled.
+    public init(_ themeColor: ThemeColor) {
+        #if os(watchOS)
+        self = themeColor.darkColor
+        #elseif canImport(AppKit) && !targetEnvironment(macCatalyst)
+        self.init(
+            nsColor: NSColor(name: nil) { @Sendable appearance in
+                NSColor(themeColor.resolve(with: appearance.themeTraits))
+            }
+        )
+        #else
+        self.init(uiColor: UIColor { traits in UIColor(themeColor.resolve(with: traits.themeTraits)) })
+        #endif
+    }
+}
+
 // MARK: - ThemeColorShapeStyle
 
 /// A shape style representing a theme color.
 ///
-/// It is used to resolve a theme color when ``themeColor(for:)`` is used.
+/// It is used to resolve a theme color when `themeColor(for:)` is used.
 public struct ThemeColorShapeStyle: ShapeStyle {
     // MARK: - Private Properties
-    private let style: ThemeColorStyle
+    private let color: @Sendable (ThemeColors) -> ThemeColor
 
     // MARK: - Initialisers
-    public init(style: ThemeColorStyle) {
-        self.style = style
+    public init(token: ThemeColors.Token) {
+        self.color = { $0[token] }
+    }
+
+    init(keyPath: any KeyPath<ThemeColors, ThemeColor> & Sendable) {
+        self.color = { $0[keyPath: keyPath] }
     }
 
     // MARK: - Resolve
     public func resolve(in environment: EnvironmentValues) -> some ShapeStyle {
-        guard let theme = environment.theme else {
-            fatalError(
-                "No theme was attached to the environment but a custom theme color was requested.\nAt the moment it is not supported to resolve a theming color without a theme set. This is a programmer error."
-            )
-        }
-
-        guard let color = theme.color(for: style, with: environment.themeTraits) else {
-            fatalError(
-                "No color for style '\(style.name)' found in theme named '\(theme.name)'. Please make sure that all themes cover all available color styles. This is a programmer error"
-            )
-        }
-        return color
+        color(environment.theme.colors)
     }
 }
 
@@ -248,20 +276,23 @@ extension ShapeStyle where Self == ThemeColorShapeStyle {
     /// A context-dependent theme color shape suitable for use in UI elements.
     ///
     /// - Parameters:
-    ///   - style: The color style to be used.
-    /// - Returns: A shape base on the current environment and color style.
-    public static func themeColor(for style: ThemeColorStyle) -> ThemeColorShapeStyle {
-        ThemeColorShapeStyle(style: style)
+    ///   - token: The token of the color to be used.
+    /// - Returns: A shape based on the current environment and color.
+    public static func themeColor(for token: ThemeColors.Token) -> ThemeColorShapeStyle {
+        ThemeColorShapeStyle(token: token)
     }
-}
 
-extension Color {
     /// A context-dependent theme color shape suitable for use in UI elements.
     ///
+    /// ```swift
+    /// Text("Hello World")
+    ///     .foregroundStyle(.themeColor(for: \.primaryLabel))
+    /// ```
+    ///
     /// - Parameters:
-    ///   - style: The color style to be used.
-    /// - Returns: A shape base on the current environment and color style.
-    public static func themeColor(for style: ThemeColorStyle) -> ThemeColorShapeStyle {
-        ThemeColorShapeStyle(style: style)
+    ///   - keyPath: The color to be used, declared in an extension of ``ThemeColors``.
+    /// - Returns: A shape based on the current environment and color.
+    public static func themeColor(for keyPath: any KeyPath<ThemeColors, ThemeColor> & Sendable) -> ThemeColorShapeStyle {
+        ThemeColorShapeStyle(keyPath: keyPath)
     }
 }

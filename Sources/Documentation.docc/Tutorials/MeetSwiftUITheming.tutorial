@@ -9,12 +9,16 @@
        @TutorialReference(tutorial: "doc:01-01-CreatingThemes")
        @TutorialReference(tutorial: "doc:01-02-EnableTheming")
        @TutorialReference(tutorial: "doc:01-03-OrganizingFonts")
+       @TutorialReference(tutorial: "doc:01-04-CreatingCustomTokens")
     }
 
     @Chapter(name: "Advanced") {
        Explore some advanced usages of SwiftUI Theming.
 
        @TutorialReference(tutorial: "doc:02-01-ChangeThemesAtRuntime")
+       @TutorialReference(tutorial: "doc:02-02-UseThemesInUIKit")
+       @TutorialReference(tutorial: "doc:02-03-UseThemesInAppKit")
+       @TutorialReference(tutorial: "doc:02-04-PassThemesToPlatformViews")
     }
 
     @Resources {

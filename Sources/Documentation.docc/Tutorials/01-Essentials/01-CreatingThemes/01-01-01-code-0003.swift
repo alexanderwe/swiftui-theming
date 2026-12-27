@@ -1,18 +1,18 @@
 import Theming
 
-extension ThemeColorStyle {
+extension ThemeColors {
     /// The color for a primary label.
-    static let primaryLabel: Self = Self(name: "primaryLabel")
+    @ThemeToken var primaryLabel: ThemeColor
 
     /// The color for a secondary label.
-    static let secondaryLabel: Self = Self(name: "secondaryLabel")
+    @ThemeToken var secondaryLabel: ThemeColor
 
     /// The color for a tertiary label.
-    static let tertiaryLabel: Self = Self(name: "tertiaryLabel")
+    @ThemeToken var tertiaryLabel: ThemeColor
 
     /// The color for a primary background.
-    static let primaryBackground: Self = Self(name: "primaryBackground")
+    @ThemeToken var primaryBackground: ThemeColor
 
     /// The color for a primary background used in a grouped list.
-    static let primaryGroupedBackground: Self = Self(name: "primaryGroupedBackground")
+    @ThemeToken var primaryGroupedBackground: ThemeColor
 }

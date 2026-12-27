@@ -8,7 +8,7 @@ extension Theme {
 // MARK: - Previews
 #Preview("Preview a theme", traits: .withTheme(.default)) {
     Text("Hello, World!")
-        .foregroundStyle(.themeColor(for: .primaryLabel))
+        .foregroundStyle(.themeColor(for: \.primaryLabel))
 }
 
 #Preview(
@@ -16,5 +16,5 @@ extension Theme {
     traits: .withThemeManager(ThemeManager(initialTheme: .default))
 ) {
     Text("Hello, World!")
-        .foregroundStyle(.themeColor(for: .primaryLabel))
+        .foregroundStyle(.themeColor(for: \.primaryLabel))
 }

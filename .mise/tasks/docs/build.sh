@@ -65,6 +65,9 @@ for SCHEME in "${SCHEMES[@]}"; do
     done
 done
 
+# The macros and swift-syntax are built with the same flags, but only the library is documented.
+find "${SYMBOL_GRAPHS_DIR}" -name '*.symbols.json' ! -name 'Theming.symbols.json' ! -name 'Theming@*.symbols.json' -delete
+
 ### Creating Archive ###
 echo "📦 Creating .doccarchive"
 # Create a .doccarchive from the combined symbol graphs.

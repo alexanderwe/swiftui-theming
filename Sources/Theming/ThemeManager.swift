@@ -39,6 +39,68 @@ public class ThemeManager {
     public init(initialTheme: Theme) {
         self.selectedTheme = initialTheme
     }
+
+    /// Runs a closure with the selected theme, immediately and after every theme change.
+    ///
+    /// Use this method to connect UIKit or AppKit code to the theme manager. It is sufficient to do this once per window in UIKit
+    /// and once for the app in AppKit. The observation ends when `target` is deallocated.
+    ///
+    /// ```swift
+    /// // UIKit
+    /// themeManager.observe(window) { window, theme in
+    ///     window.traitOverrides.theme = theme
+    /// }
+    ///
+    /// // AppKit
+    /// themeManager.observe(NSApplication.shared) { app, theme in
+    ///     app.theme = theme
+    /// }
+    /// ```
+    ///
+    /// - Parameters:
+    ///   - target: The object to update. It is not retained and is passed to the closure to avoid retain cycles.
+    ///   - apply: The closure that applies the theme to the target.
+    public func observe<Target: AnyObject & Sendable>(
+        _ target: Target,
+        apply: @escaping @MainActor (_ target: Target, _ theme: Theme) -> Void
+    ) {
+        let theme = withObservationTracking {
+            selectedTheme
+        } onChange: { [weak self, weak target] in
+            Task { @MainActor in
+                guard let self, let target else { return }
+                self.observe(target, apply: apply)
+            }
+        }
+        apply(target, theme)
+    }
+}
+
+extension View {
+    /// Decorate a view with a theme manager.
+    ///
+    /// Use this method if there is no SwiftUI scene, for example if the view is hosted in a `UIHostingController` or
+    /// `NSHostingView`. Otherwise, prefer ``SwiftUI/Scene/withThemeManager(themeManager:)``.
+    ///
+    /// - Parameters:
+    ///   - themeManager: Theme manager to be used for theming this view.
+    /// - Returns: A new themed view.
+    public func withThemeManager(themeManager: ThemeManager) -> some View {
+        modifier(ThemeManagerModifier(themeManager: themeManager))
+    }
+}
+
+// MARK: - ThemeManagerModifier
+struct ThemeManagerModifier: ViewModifier {
+    // MARK: - Properties
+    let themeManager: ThemeManager
+
+    // MARK: - Body
+    func body(content: Content) -> some View {
+        content
+            .environment(themeManager)
+            .environment(\.theme, themeManager.selectedTheme)
+    }
 }
 
 extension Scene {
@@ -51,8 +113,8 @@ extension Scene {
     /// import Theming
     ///
     /// struct MyView: View {
-    ///    @Environment(\.theme) private var selectedTheme: Theme
-    ///    @Environment(ThemeManager.self) private var themeManager: ThemeManager
+    ///    @Environment(\.theme) private var theme
+    ///    @Environment(ThemeManager.self) private var themeManager
     /// }
     /// ```
     ///

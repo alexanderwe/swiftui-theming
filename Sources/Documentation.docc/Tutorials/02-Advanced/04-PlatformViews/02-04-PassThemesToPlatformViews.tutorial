@@ -1,0 +1,117 @@
+@Tutorial(time: 15) {
+    @Intro(title: "Pass theme from SwiftUI to UIKit or AppKit") {
+        Learn how to pass the theme of your SwiftUI application on to embedded UIKit and AppKit views.
+    }
+
+    @Section(title: "Start in SwiftUI") {
+        @ContentAndMedia {
+            The theme manager lives in your SwiftUI application. SwiftUI views read the theme from the environment.
+
+            This tutorial uses the themes and tokens from <doc:01-01-CreatingThemes> and <doc:01-04-CreatingCustomTokens>.
+        }
+
+        @Steps {
+            @Step {
+                Enable theming in your application, as described in <doc:01-02-EnableTheming>.
+
+                @Code(name: "MyApp.swift", file: 02-04-01-code-0001.swift)
+            }
+
+            @Step {
+                Create a view that uses the theme and add a button to change it. This view is going to contain the UIKit or AppKit view.
+
+                @Code(name: "ContentView.swift", file: 02-04-01-code-0002.swift)
+            }
+        }
+    }
+
+    @Section(title: "Pass the theme to a UIKit view") {
+        @ContentAndMedia {
+            SwiftUI does not pass its theme to embedded UIKit views automatically, but it only takes a single line to do so.
+        }
+
+        @Steps {
+            @Step {
+                Start with a UIKit view that uses the theme. This is the card from <doc:02-02-UseThemesInUIKit>. It reads the theme from its traits and does not know that it is used in SwiftUI.
+
+                @Code(name: "CardUIView.swift", file: 02-04-02-code-0001.swift)
+            }
+
+            @Step {
+                Create a file named `PlatformCardView.swift` and add a `UIViewRepresentable` for the card. The card has no theme yet, therefore its colors are clear.
+
+                @Code(name: "PlatformCardView.swift", file: 02-04-02-code-0002.swift)
+            }
+
+            @Step {
+                In `updateUIView(_:context:)`, set the theme of the environment on the `traitOverrides` of the view. SwiftUI calls this method again after every theme change.
+
+                > Tip: The theme is passed on to all subviews. If you use a `UIViewControllerRepresentable`, set it on the `traitOverrides` of the view controller.
+
+                @Code(name: "PlatformCardView.swift", file: 02-04-02-code-0003.swift)
+            }
+
+            @Step {
+                The size of the card depends on the fonts and spacings of the theme. Implement `sizeThatFits(_:uiView:context:)` to tell SwiftUI how much space the card needs.
+
+                @Code(name: "PlatformCardView.swift", file: 02-04-02-code-0004.swift)
+            }
+
+            @Step {
+                Go back to the card and call `invalidateIntrinsicContentSize()` at the end of `layoutSubviews()`. This makes SwiftUI measure the card again after the theme changed.
+
+                > Note: Both steps are only necessary if the size of your view depends on the theme and if you do not use a fixed `frame` in SwiftUI.
+
+                @Code(name: "CardUIView.swift", file: 02-04-02-code-0005.swift)
+            }
+
+            @Step {
+                Add the card to your SwiftUI view. Tap the button to change the theme of both.
+
+                @Code(name: "ContentView.swift", file: 02-04-02-code-0006.swift) {
+                    @Image(
+                        source: "02-04-02-image-0001.png",
+                        alt: "An iOS application displaying a SwiftUI text and a UIKit card below it. Both use the purple color and the serif font of the custom theme."
+                    )
+                }
+            }
+        }
+    }
+
+    @Section(title: "Pass the theme to an AppKit view") {
+        @ContentAndMedia {
+            It works the same way for AppKit views in a macOS application. SwiftUI measures them without any additional code.
+        }
+
+        @Steps {
+            @Step {
+                Start with an AppKit view that uses the theme. This is the card from <doc:02-03-UseThemesInAppKit>.
+
+                @Code(name: "CardNSView.swift", file: 02-04-03-code-0001.swift)
+            }
+
+            @Step {
+                Add an `NSViewRepresentable` for the card. In `updateNSView(_:context:)`, set the `theme` of the view to the theme of the environment.
+
+                @Code(name: "PlatformCardView.swift", file: 02-04-03-code-0002.swift) {
+                    @Image(
+                        source: "02-04-03-image-0001.png",
+                        alt: "A macOS window displaying a SwiftUI text and an AppKit card below it. Both use the purple color and the serif font of the custom theme."
+                    )
+                }
+            }
+
+            @Step {
+                If your application supports both frameworks, define the view for each of them. The `ContentView` stays the same on every platform.
+
+                > Tip: Wrap `CardUIView.swift` and `CardNSView.swift` in the same conditions.
+
+                @Code(name: "PlatformCardView.swift", file: 02-04-03-code-0003.swift)
+            }
+
+            @Step {
+                That's it! Your SwiftUI, UIKit and AppKit views share the same theme.
+            }
+        }
+    }
+}

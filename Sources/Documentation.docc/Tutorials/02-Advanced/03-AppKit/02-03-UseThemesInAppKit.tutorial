@@ -1,0 +1,115 @@
+@Tutorial(time: 15) {
+    @Intro(title: "Use themes in AppKit") {
+        Learn how to use your themes in an application that is built with AppKit.
+    }
+
+    @Section(title: "Connect the theme manager") {
+        @ContentAndMedia {
+            AppKit has no traits like UIKit. Themes are passed on like the appearance of an app instead: you set the `theme` where you can set the `appearance`, and views read the `effectiveTheme` like the `effectiveAppearance`.
+
+            This tutorial uses the themes and tokens from <doc:01-01-CreatingThemes> and <doc:01-04-CreatingCustomTokens>.
+        }
+
+        @Steps {
+            @Step {
+                Start with an app delegate that creates the window of your app.
+
+                @Code(name: "AppDelegate.swift", file: 02-03-01-code-0001.swift)
+            }
+
+            @Step {
+                Add a property that holds the `ThemeManager` instance. This instance is responsible for managing the currently selected theme.
+
+                > Note: The `ThemeManager` has to be used on the main actor. Mark your app delegate with `@MainActor`, since AppKit does not do this for you.
+
+                @Code(name: "AppDelegate.swift", file: 02-03-01-code-0002.swift)
+            }
+
+            @Step {
+                Use the `observe(_:apply:)` method to set the selected theme on your app. The closure is called immediately and after every theme change.
+
+                > Tip: Windows and views inherit the theme of the app. If one of them needs a different theme, set its own `theme` property.
+
+                @Code(name: "AppDelegate.swift", file: 02-03-01-code-0003.swift)
+            }
+        }
+    }
+
+    @Section(title: "Use the theme in a view") {
+        @ContentAndMedia {
+            Every view in your app can now use the theme.
+        }
+
+        @Steps {
+            @Step {
+                Create a file named `CardNSView.swift` and add a simple card with two labels.
+
+                With the required hugging priority, the stack view respects its edge insets on both sides. You set them in a later step.
+
+                @Code(name: "CardNSView.swift", file: 02-03-02-code-0001.swift)
+            }
+
+            @Step {
+                Set the text colors with `themeColor(for:in:)`. These are dynamic colors. You set them once and they update if the theme changes or if the user switches to dark mode.
+
+                AppKit does not tell a color where it is used. Therefore, pass the view that shows the color or one of its superviews.
+
+                @Code(name: "CardNSView.swift", file: 02-03-02-code-0002.swift)
+            }
+
+            @Step {
+                Fonts and tokens are not dynamic. Set them in `layout()` and read the theme from `effectiveTheme`. This method is called again if the theme changes.
+
+                @Code(name: "CardNSView.swift", file: 02-03-02-code-0003.swift)
+            }
+
+            @Step {
+                Set the background color and the corner radius of the layer in `updateLayer()`, which is called again as well.
+
+                > Important: A `CGColor` never updates. Do not set it in the initializer.
+
+                @Code(name: "CardNSView.swift", file: 02-03-02-code-0004.swift)
+            }
+
+            @Step {
+                Add the card to your view controller. It does not have to know anything about the theme.
+
+                @Code(name: "ViewController.swift", file: 02-03-02-code-0005.swift) {
+                    @Image(
+                        source: "02-03-02-image-0001.png",
+                        alt: "A macOS window displaying an AppKit card with the default theme. The card has black text, a light gray background and slightly rounded corners."
+                    )
+                }
+            }
+        }
+    }
+
+    @Section(title: "Change the theme at runtime") {
+        @ContentAndMedia {
+            Select a different theme and all windows of your app follow.
+        }
+
+        @Steps {
+            @Step {
+                Pass the `ThemeManager` instance to the view controller. This is only necessary for views that change the theme.
+
+                @Code(name: "AppDelegate.swift", file: 02-03-03-code-0001.swift)
+            }
+
+            @Step {
+                Add a button that changes the `selectedTheme`. The colors, fonts, spacings and the corner radius of the card update without any changes to `CardNSView`.
+
+                @Code(name: "ViewController.swift", file: 02-03-03-code-0002.swift) {
+                    @Image(
+                        source: "02-03-03-image-0001.png",
+                        alt: "A macOS window displaying the same AppKit card with the custom theme. The card has purple text in a serif font, larger spacings and strongly rounded corners. A button to change the theme is below the card."
+                    )
+                }
+            }
+
+            @Step {
+                That's it! Your AppKit application is themed. If you want to use AppKit views in a SwiftUI application, continue with <doc:02-04-PassThemesToPlatformViews>.
+            }
+        }
+    }
+}
