@@ -122,7 +122,7 @@
 			mainGroup = A4D19E502D2042020044AA5E;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				A4D19E782D2042930044AA5E /* XCLocalSwiftPackageReference "../../swiftui-theming" */,
+				A4D19E782D2042930044AA5E /* XCLocalSwiftPackageReference ".." */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A4D19E5A2D2042030044AA5E /* Products */;
@@ -377,16 +377,16 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		A4D19E782D2042930044AA5E /* XCLocalSwiftPackageReference "../../swiftui-theming" */ = {
+		A4D19E782D2042930044AA5E /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../swiftui-theming";
+			relativePath = ..;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		A4D19E862D20437C0044AA5E /* Theming */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = A4D19E782D2042930044AA5E /* XCLocalSwiftPackageReference "../../swiftui-theming" */;
+			package = A4D19E782D2042930044AA5E /* XCLocalSwiftPackageReference ".." */;
 			productName = Theming;
 		};
 /* End XCSwiftPackageProductDependency section */

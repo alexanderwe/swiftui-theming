@@ -13,8 +13,8 @@ DOCC_BUNDLE_PATH="./Sources/Documentation.docc"
 PREVIEW_DIR="${PWD}/.build/docs-preview"
 SYMBOL_GRAPHS_DIR="${PREVIEW_DIR}/symbol-graphs"
 
-FALLBACK_BUNDLE_IDENTIFIER="dev.alexanderweiss.swiftui_theming"
-FALLBACK_DISPLAY_NAME="SwiftUITheming"
+FALLBACK_BUNDLE_IDENTIFIER="dev.alexanderweiss.swift_theming"
+FALLBACK_DISPLAY_NAME="SwiftTheming"
 
 ### Symbols ###
 # Only macOS is built to keep the preview fast. Use docs:build for the symbols of all platforms.

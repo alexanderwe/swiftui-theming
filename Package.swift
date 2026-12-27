@@ -5,7 +5,7 @@ import CompilerPluginSupport
 import PackageDescription
 
 let package = Package(
-    name: "swiftui-theming",
+    name: "swift-theming",
     platforms: [
         .iOS(.v26),
         .watchOS(.v26),

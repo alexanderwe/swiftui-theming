@@ -5,7 +5,7 @@ set -euo pipefail
 
 ### Variables ###
 VERSION="${DOCS_VERSION:-latest}"
-SCHEMES=("swiftui-theming")
+SCHEMES=("swift-theming")
 
 DOCC_BUNDLE_PATH="./Sources/Documentation.docc"
 
@@ -14,9 +14,9 @@ BUILD_DIR="${PWD}/.build"
 SYMBOL_GRAPHS_DIR="${BUILD_DIR}/symbol-graphs"
 
 WEBSITE_OUTPUT_PATH="${PWD}/.docs-out"
-FALLBACK_BUNDLE_IDENTIFIER="dev.alexanderweiss.swiftui_theming"
-FALLBACK_DISPLAY_NAME="SwiftUITheming"
-SITE_BASE_PATH="/swiftui-theming"
+FALLBACK_BUNDLE_IDENTIFIER="dev.alexanderweiss.swift_theming"
+FALLBACK_DISPLAY_NAME="SwiftTheming"
+SITE_BASE_PATH="/swift-theming"
 HOSTING_BASE_PATH="${SITE_BASE_PATH}/${VERSION}"
 DOCCARCHIVE_PATH="${PWD}/${FALLBACK_DISPLAY_NAME}.doccarchive"
 

@@ -8,7 +8,7 @@ readonly GH_PAGES_BRANCH="gh-pages"
 readonly REMOTE="origin"
 readonly ORIGINAL_DIR="${PWD}"
 
-readonly SITE_BASE_PATH="/swiftui-theming"
+readonly SITE_BASE_PATH="/swift-theming"
 readonly ASSETS_DIR="${PWD}/.mise/tasks/docs/assets"
 
 WORKTREE_DIR=""
@@ -164,6 +164,15 @@ rewrite_base_path() {
         perl -pi -e "s|\Q${SITE_BASE_PATH}/${from_version}/\E|${SITE_BASE_PATH}/${to_version}/|g" {} +
 }
 
+# The site moved when the repository was renamed from swiftui-theming. Documentation that is
+# already published has the old path built in. Does nothing once it has been rewritten.
+rewrite_old_site_path() {
+    local old_path="/swiftui-theming/"
+
+    { git grep -lzIF "${old_path}" || true; } |
+        xargs -0 perl -pi -e "s|\Q${old_path}\E|${SITE_BASE_PATH}/|g"
+}
+
 deploy_version() {
     local target_version="$1"
 
@@ -201,6 +210,8 @@ deploy_with_worktree() {
             -not -name '..' \
             -exec rm -rf {} +
     fi
+
+    rewrite_old_site_path
 
     deploy_version "${VERSION}"
 

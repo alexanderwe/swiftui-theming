@@ -21,7 +21,7 @@ public struct ThemeTrait: UITraitDefinition {
     public static let defaultValue: Theme? = nil
     public static let affectsColorAppearance: Bool = true
     public static let name: String = "Theme"
-    public static let identifier: String = "dev.alexanderweiss.swiftui-theming.theme"
+    public static let identifier: String = "dev.alexanderweiss.swift-theming.theme"
 }
 
 extension UIMutableTraits {

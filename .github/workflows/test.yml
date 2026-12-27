@@ -47,6 +47,6 @@ jobs:
           set -euo pipefail
 
           xcodebuild test
-          -scheme swiftui-theming
+          -scheme swift-theming
           -destination "${{ matrix.destination }}"
           | xcbeautify

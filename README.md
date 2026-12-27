@@ -1,10 +1,10 @@
-# SwiftUI Theming
+# Swift Theming
 
-[![Test](https://github.com/alexanderwe/swiftui-theming/actions/workflows/test.yml/badge.svg)](https://github.com/alexanderwe/swiftui-theming/actions/workflows/test.yml)
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Falexanderwe%2Fswiftui-theming%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/alexanderwe/swiftui-theming)
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Falexanderwe%2Fswiftui-theming%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/alexanderwe/swiftui-theming)
+[![Test](https://github.com/alexanderwe/swift-theming/actions/workflows/test.yml/badge.svg)](https://github.com/alexanderwe/swift-theming/actions/workflows/test.yml)
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Falexanderwe%2Fswift-theming%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/alexanderwe/swift-theming)
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Falexanderwe%2Fswift-theming%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/alexanderwe/swift-theming)
 
-**SwiftUI Theming** is a library that enables seamless theming in SwiftUI across all Apple platforms, including iOS, macOS, tvOS, watchOS, and visionOS. Themes can also be used in UIKit and AppKit.
+**Swift Theming** is a library that enables seamless theming in SwiftUI, UIKit and AppKit across all Apple platforms, including iOS, macOS, tvOS, watchOS, and visionOS.
 
 Colors and fonts are built in, because almost every app needs them. Everything else is up to you: theme spacings, corner radii or shadows with your own [custom tokens](#custom-tokens).
 
@@ -23,27 +23,27 @@ Colors and fonts are built in, because almost every app needs them. Everything e
 
 The library requires iOS 26, macOS 26, tvOS 26, watchOS 26 or visionOS 26, and Xcode 26 to build it.
 
-You can integrate **swiftui-theming** into your Xcode project as a Swift Package:
+You can integrate **swift-theming** into your Xcode project as a Swift Package:
 
 ### Xcode GUI
 
 1. Go to **File > Add Package Dependency...**.
 2. Enter the repository URL:
-   `https://github.com/alexanderwe/swiftui-theming`
+   `https://github.com/alexanderwe/swift-theming`
 3. Choose the library and add it to your desired target.
 
 ### Using `Package.swift`
 
-To add **swiftui-theming** via a `Package.swift` file, include the following dependency:
+To add **swift-theming** via a `Package.swift` file, include the following dependency:
 
 ```swift
-.package(url: "https://github.com/alexanderwe/swiftui-theming", from: "0.1.0")
+.package(url: "https://github.com/alexanderwe/swift-theming", from: "0.1.0")
 ```
 
 Then, add it to your target dependencies:
 
 ```swift
-.product(name: "Theming", package: "swiftui-theming")
+.product(name: "Theming", package: "swift-theming")
 ```
 
 ### Allow the Macros
@@ -346,7 +346,7 @@ ThemeFonts([\.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .larg
 
 ## Documentation
 
-Comprehensive documentation is available [here](https://alexanderwe.github.io/swiftui-theming/documentation/overview).
+Comprehensive documentation is available [here](https://alexanderwe.github.io/swift-theming/documentation/overview).
 
 ## License
 

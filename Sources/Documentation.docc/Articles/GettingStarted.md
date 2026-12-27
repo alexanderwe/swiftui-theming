@@ -1,14 +1,14 @@
 # Getting Started
 
-Learn how to integrate SwiftUI Theming into your project.
+Learn how to integrate Swift Theming into your project.
 
-## Adding swiftui-theming as a dependency
+## Adding swift-theming as a dependency
 
 ```swift
 let package = Package(
   dependencies: [
     .package(
-      url: "https://github.com/alexanderwe/swiftui-theming",
+      url: "https://github.com/alexanderwe/swift-theming",
       from: "0.1.1"
     ),
   ],
@@ -18,7 +18,7 @@ let package = Package(
       dependencies: [
         .product(
           name: "Theming",
-          package: "swiftui-theming"
+          package: "swift-theming"
         )
       ]
     )
@@ -32,7 +32,7 @@ The library contains macros. Xcode asks you to allow them the first time you bui
 
 ## Create your first theme
 
-> Note: Be sure to checkout <doc:MeetSwiftUITheming> for an interactive tutorial.
+> Note: Be sure to checkout <doc:MeetSwiftTheming> for an interactive tutorial.
 
 This guide uses colors and fonts, which are built into the library. You can add everything else, such as spacings, with <doc:CustomTokens>.
 

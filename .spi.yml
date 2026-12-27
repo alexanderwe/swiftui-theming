@@ -1,15 +1,15 @@
 version: 1
 external_links:
-  documentation: "https://alexanderwe.github.io/swiftui-theming/documentation/overview"
+  documentation: "https://alexanderwe.github.io/swift-theming/documentation/overview"
 builder:
   configs:
     - platform: ios
-      scheme: swiftui-theming
+      scheme: swift-theming
     - platform: watchos
-      scheme: swiftui-theming
+      scheme: swift-theming
     - platform: visionOS
-      scheme: swiftui-theming
+      scheme: swift-theming
     - platform: tvOS
-      scheme: swiftui-theming
+      scheme: swift-theming
     - platform: macOS
-      scheme: swiftui-theming
+      scheme: swift-theming
