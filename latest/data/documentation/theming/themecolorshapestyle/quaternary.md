@@ -29,5 +29,5 @@
 # quaternary
 
 ```
-var quaternary: some ShapeStyle { get }
+@export(implementation) var quaternary: some ShapeStyle { get }
 ```

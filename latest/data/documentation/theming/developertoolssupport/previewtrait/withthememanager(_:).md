@@ -46,9 +46,9 @@ Use this preview trait to use a dedicated [`ThemeManager`](/documentation/Themin
 
 ```swift
 #Preview(
-    traits: .withTheme(.createDefaultTheme())
+    traits: .withTheme(.default)
 ) {
     Text("Hello, world!")
-            .foregroundStyle(.themeColor(for: .primaryLabel))
+            .foregroundStyle(.themeColor(for: \.primaryLabel))
 }
 ```

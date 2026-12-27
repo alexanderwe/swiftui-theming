@@ -20,7 +20,7 @@
       "Theming",
       "SwiftUICore"
     ],
-    "preciseIdentifier" : "s:e:s:7SwiftUI4ViewP7ThemingE9themeFontyQrAA0F0V9TextStyleOF"
+    "preciseIdentifier" : "s:e:s:7SwiftUI4ViewP7ThemingE16withThemeManager05themeG0QrAD0fG0C_tF"
   },
   "title" : "View"
 }

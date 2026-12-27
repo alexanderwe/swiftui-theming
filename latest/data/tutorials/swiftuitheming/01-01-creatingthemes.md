@@ -22,7 +22,7 @@ Create a new SwiftUI View file named `Themes.swift`. This file will serve as the
 
 ### Step 2
 
-Each theme requires a name, a color mapping table, and optionally, a font mapping table. While the font mapping table is optional, the name and color mapping table are mandatory.
+Each theme has a name and consists of colors and, optionally, fonts and your own tokens such as spacings. If you do not define any fonts, Apple’s default fonts are used.
 
 ### Step 3
 
@@ -46,44 +46,42 @@ extension Theme {
 
 ### Step 4
 
-With the foundational setup complete, proceed to create color mappings. Start by creating a new file named `ThemeColors.swift`. This file will define all the color styles your app supports, typically derived from your app’s design guidelines. Each color style is uniquely identified by a name.
+With the foundational setup complete, proceed to define your colors. Start by creating a new file named `ThemeColors.swift`. This file will define all the colors your app supports, typically derived from your app’s design guidelines. Add `@ThemeToken` to each color. A token is uniquely identified by its name, which is the name of the property.
+            
+            >     Note: Xcode asks you to allow the macros of this package the first time you use them. Click the error message and select **Trust & Enable**.
 
 *ThemesColors.swift*
 
 ```
 import Theming
 
-extension ThemeColorStyle {
+extension ThemeColors {
     /// The color for a primary label.
-    static let primaryLabel: Self = Self(name: "primaryLabel")
+    @ThemeToken var primaryLabel: ThemeColor
 
     /// The color for a secondary label.
-    static let secondaryLabel: Self = Self(name: "secondaryLabel")
+    @ThemeToken var secondaryLabel: ThemeColor
 
     /// The color for a tertiary label.
-    static let tertiaryLabel: Self = Self(name: "tertiaryLabel")
+    @ThemeToken var tertiaryLabel: ThemeColor
 
     /// The color for a primary background.
-    static let primaryBackground: Self = Self(name: "primaryBackground")
+    @ThemeToken var primaryBackground: ThemeColor
 
     /// The color for a primary background used in a grouped list.
-    static let primaryGroupedBackground: Self = Self(name: "primaryGroupedBackground")
+    @ThemeToken var primaryGroupedBackground: ThemeColor
 }
 ```
 
 ### Step 5
 
-Next, configure the mapping table to link color styles to their corresponding colors.
+Next, create the theme and give it a meaningful name. Use `ThemeColors` to set the value of each color.
 
 ### Step 6
 
-If your app supports multiple platforms, you may need to create different mappings, as not all color variants are available across every platform. This also allows you to define distinct color sets tailored to each platform.
+If your app supports multiple platforms, you may need to define different colors, as not all color variants are available across every platform. This also allows you to define distinct color sets tailored to each platform.
 
 ### Step 7
-
-Finally, create a theme instance, give it a meaningful name, and assign the color mapping you have defined.
-
-### Step 8
 
 If you want to test your themes with SwiftUI previews, you can use the built-in preview traits.
 
@@ -100,7 +98,7 @@ extension Theme {
 // MARK: - Previews
 #Preview("Preview a theme", traits: .withTheme(.default)) {
     Text("Hello, World!")
-        .foregroundStyle(.themeColor(for: .primaryLabel))
+        .foregroundStyle(.themeColor(for: \.primaryLabel))
 }
 
 #Preview(
@@ -108,6 +106,6 @@ extension Theme {
     traits: .withThemeManager(ThemeManager(initialTheme: .default))
 ) {
     Text("Hello, World!")
-        .foregroundStyle(.themeColor(for: .primaryLabel))
+        .foregroundStyle(.themeColor(for: \.primaryLabel))
 }
 ```

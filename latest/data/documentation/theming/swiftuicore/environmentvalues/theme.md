@@ -20,7 +20,7 @@
       "Theming",
       "SwiftUICore"
     ],
-    "preciseIdentifier" : "s:7SwiftUI17EnvironmentValuesV7ThemingE5themeAD5ThemeVSgvp"
+    "preciseIdentifier" : "s:7SwiftUI17EnvironmentValuesV7ThemingE5themeAD5ThemeVvp"
   },
   "title" : "theme"
 }
@@ -31,5 +31,23 @@
 The currently active theme in this environment.
 
 ```
-var theme: Theme? { get set }
+var theme: Theme { get set }
 ```
+
+## Discussion
+
+Use [`withThemeManager(themeManager:)`](/documentation/Theming/SwiftUI/Scene/withThemeManager(themeManager:)) to set it. SwiftUI views inside of UIKit views use the theme of the
+surrounding trait collection by default.
+
+```swift
+struct CardView: View {
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        Text("Hello World")
+            .foregroundStyle(theme.colors.primaryLabel)
+    }
+}
+```
+
+> Important: Accessing a value of the theme without setting a theme first is a programmer error.

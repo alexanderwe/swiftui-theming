@@ -53,7 +53,7 @@ selected [`Theme`](/documentation/Theming/Theme) instance in the Environment:
 import Theming
 
 struct MyView: View {
-   @Environment(\.theme) private var selectedTheme: Theme
-   @Environment(ThemeManager.self) private var themeManager: ThemeManager
+   @Environment(\.theme) private var theme
+   @Environment(ThemeManager.self) private var themeManager
 }
 ```

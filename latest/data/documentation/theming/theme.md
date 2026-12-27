@@ -35,41 +35,43 @@ struct Theme
 
 ## Overview
 
-You can create your own themes by creating new instances of this type. When creating your own theme, pay attention to the
-different platforms that you support. Especially since not all color variations are availble on all platforms:
+A theme consists of [`ThemeColors`](/documentation/Theming/ThemeColors), [`ThemeFonts`](/documentation/Theming/ThemeFonts) and your own [`ThemeTokenGroup`](/documentation/Theming/ThemeTokenGroup)s:
 
 ```swift
-// MARK: - Available Themes
 extension Theme {
-    static let `default`: Theme = .createDefaultTheme()
-}
+    static let `default`: Theme = Theme(name: "Default") {
+        ThemeColors([
+            \.primaryLabel: ThemeColor(lightColor: .black, darkColor: .white),
+            \.primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
+        ])
 
-// MARK: - Theme creation
-extension Theme {
-    private static func createDefaultTheme() -> Theme {
-        let colors: Theme.ColorMap
+        ThemeFonts([
+            \.largeTitle: .custom("CustomFont-Bold", size: 34, relativeTo: .largeTitle),
+        ])
 
-        #if os(iOS) || os(visionOS)
-        colors = [
-            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
-            .primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
-        ]
-        #elseif os(watchOS)
-        colors = [
-            .primaryLabel: ThemeColor(darkColor: .white, darkHighContrast: .white),
-            .primaryGroupedBackground: ThemeColor(darkColor: .black, darkHighContrast: .black),
-        ]
-        #elseif os(macOS) || os(tvOS)
-        colors = [
-            .primaryLabel: ThemeColor(lightColor: .primary, darkColor: .primary),
-            .primaryGroupedBackground: ThemeColor(lightColor: .gray, darkColor: .black),
-        ]
-        #endif
-        return Theme(name: "Default", colors: colors)
+        ThemeSpacing([\.small: 6, \.medium: 12])
     }
 }
 ```
 
+Access the values of the active theme in your views:
+
+```swift
+struct CardView: View {
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        Text("Hello World")
+            .font(theme.fonts.largeTitle)
+            .foregroundStyle(theme.colors.primaryLabel)
+            .padding(theme.spacing.medium)
+    }
+}
+```
+
+Pay attention to the different platforms that you support, since not all color variations are available on all platforms. For
+example, a [`ThemeColor`](/documentation/Theming/ThemeColor) has no light mode variants on watchOS.
+
 > Remark: While a theme can be used to set custom fonts within the app, the general recommendation is to stick to the Apple
-> default provided fonts. They offer predictable, tested and best UI looking results. Per default a newly created ``doc://dev.alexanderweiss.swiftui_theming/documentation/Theming/Theme``
-> instance will use Apple’s default font via ``Theming/Theme/FontMap/appleDefault``
+> default provided fonts. They offer predictable, tested and best UI looking results. Text styles without a font in the theme
+> use Apple’s default font.

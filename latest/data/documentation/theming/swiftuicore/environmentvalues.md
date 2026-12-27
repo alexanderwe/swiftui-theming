@@ -20,7 +20,7 @@
       "Theming",
       "SwiftUICore"
     ],
-    "preciseIdentifier" : "s:e:s:7SwiftUI17EnvironmentValuesV7ThemingE5themeAD5ThemeVSgvp"
+    "preciseIdentifier" : "s:e:s:7SwiftUI17EnvironmentValuesV7ThemingE5themeAD5ThemeVvp"
   },
   "title" : "EnvironmentValues"
 }

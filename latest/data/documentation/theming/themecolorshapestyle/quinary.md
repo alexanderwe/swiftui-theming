@@ -29,5 +29,5 @@
 # quinary
 
 ```
-var quinary: some ShapeStyle { get }
+@export(implementation) var quinary: some ShapeStyle { get }
 ```

@@ -41,5 +41,8 @@ A theme color consists of various different colors combining these possible trai
 - base/elevated interface level
 - standard/high contrast
 
+It is a shape style that picks the matching variation where it is used. Convert it with [`init(_:)`](/documentation/Theming/SwiftUICore/Color/init(_:)) if a
+`Color` is required.
+
 Not all traits are available on all platforms. iOS and visionOS platforms offer all three traits. watchOS and visionOS
 platforms only offer dark mode and standard/high contrast colors.

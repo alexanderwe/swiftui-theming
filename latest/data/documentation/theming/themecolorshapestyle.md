@@ -35,4 +35,4 @@ struct ThemeColorShapeStyle
 
 ## Overview
 
-It is used to resolve a theme color when [`themeColor(for:)`](/documentation/Theming/ThemeColorShapeStyle/themeColor(for:)) is used.
+It is used to resolve a theme color when `themeColor(for:)` is used.

@@ -29,5 +29,5 @@
 # tertiary
 
 ```
-var tertiary: some ShapeStyle { get }
+@export(implementation) var tertiary: some ShapeStyle { get }
 ```

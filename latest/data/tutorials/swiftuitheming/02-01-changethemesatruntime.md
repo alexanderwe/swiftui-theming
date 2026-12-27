@@ -76,4 +76,6 @@ struct ThemeChangerView: View {
 
 This implementation provides users with an interface to change themes at runtime. Feel free to enhance it further and create a more visually appealing theme picker using the techniques outlined here.
 
-![](videos/dev.alexanderweiss.swiftui_theming/02-01-01-video-0001-swiftui-theming-demo.mp4)
+If your app shows multiple windows, all of them use the new theme.
+
+![A video of the example app on an iPad, shown in two windows side by side. Selecting another theme in one window changes the colors and fonts in both. Afterwards, a sheet opens that has its own theme.](videos/dev.alexanderweiss.swiftui_theming/02-01-01-video-0001-swiftui-theming-demo.mp4)

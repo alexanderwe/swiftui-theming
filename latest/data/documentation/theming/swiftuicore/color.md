@@ -20,7 +20,7 @@
       "Theming",
       "SwiftUICore"
     ],
-    "preciseIdentifier" : "s:e:s:7SwiftUI5ColorV7ThemingE05themeC03forAD05ThemeC10ShapeStyleVAD0gcI0V_tFZ"
+    "preciseIdentifier" : "s:e:s:7SwiftUI5ColorV7ThemingEyAcD05ThemeC0Vcfc"
   },
   "title" : "Color"
 }

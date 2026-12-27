@@ -61,17 +61,13 @@ Start by using your existing code for creating themes.
 
 ### Step 2
 
-To incorporate custom fonts into a theme, create a mapping table. This table maps the `Font.TextStyles` you want to use in your app to the custom fonts. You have flexibility in how you implement this mapping, as long as each text style maps to a `Font` instance.
+To incorporate custom fonts into a theme, add `ThemeFonts` to it. There is a token for each of Apple’s text styles, which you can set to any `Font`. Text styles you leave out keep using Apple’s default font.
             
-            >     Tip: Use the [custom(_:size:relativeTo:)](https://developer.apple.com/documentation/swiftui/font/custom(_:size:relativeto:)) initializer of SwiftUI’s `Font` type to support dynamic type and ensure accessibility.
+            >     Tip: Use `custom(_:size:relativeTo:)` to support dynamic type and ensure accessibility.
 
 ### Step 3
 
-If needed, you can define different mappings for each platform. This is especially useful when using platform-specific fonts or sizes.
-
-### Step 4
-
-Once the font mapping is complete, add it to the `Theme` initializer, replacing the default Apple font mapping with your custom font mapping.
+If needed, you can define different fonts for each platform. This is especially useful when using platform-specific fonts or sizes.
 
 *Themes.swift*
 
@@ -86,34 +82,34 @@ extension Theme {
 // MARK: - Theme creation
 extension Theme {
     private static func createDefaultTheme() -> Theme {
-        // Color mapping
-        let colors: Theme.ColorMap = // your color setup
+        Theme(name: "Default") {
+            ThemeColors([
+                ...your colors,
+            ])
 
-            // Font mapping
             #if os(iOS) || os(visionOS)
-            let fonts: Theme.FontMap = [
+            ThemeFonts([
                 ...,
-            ]
+            ])
             #elseif os(macOS)
-            let fonts: Theme.FontMap = [
+            ThemeFonts([
                 ...,
-            ]
+            ])
             #elseif os(watchOS)
-            let fonts: Theme.FontMap = [
+            ThemeFonts([
                 ...,
-            ]
+            ])
             #endif
-
-        return Theme(name: colors, colors: fonts)
+        }
     }
 }
 ```
 
+### Step 4
+
+The final step is to use the custom font in your views. Read the active theme from the environment to access its fonts.
+
 ### Step 5
-
-The final step is to access the custom font in your views.
-
-### Step 6
 
 If your font supports different weights, you can use SwiftUI’s standard font modifiers to access these variants. Additionally, you can change the text color to one of the colors defined in your theme.
 
@@ -124,12 +120,72 @@ import SwiftUI
 import Theming
 
 struct ContentView: View {
+    // MARK: - Environment Properties
+    @Environment(\.theme) private var theme
+
     // MARK: - Body
     var body: some View {
         Text("Hello World")
-            .themeFont(.largeTitle)
+            .font(theme.fonts.largeTitle)
             .fontWeight(.bold)
-            .foregroundStyle(Color.themeColor(for: .primaryLabel))
+            .foregroundStyle(theme.colors.primaryLabel)
+    }
+}
+```
+
+### Step 6
+
+If Apple’s text styles are not enough, declare your own fonts in an extension of `ThemeFonts`. The value of the property is the default font, which is used by all themes that do not set it.
+
+*ThemeFonts.swift*
+
+```
+import SwiftUI
+import Theming
+
+extension ThemeFonts {
+    /// The font of prices.
+    @ThemeToken var price: Font = .system(.title)
+}
+```
+
+### Step 7
+
+Set your own fonts in a theme and use them in your views like every other font, for example with `theme.fonts.price`.
+
+*Themes.swift*
+
+```
+import Theming
+
+// MARK: - Available Themes
+extension Theme {
+    static let `default`: Theme = .createDefaultTheme()
+}
+
+// MARK: - Theme creation
+extension Theme {
+    private static func createDefaultTheme() -> Theme {
+        Theme(name: "Default") {
+            ThemeColors([
+                ...your colors,
+            ])
+
+            ThemeFonts([
+                \.largeTitle: .custom("CustomFont-Regular", size: 34, relativeTo: .largeTitle),
+                \.title: .custom("CustomFont-Regular", size: 28, relativeTo: .title),
+                \.title2: .custom("CustomFont-Regular", size: 22, relativeTo: .title2),
+                \.title3: .custom("CustomFont-Regular", size: 20, relativeTo: .title3),
+                \.headline: .custom("CustomFont-Regular", size: 17, relativeTo: .headline),
+                \.body: .custom("CustomFont-Regular", size: 17, relativeTo: .body),
+                \.callout: .custom("CustomFont-Regular", size: 16, relativeTo: .callout),
+                \.subheadline: .custom("CustomFont-Regular", size: 15, relativeTo: .subheadline),
+                \.footnote: .custom("CustomFont-Regular", size: 13, relativeTo: .footnote),
+                \.caption: .custom("CustomFont-Regular", size: 12, relativeTo: .caption),
+                \.caption2: .custom("CustomFont-Regular", size: 11, relativeTo: .caption2),
+                \.price: .custom("CustomFont-Bold", size: 28, relativeTo: .title),
+            ])
+        }
     }
 }
 ```

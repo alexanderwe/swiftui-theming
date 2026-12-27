@@ -29,5 +29,5 @@
 # secondary
 
 ```
-var secondary: some ShapeStyle { get }
+@export(implementation) var secondary: some ShapeStyle { get }
 ```
