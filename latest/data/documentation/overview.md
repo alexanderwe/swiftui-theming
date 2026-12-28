@@ -1,37 +1,37 @@
 <!--
 {
   "documentType" : "article",
-  "framework" : "SwiftUITheming",
+  "framework" : "SwiftTheming",
   "identifier" : "/documentation/Overview",
   "metadataVersion" : "0.1.0",
   "role" : "collection",
-  "title" : "SwiftUI Theming Documentation"
+  "title" : "Swift Theming Documentation"
 }
 -->
 
-# SwiftUI Theming Documentation
+# Swift Theming Documentation
 
 ## Overview
 
-SwiftUI Theming is a cross-platform library designed to simplify and enhance theming for SwiftUI applications.
+Swift Theming is a library designed to simplify and enhance theming for apps on Apple platforms, whether they use SwiftUI, UIKit or AppKit.
 
-Colors and fonts are built in with [`ThemeColors`](/documentation/Theming/ThemeColors) and [`ThemeFonts`](/documentation/Theming/ThemeFonts), because almost every app needs them once starting to think of theming. Everything else is up to you, see <doc://dev.alexanderweiss.swiftui_theming/documentation/SwiftUITheming/CustomTokens>.
+Colors and fonts are built in with [`ThemeColors`](/documentation/Theming/ThemeColors) and [`ThemeFonts`](/documentation/Theming/ThemeFonts), because almost every app needs them once starting to think of theming. Everything else is up to you, see <doc://dev.alexanderweiss.swift_theming/documentation/SwiftTheming/CustomTokens>.
 
 ## Topics
 
 ### Essentials
 
-  <doc://dev.alexanderweiss.swiftui_theming/documentation/SwiftUITheming/GettingStarted>
+  <doc://dev.alexanderweiss.swift_theming/documentation/SwiftTheming/GettingStarted>
 
-  <doc://dev.alexanderweiss.swiftui_theming/documentation/SwiftUITheming/HowThemesWork>
+  <doc://dev.alexanderweiss.swift_theming/documentation/SwiftTheming/HowThemesWork>
 
-  <doc://dev.alexanderweiss.swiftui_theming/documentation/SwiftUITheming/CustomTokens>
+  <doc://dev.alexanderweiss.swift_theming/documentation/SwiftTheming/CustomTokens>
 
-  <doc://dev.alexanderweiss.swiftui_theming/documentation/SwiftUITheming/UIKitAndAppKit>
+  <doc://dev.alexanderweiss.swift_theming/documentation/SwiftTheming/UIKitAndAppKit>
 
 ### Tutorials
 
-[MeetSwiftUITheming](/tutorials/MeetSwiftUITheming)
+[MeetSwiftTheming](/tutorials/MeetSwiftTheming)
 
 ### Theming
 
@@ -91,7 +91,7 @@ Adds a [`ThemeTokenGroup`](/documentation/Theming/ThemeTokenGroup) to all themes
 
 ### Frameworks
 
-SwiftUI Theming offers a comprehensive set of features distributed via frameworks. Below is a list of the frameworks that power SwiftUI Theming:
+Swift Theming offers a comprehensive set of features distributed via frameworks. Below is a list of the frameworks that power Swift Theming:
 
 [`Theming`](/documentation/Theming)
 

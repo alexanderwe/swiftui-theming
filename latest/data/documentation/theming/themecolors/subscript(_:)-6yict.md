@@ -10,7 +10,7 @@
     "watchOS: 11.0.0 -"
   ],
   "documentType" : "symbol",
-  "framework" : "SwiftUITheming",
+  "framework" : "SwiftTheming",
   "identifier" : "/documentation/Theming/ThemeColors/subscript(_:)-6yict",
   "metadataVersion" : "0.1.0",
   "role" : "Instance Subscript",

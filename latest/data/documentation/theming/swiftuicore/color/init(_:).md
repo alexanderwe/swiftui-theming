@@ -10,7 +10,7 @@
     "watchOS: 11.0 -"
   ],
   "documentType" : "symbol",
-  "framework" : "SwiftUITheming",
+  "framework" : "SwiftTheming",
   "identifier" : "/documentation/Theming/SwiftUICore/Color/init(_:)",
   "metadataVersion" : "0.1.0",
   "role" : "Initializer",
@@ -44,4 +44,4 @@ LinearGradient(colors: [Color(theme.colors.accent), .clear], startPoint: .top, e
 
 The color adapts to light and dark mode, contrast and interface level.
 
-> Note: watchOS has no adaptive colors. There, ``doc://dev.alexanderweiss.swiftui_theming/documentation/Theming/ThemeColor/darkColor`` is used even if high contrast is enabled.
+> Note: watchOS has no adaptive colors. There, ``doc://dev.alexanderweiss.swift_theming/documentation/Theming/ThemeColor/darkColor`` is used even if high contrast is enabled.

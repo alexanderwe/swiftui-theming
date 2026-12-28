@@ -10,7 +10,7 @@
     "watchOS: 6.0.0 -"
   ],
   "documentType" : "symbol",
-  "framework" : "SwiftUITheming",
+  "framework" : "SwiftTheming",
   "identifier" : "/documentation/Theming/ThemeColor/in(_:)",
   "metadataVersion" : "0.1.0",
   "role" : "Instance Method",

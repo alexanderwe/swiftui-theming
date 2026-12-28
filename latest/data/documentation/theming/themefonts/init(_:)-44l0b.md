@@ -11,7 +11,7 @@
     "watchOS: 11.0.0 -"
   ],
   "documentType" : "symbol",
-  "framework" : "SwiftUITheming",
+  "framework" : "SwiftTheming",
   "identifier" : "/documentation/Theming/ThemeFonts/init(_:)-44l0b",
   "metadataVersion" : "0.1.0",
   "role" : "Initializer",

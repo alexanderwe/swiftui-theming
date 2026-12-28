@@ -10,7 +10,7 @@
     "watchOS: 11.0 -"
   ],
   "documentType" : "symbol",
-  "framework" : "SwiftUITheming",
+  "framework" : "SwiftTheming",
   "identifier" : "/documentation/Theming/UIKit/UIFont/themeFont(for:compatibleWith:)-9nf96",
   "metadataVersion" : "0.1.0",
   "role" : "Type Method",

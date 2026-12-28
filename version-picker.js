@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var SITE_ROOT = "/swiftui-theming/";
+  var SITE_ROOT = "/swift-theming/";
   var VERSIONS_URL = SITE_ROOT + "versions.json";
 
   function getCurrentVersion() {
