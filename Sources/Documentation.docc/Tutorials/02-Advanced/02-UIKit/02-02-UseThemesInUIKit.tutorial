@@ -5,7 +5,7 @@
 
     @Section(title: "Connect the theme manager") {
         @ContentAndMedia {
-            UIKit passes values such as dark mode down the view hierarchy with traits. SwiftUI Theming adds your theme to them. You only have to set it once per window.
+            UIKit passes values such as dark mode down the view hierarchy with traits. Swift Theming adds your theme to them. You only have to set it once per window.
 
             This tutorial uses the themes and tokens from <doc:01-01-CreatingThemes> and <doc:01-04-CreatingCustomTokens>.
         }

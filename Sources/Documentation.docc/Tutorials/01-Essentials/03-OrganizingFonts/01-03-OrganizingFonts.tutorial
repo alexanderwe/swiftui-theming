@@ -4,7 +4,7 @@
     }
 
     @Section(title: "Add Fonts to Your Application") {
-        By default, SwiftUI Theming uses Apple's system fonts for all themes. This approach is recommended because Apple's fonts are highly optimized, offer best-in-class features, and are fully compatible with SwiftUI's font modifiers. However, certain situations or product requirements might necessitate the use of custom fonts. In this tutorial, you'll learn how to enable custom fonts with SwiftUI Theming by registering them in the traditional way.
+        By default, Swift Theming uses Apple's system fonts for all themes. This approach is recommended because Apple's fonts are highly optimized, offer best-in-class features, and are fully compatible with SwiftUI's font modifiers. However, certain situations or product requirements might necessitate the use of custom fonts. In this tutorial, you'll learn how to enable custom fonts with Swift Theming by registering them in the traditional way.
 
         > Note: There is also a way to register fonts programmatically when distributed via a framework. This method is not covered in this tutorial yet.
 

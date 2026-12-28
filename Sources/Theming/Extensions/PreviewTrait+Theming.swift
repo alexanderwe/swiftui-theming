@@ -1,6 +1,6 @@
 //
 //  PreviewTrait+Theming.swift
-//  swiftui-theming
+//  swift-theming
 //
 //  Created by Weiß, Alexander on 07.03.26.
 //

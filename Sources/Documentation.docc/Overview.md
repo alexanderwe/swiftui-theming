@@ -1,4 +1,4 @@
-# SwiftUI Theming Documentation
+# Swift Theming Documentation
 
 @Metadata {
     @TechnologyRoot
@@ -6,7 +6,7 @@
 
 ## Overview
 
-SwiftUI Theming is a cross-platform library designed to simplify and enhance theming for SwiftUI applications.
+Swift Theming is a library designed to simplify and enhance theming for apps on Apple platforms, whether they use SwiftUI, UIKit or AppKit.
 
 Colors and fonts are built in with ``/Theming/ThemeColors`` and ``/Theming/ThemeFonts``, because almost every app needs them once starting to think of theming. Everything else is up to you, see <doc:CustomTokens>.
 
@@ -21,7 +21,7 @@ Colors and fonts are built in with ``/Theming/ThemeColors`` and ``/Theming/Theme
 
 ### Tutorials
 
-- <doc:MeetSwiftUITheming>
+- <doc:MeetSwiftTheming>
 
 ### Theming
 
@@ -44,6 +44,6 @@ Colors and fonts are built in with ``/Theming/ThemeColors`` and ``/Theming/Theme
 
 ### Frameworks
 
-SwiftUI Theming offers a comprehensive set of features distributed via frameworks. Below is a list of the frameworks that power SwiftUI Theming:
+Swift Theming offers a comprehensive set of features distributed via frameworks. Below is a list of the frameworks that power Swift Theming:
 
 - ``/Theming``

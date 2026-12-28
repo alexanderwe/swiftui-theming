@@ -1,6 +1,6 @@
-@Tutorials(name: "SwiftUI Theming") {
-    @Intro(title: "Meet SwiftUI Theming") {
-        SwiftUI Theming is a library that enables seamless theming in SwiftUI across all Apple platforms, including iOS, macOS, tvOS, watchOS, and visionOS.
+@Tutorials(name: "Swift Theming") {
+    @Intro(title: "Meet Swift Theming") {
+        Swift Theming is a library that enables seamless theming in SwiftUI, UIKit and AppKit across all Apple platforms, including iOS, macOS, tvOS, watchOS, and visionOS.
     }
 
     @Chapter(name: "Essentials") {
@@ -13,7 +13,7 @@
     }
 
     @Chapter(name: "Advanced") {
-       Explore some advanced usages of SwiftUI Theming.
+       Explore some advanced usages of Swift Theming.
 
        @TutorialReference(tutorial: "doc:02-01-ChangeThemesAtRuntime")
        @TutorialReference(tutorial: "doc:02-02-UseThemesInUIKit")
@@ -22,13 +22,13 @@
     }
 
     @Resources {
-        Additional resources for exploring how to build applications using SwiftUI Theming.
+        Additional resources for exploring how to build applications using Swift Theming.
 
-        @SampleCode(destination: "https://github.com/alexanderwe/swiftui-theming/tree/main/Example") {
+        @SampleCode(destination: "https://github.com/alexanderwe/swift-theming/tree/main/Example") {
             The library comes with a of demo application where you can explore how to use the library in a SwiftUI application
         }
 
-        @Documentation(destination: "https://alexanderwe.github.io/swiftui-theming/documentation/overview/") {
+        @Documentation(destination: "https://alexanderwe.github.io/swift-theming/documentation/overview/") {
             Browse the full documentation online.
         }
     }

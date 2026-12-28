@@ -25,7 +25,7 @@ jobs:
           - platform: visionOS
             destination: "platform=visionOS Simulator,OS=27.2,name=Apple Vision Pro"
           - platform: tvOS
-            destination: "platform=tvOS Simulator,OS=27.2,name=Apple TV"
+            destination: "platform=tvOS Simulator,OS=27.2,name=Apple TV 4K (4th generation)"
           - platform: macOS
             destination: "platform=macOS"
     steps:
@@ -47,6 +47,6 @@ jobs:
           set -euo pipefail
 
           xcodebuild test
-          -scheme swiftui-theming
+          -scheme swift-theming
           -destination "${{ matrix.destination }}"
           | xcbeautify
